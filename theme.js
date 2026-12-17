@@ -15,7 +15,7 @@
     const real = mode === "system" ? (scheme.matches ? "dark" : "light") : mode;
     document.documentElement.dataset.theme = real;
     document.documentElement.dataset.themeMode = mode;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",real === "dark" ? "#151e19" : "#f6f7f2");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",real === "dark" ? "#0d1117" : "#f6f7f2");
     const choice = document.getElementById("theme-choice");
     if (choice) choice.value = mode;
     const label = document.getElementById("theme-display");

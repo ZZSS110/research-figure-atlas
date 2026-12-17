@@ -826,6 +826,237 @@ window.ATLAS = {
         "density-contours-default",
         "density-contours-alt"
       ]
+    },
+    {
+      "id": "precision-recall",
+      "title": "PR 曲线",
+      "en": "Precision–recall curve",
+      "category": "算法评估",
+      "aliases": [
+        "PRC",
+        "PR curve",
+        "AUPRC",
+        "AP",
+        "Average Precision",
+        "PR-AUC",
+        "精确率召回率",
+        "稀有阳性",
+        "算法比较"
+      ],
+      "summary": "在阳性稀少的任务中，看提高召回率要付出多少精确率。",
+      "recipe": "按分数阈值将并列分数成组处理，计算 Precision 与 Recall；以评估集阳性率为随机参考。",
+      "design": "按模型分色并标出采用的面积定义。AP 是召回率增量加权的精确率；梯形 AUPRC 对折线做积分，两者不要混称。",
+      "caution": "比较时固定标签、单位和评估集合。另报可调用覆盖率和可达召回；未输出分数既不是负标签，也不是成功检出。",
+      "paletteType": "categorical",
+      "family": "precision-recall",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 4c (top), 4d",
+        "title": "DeepRM: Comprehensive discovery of m6A sites in the human transcriptome at single-molecule resolution",
+        "url": "https://www.nature.com/articles/s41467-025-67417-w#Fig4"
+      },
+      "paletteIds": [
+        "precision-recall-default",
+        "precision-recall-alt"
+      ]
+    },
+    {
+      "id": "roc",
+      "title": "ROC 曲线",
+      "en": "ROC curve",
+      "category": "算法评估",
+      "aliases": [
+        "ROC",
+        "ROC curve",
+        "AUROC",
+        "AUC",
+        "TPR",
+        "FPR",
+        "受试者工作特征",
+        "算法比较"
+      ],
+      "summary": "比较不同模型在各阈值下的灵敏度与假阳性率。",
+      "recipe": "按阈值遍历真实阳性率（TPR）和假阳性率（FPR），使用梯形积分计算 AUROC。",
+      "design": "显示 y = x 随机参考；若应用只关心低 FPR，另给低 FPR 区域和明确范围。",
+      "caution": "AUROC 反映排序，不是校准或实际阳性预测值。稀有阳性任务同时看 PR 和关心的工作点。",
+      "paletteType": "categorical",
+      "family": "roc",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 4c (bottom), 4d",
+        "title": "DeepRM: Comprehensive discovery of m6A sites in the human transcriptome at single-molecule resolution",
+        "url": "https://www.nature.com/articles/s41467-025-67417-w#Fig4"
+      },
+      "paletteIds": [
+        "roc-default",
+        "roc-alt"
+      ]
+    },
+    {
+      "id": "calibration",
+      "title": "校准曲线",
+      "en": "Calibration curve",
+      "category": "算法评估",
+      "aliases": [
+        "calibration",
+        "reliability diagram",
+        "可靠性图",
+        "Brier",
+        "预测概率",
+        "算法比较"
+      ],
+      "summary": "检查模型说 80% 时，观测阳性比例是否也接近 80%。",
+      "recipe": "将预测概率按区间分箱，以箱内平均预测与实际阳性比例作图；保留分箱样本量。",
+      "design": "用 y = x 标完美校准参考，注明 Brier score 和样本稀少区间。",
+      "caution": "校准不是区分能力。比较固定分箱和独立评估数据，别在同一测试集拟合再报告。",
+      "paletteType": "categorical",
+      "family": "calibration",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 5",
+        "title": "Predicting the toxic side effects of drug interactions using chemical structures and protein sequences",
+        "url": "https://www.nature.com/articles/s41598-024-82981-9#Fig5"
+      },
+      "paletteIds": [
+        "calibration-default",
+        "calibration-alt"
+      ]
+    },
+    {
+      "id": "threshold-sweep",
+      "title": "阈值扫描",
+      "en": "Threshold sweep",
+      "category": "算法评估",
+      "aliases": [
+        "threshold",
+        "F1",
+        "sensitivity",
+        "specificity",
+        "cutoff",
+        "阈值选择",
+        "precision",
+        "recall",
+        "算法比较"
+      ],
+      "summary": "决定部署时用哪个阈值，看到偏向精确率或召回率的代价。",
+      "recipe": "在验证集扫描阈值，记录精确率、召回率和 F1，标记预先定义的选择规则。",
+      "design": "用虚线标记选择点，轴明确为分数阈值；颜色与线型一起区分指标。",
+      "caution": "阈值或目标函数需要预先明确。在验证集选阈值后要锁定，再评估独立测试集。",
+      "paletteType": "categorical",
+      "family": "threshold-sweep",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 2c",
+        "title": "Comprehensive benchmarking of tools for nanopore-based detection of DNA methylation",
+        "url": "https://www.nature.com/articles/s41467-026-75183-6#Fig2"
+      },
+      "paletteIds": [
+        "threshold-sweep-default",
+        "threshold-sweep-alt"
+      ]
+    },
+    {
+      "id": "benchmark-paired",
+      "title": "配对模型基准",
+      "en": "Paired model benchmark",
+      "category": "算法评估",
+      "aliases": [
+        "paired benchmark",
+        "配对",
+        "交叉验证",
+        "run",
+        "fold",
+        "多模型对比",
+        "算法比较"
+      ],
+      "summary": "判断同一批评估样本、数据集或 runs 上，哪种算法更稳定。",
+      "recipe": "对同一独立测试 run 画出各方法得分，并连接配对观测。",
+      "design": "保留原始点与配对线，概览中位数；不要只给每个方法一根平均柱。",
+      "caution": "配对条件必须一致，交叉验证的 folds 通常不独立；图示不要冒充正式显著性检验。",
+      "paletteType": "categorical",
+      "family": "benchmark-paired",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2026,
+        "panel": "Fig. 3j",
+        "title": "Assessment of computational methods in predicting TCR–epitope binding recognition",
+        "url": "https://www.nature.com/articles/s41592-025-02910-0#Fig3"
+      },
+      "paletteIds": [
+        "benchmark-paired-default",
+        "benchmark-paired-alt"
+      ]
+    },
+    {
+      "id": "confusion-matrix",
+      "title": "混淆矩阵",
+      "en": "Confusion matrix",
+      "category": "算法评估",
+      "aliases": [
+        "混淆矩阵",
+        "confusion matrix",
+        "TP",
+        "FP",
+        "TN",
+        "FN",
+        "错误类别",
+        "算法比较"
+      ],
+      "summary": "看模型究竟把哪一类错判成了哪一类。",
+      "recipe": "区分真实标签与预测标签；每格同时标计数和按真实标签行归一的比例。",
+      "design": "把真实类和预测类轴写清，明确图中色阶表示计数还是比例。",
+      "caution": "固定阈值；按行归一的 10% 不等于预测为该类的 10%。必须给分母或保留计数。",
+      "paletteType": "sequential",
+      "family": "confusion-matrix",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 1e,f",
+        "title": "Demultiplexing and barcode-specific adaptive sampling for nanopore direct RNA sequencing",
+        "url": "https://www.nature.com/articles/s41467-025-59102-9#Fig1"
+      },
+      "paletteIds": [
+        "confusion-matrix-default",
+        "confusion-matrix-alt"
+      ]
+    },
+    {
+      "id": "speed-accuracy",
+      "title": "速度与性能权衡",
+      "en": "Speed–accuracy trade-off",
+      "category": "算法评估",
+      "aliases": [
+        "Pareto",
+        "帕累托",
+        "runtime",
+        "benchmark",
+        "吞吐",
+        "速度",
+        "准确率",
+        "latency",
+        "算法比较"
+      ],
+      "summary": "同时比较模型表现和运行成本，不默认最快或最准就是最好。",
+      "recipe": "每个模型用一个点展示相同测试集 AP 与推理延迟。",
+      "design": "标单位和硬件/批大小；在同口径下用前沿突出不能两边同时改进的方案。",
+      "caution": "加速比较要控制硬件、并行数、批量和计时边界；端到端耗时与纯推理耗时不可混用。",
+      "paletteType": "categorical",
+      "family": "speed-accuracy",
+      "source": {
+        "journal": "PLOS Computational Biology",
+        "year": 2023,
+        "panel": "Fig. 1",
+        "title": "Beam search decoder for enhancing sequence decoding speed in single-molecule peptide sequencing data",
+        "url": "https://doi.org/10.1371/journal.pcbi.1011345.g001"
+      },
+      "paletteIds": [
+        "speed-accuracy-default",
+        "speed-accuracy-alt"
+      ]
     }
   ],
   "palettes": [
@@ -1538,6 +1769,164 @@ window.ATLAS = {
       ],
       "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
       "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "precision-recall-default",
+      "name": "PR 曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "precision-recall-alt",
+      "name": "PR 曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "roc-default",
+      "name": "ROC 曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "roc-alt",
+      "name": "ROC 曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "calibration-default",
+      "name": "校准曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#718094"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "calibration-alt",
+      "name": "校准曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#718094"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "threshold-sweep-default",
+      "name": "阈值扫描 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "threshold-sweep-alt",
+      "name": "阈值扫描 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "benchmark-paired-default",
+      "name": "配对模型基准 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "benchmark-paired-alt",
+      "name": "配对模型基准 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "confusion-matrix-default",
+      "name": "混淆矩阵 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#F3F6FA",
+        "#90B4D4",
+        "#255587"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "confusion-matrix-alt",
+      "name": "混淆矩阵 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#ECF6F2",
+        "#79B6AD",
+        "#236F69"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "speed-accuracy-default",
+      "name": "速度与性能权衡 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "speed-accuracy-alt",
+      "name": "速度与性能权衡 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
     }
   ]
 };
