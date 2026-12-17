@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='432.00pt' height='288.00pt' viewBox='0 0 432.00 288.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='432.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpODUuODR8MzQ2LjE2fDAuMDB8Mjg4LjAw'>
+    <rect x='85.84' y='0.00' width='260.32' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODUuODR8MzQ2LjE2fDAuMDB8Mjg4LjAw)'>
+<rect x='85.84' y='0.00' width='260.32' height='288.00' style='stroke-width: 1.26; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpMTM1LjEwfDMzMi4yMXw1My4xNXwyNTAuMjY='>
+    <rect x='135.10' y='53.15' width='197.12' height='197.12' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTM1LjEwfDMzMi4yMXw1My4xNXwyNTAuMjY=)'>
+<rect x='135.10' y='53.15' width='197.12' height='197.12' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<line x1='-62.02' y1='447.38' x2='529.33' y2='-143.97' style='stroke-width: 1.07; stroke: #8A97A6; stroke-dasharray: 1.42,4.27; stroke-linecap: butt;' />
+<polyline points='144.06,241.30 144.06,240.10 144.06,239.50 144.06,238.90 144.06,238.30 144.06,237.71 144.06,237.11 144.06,235.91 144.06,234.11 144.06,232.31 144.14,231.71 144.32,231.71 144.32,229.91 144.32,228.72 144.50,228.72 144.50,227.52 144.59,226.92 144.77,225.72 144.86,225.72 144.86,224.52 144.86,222.12 144.86,220.33 144.95,218.53 144.95,216.73 145.04,215.53 145.04,213.13 145.22,213.13 145.40,212.53 145.49,211.93 145.58,210.14 145.94,208.94 146.29,208.34 146.29,206.54 146.56,206.54 146.74,204.14 146.74,202.95 146.92,200.55 147.19,198.75 147.37,197.55 147.46,195.15 147.46,194.55 147.55,193.96 147.64,192.16 147.91,190.36 148.26,188.56 148.44,186.76 148.89,184.37 149.34,183.77 149.70,182.57 150.06,181.37 150.32,177.77 150.59,175.98 151.04,173.58 151.22,169.98 151.85,168.18 152.47,166.39 152.92,163.99 153.19,163.39 153.73,161.59 154.44,159.19 154.98,156.80 155.79,153.20 156.41,150.21 156.68,149.61 157.85,148.41 158.56,146.01 160.17,143.01 160.98,141.22 161.88,139.42 163.49,138.22 165.01,136.42 166.00,133.42 167.97,133.42 170.29,132.82 172.44,131.03 174.32,126.83 177.19,123.84 178.89,120.24 181.58,116.04 184.18,112.45 187.13,110.65 189.73,107.65 192.32,105.86 196.26,101.06 200.03,98.66 204.86,96.87 211.04,93.27 217.22,90.27 224.29,88.48 231.55,83.08 241.94,78.29 255.37,74.09 267.73,68.70 284.74,63.90 311.79,62.70 323.25,62.11 ' style='stroke-width: 1.98; stroke: #4167B1; stroke-linecap: butt;' />
+<polyline points='144.06,241.30 144.06,240.70 144.06,240.10 144.06,239.50 144.06,238.90 144.06,236.51 144.06,235.91 144.14,235.91 144.14,234.71 144.32,234.11 144.41,234.11 144.50,233.51 144.59,232.91 144.59,232.31 144.59,231.71 144.68,230.51 144.77,230.51 144.86,229.91 144.95,229.32 145.13,228.72 145.49,228.12 145.58,226.92 145.67,222.12 145.94,221.52 146.11,220.33 146.29,219.73 146.83,217.93 147.19,215.53 147.55,213.73 147.82,211.34 147.82,209.54 148.35,207.14 148.53,205.34 149.25,204.14 149.70,202.95 150.06,199.95 150.59,199.35 151.49,194.55 152.03,192.76 152.74,189.76 153.28,188.56 154.09,183.17 154.98,180.17 156.14,176.58 157.76,172.98 159.01,170.58 160.26,165.19 162.06,160.99 164.12,156.80 166.17,155.00 168.77,150.80 171.01,146.01 172.80,141.22 176.20,140.02 178.98,136.42 181.58,133.42 184.80,131.03 187.76,126.83 192.06,124.43 196.26,120.24 201.91,115.44 206.29,110.05 211.58,106.45 219.37,103.46 227.07,99.86 236.03,95.67 244.00,88.48 252.33,82.48 261.73,74.69 272.74,71.69 285.10,69.30 297.55,66.30 309.46,62.70 317.52,62.11 322.62,62.11 323.25,62.11 ' style='stroke-width: 1.98; stroke: #D95342; stroke-dasharray: 18.52,7.94; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+<polyline points='135.10,250.26 135.10,53.15 ' style='stroke-width: 0.81; stroke: #3F4654; stroke-linecap: butt;' />
+<text x='129.27' y='244.74' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.00</text>
+<text x='129.27' y='199.94' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.25</text>
+<text x='129.27' y='155.14' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.50</text>
+<text x='129.27' y='110.35' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.75</text>
+<text x='129.27' y='65.55' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>1.00</text>
+<polyline points='131.86,241.30 135.10,241.30 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='131.86,196.50 135.10,196.50 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='131.86,151.70 135.10,151.70 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='131.86,106.90 135.10,106.90 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='131.86,62.11 135.10,62.11 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='135.10,250.26 332.21,250.26 ' style='stroke-width: 0.81; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='144.06,253.50 144.06,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='188.85,253.50 188.85,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='233.65,253.50 233.65,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='278.45,253.50 278.45,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='323.25,253.50 323.25,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<text x='144.06' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.00</text>
+<text x='188.85' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.25</text>
+<text x='233.65' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.50</text>
+<text x='278.45' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.75</text>
+<text x='323.25' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>1.00</text>
+<text x='233.65' y='276.54' text-anchor='middle' style='font-size: 12.00px;fill: #202937; font-family: "Arial";'>False-positive rate</text>
+<text transform='translate(104.06,151.70) rotate(-90)' text-anchor='middle' style='font-size: 12.00px;fill: #202937; font-family: "Arial";'>True-positive rate</text>
+<rect x='90.66' y='9.96' width='285.98' height='30.23' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<rect x='97.14' y='16.44' width='17.28' height='17.28' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<line x1='98.87' y1='25.08' x2='112.69' y2='25.08' style='stroke-width: 1.98; stroke: #4167B1; stroke-linecap: butt;' />
+<rect x='236.34' y='16.44' width='17.28' height='17.28' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<line x1='238.06' y1='25.08' x2='251.89' y2='25.08' style='stroke-width: 1.98; stroke: #D95342; stroke-dasharray: 18.52,7.94; stroke-linecap: butt;' />
+<text x='120.90' y='28.52' style='font-size: 10.00px; font-family: "Arial";'>Model A (AUROC 0.825)</text>
+<text x='260.09' y='28.52' style='font-size: 10.00px; font-family: "Arial";'>Model B (AUROC 0.764)</text>
+</g>
+</svg>
