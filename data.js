@@ -1119,7 +1119,7 @@ window.ATLAS = {
         "url": "https://www.nature.com/articles/s42256-024-00872-0#Fig2"
       },
       "paletteType": "categorical",
-      "family": "smooth-ci",
+      "family": "ci-ribbon",
       "paletteIds": [
         "smooth-ci-default",
         "smooth-ci-alt"
@@ -1187,7 +1187,7 @@ window.ATLAS = {
         "url": "https://www.nature.com/articles/s41419-026-08792-0#Fig2"
       },
       "paletteType": "sequential",
-      "family": "pcc-hexbin",
+      "family": "pcc-scatter",
       "paletteIds": [
         "pcc-hexbin-default",
         "pcc-hexbin-alt"
@@ -1223,6 +1223,448 @@ window.ATLAS = {
       "paletteIds": [
         "bland-altman-default",
         "bland-altman-alt"
+      ]
+    },
+    {
+      "id": "manhattan",
+      "title": "曼哈顿图",
+      "en": "Manhattan plot",
+      "category": "基因组",
+      "aliases": [
+        "Manhattan",
+        "GWAS",
+        "变异",
+        "染色体",
+        "位点",
+        "多重检验"
+      ],
+      "summary": "在多个染色体上定位关联信号，快速识别成簇的候选区域。",
+      "recipe": "横轴按染色体顺序拼接基因组坐标，纵轴为 −log₁₀(P)，位置和显著性均为模拟。",
+      "design": "染色体交替用低饱和颜色；注明虚线阈值，少量标注峰。",
+      "caution": "发现峰不等于因果变异。用适配研究设计的显著性阈值并注明，模拟坐标不能当真实位置。",
+      "paletteType": "categorical",
+      "family": "manhattan",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 1a",
+        "title": "Loci for human leukocyte telomere length",
+        "url": "https://www.nature.com/articles/s41467-019-10443-2#Fig1"
+      },
+      "paletteIds": [
+        "manhattan-default",
+        "manhattan-alt"
+      ]
+    },
+    {
+      "id": "qq-plot",
+      "title": "GWAS Q–Q 图",
+      "en": "GWAS Q–Q plot",
+      "category": "基因组",
+      "aliases": [
+        "QQ plot",
+        "Q-Q",
+        "quantile",
+        "GWAS",
+        "inflation",
+        "P值",
+        "基因组膨胀"
+      ],
+      "summary": "判断检验 P 值的总体分布是否偏离独立均匀零假设。",
+      "recipe": "绘制期望与观测的 −log₁₀(P) 分位；对角线表示零假设参照。",
+      "design": "首先看中部是否整体抬升，再看尾部少量偏离。",
+      "caution": "总体偏离可能来自结构、相关性或真实多基因信号，不能单靠 Q–Q 图确定原因。",
+      "paletteType": "categorical",
+      "family": "qq-plot",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 1b",
+        "title": "Loci for human leukocyte telomere length",
+        "url": "https://www.nature.com/articles/s41467-019-10443-2#Fig1"
+      },
+      "paletteIds": [
+        "qq-plot-default",
+        "qq-plot-alt"
+      ]
+    },
+    {
+      "id": "coverage-track",
+      "title": "测序覆盖度轨道",
+      "en": "Genomic coverage track",
+      "category": "基因组",
+      "aliases": [
+        "coverage",
+        "genome browser",
+        "BAM",
+        "bigwig",
+        "轨道",
+        "覆盖",
+        "基因座",
+        "读段"
+      ],
+      "summary": "对齐同一基因座的多个样本，检查覆盖峰、缺口与外显子位置。",
+      "recipe": "在共有基因组坐标下堆叠覆盖度，按样本显示曲线和结构注释。",
+      "design": "需要比较峰高时固定 y 轴，并标注计数或归一化单位。",
+      "caution": "零覆盖不是基因不表达的充分证据；深度和 mappability 会影响峰形。",
+      "paletteType": "categorical",
+      "family": "coverage-track",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 1b",
+        "title": "scFFPE-ATAC enables high-throughput single cell chromatin accessibility profiling in formalin-fixed paraffin-embedded samples",
+        "url": "https://www.nature.com/articles/s41467-025-66170-4#Fig1"
+      },
+      "paletteIds": [
+        "coverage-track-default",
+        "coverage-track-alt"
+      ]
+    },
+    {
+      "id": "sashimi",
+      "title": "Sashimi 剪接图",
+      "en": "Sashimi splicing plot",
+      "category": "基因组",
+      "aliases": [
+        "sashimi",
+        "splice junction",
+        "剪接",
+        "isoform",
+        "外显子",
+        "转录本",
+        "genome track"
+      ],
+      "summary": "把覆盖和跨剪接位点的 reads 放在同一坐标轴上。",
+      "recipe": "外显子区域显示覆盖轨道，弧连接 donor 与 acceptor，弧旁数字是支持该 junction 的 reads。",
+      "design": "多个条件共用位置和覆盖尺度；基因结构与计数的图层分开。",
+      "caution": "junction read 数不是 PSI；还需要定义可支持纳入和跳过的完整计数。",
+      "paletteType": "categorical",
+      "family": "coverage-track",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 6d,h",
+        "title": "Single cell and spatial alternative splicing analysis with Nanopore long read sequencing",
+        "url": "https://www.nature.com/articles/s41467-025-60902-2#Fig6"
+      },
+      "paletteIds": [
+        "sashimi-default",
+        "sashimi-alt"
+      ]
+    },
+    {
+      "id": "gsea",
+      "title": "GSEA 运行富集曲线",
+      "en": "GSEA running enrichment",
+      "category": "通路",
+      "aliases": [
+        "gsea",
+        "enrichment score",
+        "富集曲线",
+        "通路",
+        "基因排序",
+        "ES"
+      ],
+      "summary": "看一个基因集主要集中在有序列表的哪一端。",
+      "recipe": "沿预先排序的模拟基因逐个累计命中与未命中的权重，展示运行富集分数和命中刻线。",
+      "design": "用对齐的坐标显示 ES 轨迹与命中位置，标峰值而非装饰。",
+      "caution": "此模拟不做置换检验，不提供真实 P/FDR。ES、NES、显著性不能互换。",
+      "paletteType": "categorical",
+      "family": "gsea",
+      "source": {
+        "journal": "PNAS",
+        "year": 2005,
+        "panel": "Fig. 1b",
+        "title": "Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.0506580102"
+      },
+      "paletteIds": [
+        "gsea-default",
+        "gsea-alt"
+      ]
+    },
+    {
+      "id": "current-trace",
+      "title": "纳米孔电流轨迹",
+      "en": "Nanopore current trace",
+      "category": "测序",
+      "aliases": [
+        "ONT",
+        "nanopore",
+        "raw signal",
+        "原始电信号",
+        "分段",
+        "事件",
+        "pA",
+        "SegPore"
+      ],
+      "summary": "把原始采样点和分段后的事件均值叠放，直觉地检查分段。",
+      "recipe": "按模拟时间画电流轨迹，叠加事件内均值和事件边界。",
+      "design": "原始轨迹细且淡，分段均值用更清楚的线色；注明 pA 和时间单位。",
+      "caution": "示例电流完全模拟，不对应真实序列、化学修饰或仪器设置。事件均值也不是单点物理真值。",
+      "paletteType": "categorical",
+      "family": "current-trace",
+      "source": {
+        "journal": "eLife",
+        "year": 2026,
+        "panel": "Fig. 2a,b",
+        "title": "SegPore: Raw signal segmentation for estimating RNA modification from Nanopore direct RNA sequencing data",
+        "url": "https://elifesciences.org/articles/104618.pdf#page=8"
+      },
+      "paletteIds": [
+        "current-trace-default",
+        "current-trace-alt"
+      ]
+    },
+    {
+      "id": "stoichiometry",
+      "title": "修饰比例定量对照",
+      "en": "Modification stoichiometry",
+      "category": "测序",
+      "aliases": [
+        "m6A",
+        "stoichiometry",
+        "GLORI",
+        "修饰比例",
+        "定量",
+        "位点",
+        "identity line"
+      ],
+      "summary": "检查预测修饰比例是否接近参照，以及低/高比例是否出现系统压缩。",
+      "recipe": "以已知模拟比例为 x、从有可调用 reads 的观察中估计的比例为 y；画 y = x。",
+      "design": "0–1 同轴范围，区分有覆盖的估计和未测得，不将无调用点绘为零。",
+      "caution": "真实正交测量也有误差；需要报告位点匹配和覆盖，不能只看高 PCC 便断言比例无偏。",
+      "paletteType": "categorical",
+      "family": "stoichiometry",
+      "source": {
+        "journal": "Briefings in Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 4b",
+        "title": "m6ATM: a deep learning framework for demystifying the m6A epitranscriptome with Nanopore long-read RNA-seq data",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11495873/pdf/#page=8"
+      },
+      "paletteIds": [
+        "stoichiometry-default",
+        "stoichiometry-alt"
+      ]
+    },
+    {
+      "id": "atactss",
+      "title": "ATAC TSS 富集",
+      "en": "ATAC TSS enrichment",
+      "category": "测序",
+      "aliases": [
+        "ATAC",
+        "TSS",
+        "染色质可及性",
+        "信号质控",
+        "转录起始点",
+        "accessibility"
+      ],
+      "summary": "观察 TSS 周围聚合可及性，作为样本质控的一部分。",
+      "recipe": "把覆盖对齐到 TSS 后在距离坐标上聚合；以注明的远端窗口归一化。",
+      "design": "TSS 处画 0 参考线，多样本共用坐标和同一背景规则。",
+      "caution": "数值依赖 TSS 注释、组织、协议和分母；不要将不同管线的值视作同一阈值。",
+      "paletteType": "categorical",
+      "family": "atactss",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 1c",
+        "title": "scFFPE-ATAC enables high-throughput single cell chromatin accessibility profiling in formalin-fixed paraffin-embedded samples",
+        "url": "https://www.nature.com/articles/s41467-025-66170-4#Fig1"
+      },
+      "paletteIds": [
+        "atactss-default",
+        "atactss-alt"
+      ]
+    },
+    {
+      "id": "feature-umap",
+      "title": "单基因 Feature UMAP",
+      "en": "Feature UMAP",
+      "category": "单细胞",
+      "aliases": [
+        "feature plot",
+        "feature umap",
+        "scRNA",
+        "marker",
+        "基因表达",
+        "降维"
+      ],
+      "summary": "在固定的细胞嵌入上看标记基因表达集中在哪里。",
+      "recipe": "用同一次降维坐标展示每个细胞的模拟表达，以连续色阶编码。",
+      "design": "比较多个基因或条件时，明确是否统一色域；突出表达而非读段位置。",
+      "caution": "嵌入坐标不等于表达量；零值可受掉落、测序深度或阈值影响。",
+      "paletteType": "sequential",
+      "family": "umap",
+      "source": {
+        "journal": "Nature Genetics",
+        "year": 2026,
+        "panel": "Extended Data Fig. 3f",
+        "title": "Paired mutation calling and spatial transcriptomics identify cellular neighborhoods associated with the neoplastic outcome of mouse colitis",
+        "url": "https://www.nature.com/articles/s41588-026-02673-0.pdf#page=17"
+      },
+      "paletteIds": [
+        "feature-umap-default",
+        "feature-umap-alt"
+      ]
+    },
+    {
+      "id": "stacked-composition",
+      "title": "细胞组成堆积图",
+      "en": "Stacked cell composition",
+      "category": "单细胞",
+      "aliases": [
+        "stacked bar",
+        "cell composition",
+        "细胞比例",
+        "100%堆积",
+        "nuclei",
+        "组成"
+      ],
+      "summary": "展示每个样本中各类细胞所占比例。",
+      "recipe": "每个柱为一个样本，按该样本总纳入细胞数归一至 100%，保留组别和分母说明。",
+      "design": "同类跨样本同色；排序从共同的生物学对照开始，而非随意移动图例。",
+      "caution": "细胞不是独立生物学重复；组成数据变化也可能来自捕获和质控偏差。",
+      "paletteType": "categorical",
+      "family": "stacked-composition",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 1f",
+        "title": "Single-cell transcriptomics in MI identify Slc25a4 as a new modulator of mitochondrial malfunction and apoptosis-associated cardiomyocyte subcluster",
+        "url": "https://www.nature.com/articles/s41598-024-59975-8#Fig1"
+      },
+      "paletteIds": [
+        "stacked-composition-default",
+        "stacked-composition-alt"
+      ]
+    },
+    {
+      "id": "rarefaction",
+      "title": "稀释曲线",
+      "en": "Rarefaction curve",
+      "category": "生态",
+      "aliases": [
+        "rarefaction",
+        "species richness",
+        "测序饱和",
+        "alpha diversity",
+        "ASV",
+        "物种丰度"
+      ],
+      "summary": "比较不同抽样深度下预计能观察到的类别数。",
+      "recipe": "逐步降低采样量，从模拟丰度表计算期望物种数，或者显式呈现重抽样摘要。",
+      "design": "统一横轴读数和方法；说明曲线终止于各样本的可用深度。",
+      "caution": "抽样饱和不证明环境中物种已采全；曲线只比较指定类别定义和计数流程。",
+      "paletteType": "categorical",
+      "family": "rarefaction",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 1a",
+        "title": "Genetic risk for autoimmunity is associated with distinct changes in the human gut microbiome",
+        "url": "https://www.nature.com/articles/s41467-019-11460-x#Fig1"
+      },
+      "paletteIds": [
+        "rarefaction-default",
+        "rarefaction-alt"
+      ]
+    },
+    {
+      "id": "ecology-ordination",
+      "title": "PCoA 群落排序",
+      "en": "PCoA ordination",
+      "category": "生态",
+      "aliases": [
+        "PCoA",
+        "ordination",
+        "beta diversity",
+        "Bray Curtis",
+        "主坐标分析",
+        "群落",
+        "微生物"
+      ],
+      "summary": "检查基于群落差异的样本排列，与普通 PCA 区分。",
+      "recipe": "由模拟群落相对丰度计算 Hellinger 距离，做经典 PCoA，轴标签用正特征值计算解释量。参考论文用的是 Bray–Curtis。",
+      "design": "在相同坐标上按环境分色；需要分辨组别时加点形而非大量重叠标签。",
+      "caution": "距离定义会改变几何。非欧几里得距离可能有负特征值，应说明处理，不把图上分群当检验。",
+      "paletteType": "categorical",
+      "family": "ecology-ordination",
+      "source": {
+        "journal": "Nature Genetics",
+        "year": 2022,
+        "panel": "Extended Data Fig. 9",
+        "title": "Combined effects of host genetics and diet on human gut microbiota (参考排序图形式)",
+        "url": "https://www.nature.com/articles/s41588-021-00991-z.pdf#page=21"
+      },
+      "paletteIds": [
+        "ecology-ordination-default",
+        "ecology-ordination-alt"
+      ]
+    },
+    {
+      "id": "isoform-alluvial",
+      "title": "转录本组成流图",
+      "en": "Isoform alluvial",
+      "category": "单细胞",
+      "aliases": [
+        "alluvial",
+        "Sankey",
+        "isoform",
+        "转录本流图",
+        "组成流图",
+        "剪接"
+      ],
+      "summary": "并排展示群组和主要转录本对的组成关系。",
+      "recipe": "每个条件分别将模拟计数换算成 isoform 比例，同一 isoform 在相邻条件之间用带状连接。",
+      "design": "每列分母是该条件纳入的总计数；同一 isoform 固定用同色，带宽可随条件变化。",
+      "caution": "连接带表示组别与 isoform 的汇总关系，不是同一分子在条件间发生了转换。",
+      "paletteType": "categorical",
+      "family": "isoform-alluvial",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2023,
+        "panel": "Fig. 4b",
+        "title": "Detection of isoforms and genomic alterations by high-throughput full-length single-cell RNA sequencing in ovarian cancer",
+        "url": "https://www.nature.com/articles/s41467-023-43387-9#Fig4"
+      },
+      "paletteIds": [
+        "isoform-alluvial-default",
+        "isoform-alluvial-alt"
+      ]
+    },
+    {
+      "id": "read-nx",
+      "title": "读长累计 Nx 曲线",
+      "en": "Read-length Nx curve",
+      "category": "测序",
+      "aliases": [
+        "Nx",
+        "N50",
+        "read lengths",
+        "累计碱基",
+        "测序质控",
+        "length distribution"
+      ],
+      "summary": "比较不同样本的长读段对总碱基产量的贡献。",
+      "recipe": "读段按长度降序排列，累计其碱基数；Nx 是达到总碱基数 x% 时对应的读长。",
+      "design": "标示 x=50% 和对应 N50，同时交代读段筛选条件。",
+      "caution": "read N50 与 assembly contig N50 不是同一个对象；较高的 N50 也不保证测序质量更好。",
+      "paletteType": "categorical",
+      "family": "read-nx",
+      "source": {
+        "journal": "Nature",
+        "year": 2026,
+        "panel": "Extended Data Fig. 1b",
+        "title": "Efficient near-telomere-to-telomere assembly of nanopore simplex reads",
+        "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf#page=12"
+      },
+      "paletteIds": [
+        "read-nx-default",
+        "read-nx-alt"
       ]
     }
   ],
@@ -2205,6 +2647,340 @@ window.ATLAS = {
         "#168579",
         "#195852",
         "#98A8A1"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "manhattan-default",
+      "name": "曼哈顿图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4368A6",
+        "#8AADC5",
+        "#C04C64"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "manhattan-alt",
+      "name": "曼哈顿图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#287B71",
+        "#91B8AA",
+        "#8A478D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "qq-plot-default",
+      "name": "GWAS Q–Q 图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4368A6",
+        "#DFE8F2",
+        "#90A0B4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "qq-plot-alt",
+      "name": "GWAS Q–Q 图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#287B71",
+        "#DFEFE9",
+        "#899E97"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "coverage-track-default",
+      "name": "测序覆盖度轨道 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D05A49",
+        "#3E4D63"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "coverage-track-alt",
+      "name": "测序覆盖度轨道 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6",
+        "#3E4D63"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "sashimi-default",
+      "name": "Sashimi 剪接图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D05A49",
+        "#3E4D63"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "sashimi-alt",
+      "name": "Sashimi 剪接图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6",
+        "#3E4D63"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "gsea-default",
+      "name": "GSEA 运行富集曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#286F75",
+        "#AECFD2",
+        "#47576D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "gsea-alt",
+      "name": "GSEA 运行富集曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#76519A",
+        "#D4CAE4",
+        "#47576D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "current-trace-default",
+      "name": "纳米孔电流轨迹 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#3B638F",
+        "#B04C65",
+        "#E9F0F7"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "current-trace-alt",
+      "name": "纳米孔电流轨迹 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#247770",
+        "#934975",
+        "#E8F4F1"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "stoichiometry-default",
+      "name": "修饰比例定量对照 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4269AF",
+        "#64788D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "stoichiometry-alt",
+      "name": "修饰比例定量对照 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#217F75",
+        "#71827D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "atactss-default",
+      "name": "ATAC TSS 富集 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D05A49"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "atactss-alt",
+      "name": "ATAC TSS 富集 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "feature-umap-default",
+      "name": "单基因 Feature UMAP · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#E8ECF1",
+        "#9BBBDD",
+        "#3179B9",
+        "#193C72"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "feature-umap-alt",
+      "name": "单基因 Feature UMAP · 备选",
+      "type": "sequential",
+      "colors": [
+        "#F0EDF3",
+        "#C2AED7",
+        "#8154AA",
+        "#402466"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "stacked-composition-default",
+      "name": "细胞组成堆积图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95A45",
+        "#178378",
+        "#B290C8"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "stacked-composition-alt",
+      "name": "细胞组成堆积图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#315B81",
+        "#B55A84",
+        "#D38B35",
+        "#8DB5A1"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "rarefaction-default",
+      "name": "稀释曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#178378"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "rarefaction-alt",
+      "name": "稀释曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#6A4998",
+        "#B56B28",
+        "#2882A9"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ecology-ordination-default",
+      "name": "PCoA 群落排序 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ecology-ordination-alt",
+      "name": "PCoA 群落排序 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#6A4998",
+        "#B56B28",
+        "#2882A9"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "isoform-alluvial-default",
+      "name": "转录本组成流图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95A45",
+        "#178378"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "isoform-alluvial-alt",
+      "name": "转录本组成流图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#3687AE"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "read-nx-default",
+      "name": "读长累计 Nx 曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "read-nx-alt",
+      "name": "读长累计 Nx 曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
