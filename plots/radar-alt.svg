@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='432.00pt' height='288.00pt' viewBox='0 0 432.00 288.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='432.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpMjEuODB8NDEwLjIwfDcuOTd8MjY0LjA1'>
+    <rect x='21.80' y='7.97' width='388.39' height='256.08' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMjEuODB8NDEwLjIwfDcuOTd8MjY0LjA1)'>
+<polygon points='216.00,109.34 239.10,122.67 239.10,149.35 216.00,162.69 192.90,149.35 192.90,122.67 ' style='stroke-width: 1.07; stroke: #CFD8E1; stroke-linecap: butt;' />
+<polygon points='216.00,82.66 262.20,109.34 262.20,162.69 216.00,189.36 169.80,162.69 169.80,109.34 ' style='stroke-width: 1.07; stroke: #CFD8E1; stroke-linecap: butt;' />
+<polygon points='216.00,55.99 285.30,96.00 285.30,176.03 216.00,216.04 146.70,176.03 146.70,96.00 ' style='stroke-width: 1.07; stroke: #CFD8E1; stroke-linecap: butt;' />
+<polygon points='216.00,29.31 308.41,82.66 308.41,189.36 216.00,242.71 123.59,189.36 123.59,82.66 ' style='stroke-width: 1.07; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='216.00' y2='29.31' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='308.41' y2='82.66' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='308.41' y2='189.36' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='216.00' y2='242.71' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='123.59' y2='189.36' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<line x1='216.00' y1='136.01' x2='123.59' y2='82.66' style='stroke-width: 0.85; stroke: #CFD8E1; stroke-linecap: butt;' />
+<polygon points='216.00,37.85 264.05,108.27 302.86,186.16 216.00,203.23 135.61,182.43 130.06,86.40 ' style='stroke-width: 1.92; stroke: #168579; stroke-linecap: butt; fill: #168579; fill-opacity: 0.14;' />
+<polygon points='216.00,70.92 301.94,86.40 276.99,171.22 216.00,238.45 152.24,172.82 138.38,91.20 ' style='stroke-width: 1.92; stroke: #8944A6; stroke-linecap: butt; fill: #8944A6; fill-opacity: 0.14;' />
+<circle cx='216.00' cy='37.85' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<circle cx='264.05' cy='108.27' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<circle cx='302.86' cy='186.16' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<circle cx='216.00' cy='203.23' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<circle cx='135.61' cy='182.43' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<circle cx='130.06' cy='86.40' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<polygon points='216.00,66.22 220.07,73.27 211.93,73.27 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<polygon points='301.94,81.70 306.01,88.75 297.87,88.75 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<polygon points='276.99,166.52 281.06,173.57 272.92,173.57 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<polygon points='216.00,233.75 220.07,240.80 211.93,240.80 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<polygon points='152.24,168.13 156.31,175.17 148.17,175.17 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<polygon points='138.38,86.50 142.45,93.55 134.31,93.55 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<text x='216.00' y='19.32' text-anchor='middle' style='font-size: 11.10px; font-family: "Liberation Sans";'>Precision</text>
+<text x='319.50' y='79.61' style='font-size: 11.10px; font-family: "Liberation Sans";'>Recall</text>
+<text x='319.50' y='200.18' style='font-size: 11.10px; font-family: "Liberation Sans";'>Specificity</text>
+<text x='216.00' y='260.47' text-anchor='middle' style='font-size: 11.10px; font-family: "Liberation Sans";'>Coverage</text>
+<text x='112.50' y='200.18' text-anchor='end' style='font-size: 11.10px; font-family: "Liberation Sans";'>AUPRC</text>
+<text x='112.50' y='79.61' text-anchor='end' style='font-size: 11.10px; font-family: "Liberation Sans";'>AUROC</text>
+<text x='220.80' y='138.70' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>0</text>
+<text x='220.80' y='85.35' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>0.5</text>
+<text x='220.80' y='32.00' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>1</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+<rect x='147.73' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #168579; stroke-linecap: butt; stroke-linejoin: miter; fill: #168579; fill-opacity: 0.14;' />
+<circle cx='155.10' cy='278.36' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<rect x='220.42' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #8944A6; stroke-linecap: butt; stroke-linejoin: miter; fill: #8944A6; fill-opacity: 0.14;' />
+<polygon points='227.78,273.66 231.85,280.71 223.71,280.71 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<text x='169.71' y='281.72' style='font-size: 9.60px; font-family: "Liberation Sans";'>Method A</text>
+<text x='242.40' y='281.72' style='font-size: 9.60px; font-family: "Liberation Sans";'>Method B</text>
+</g>
+</svg>
