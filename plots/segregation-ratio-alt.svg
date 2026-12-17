@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='450.00pt' height='295.20pt' viewBox='0 0 450.00 295.20'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NTAuMDB8MC4wMHwyOTUuMjA='>
+    <rect x='0.00' y='0.00' width='450.00' height='295.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NTAuMDB8MC4wMHwyOTUuMjA=)'>
+<rect x='0.00' y='0.00' width='450.00' height='295.20' style='stroke-width: 1.04; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDMuMzJ8NDM2LjA1fDQ4LjU3fDI0NS44Ng=='>
+    <rect x='43.32' y='48.57' width='392.73' height='197.29' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDMuMzJ8NDM2LjA1fDQ4LjU3fDI0NS44Ng==)'>
+<rect x='43.32' y='48.57' width='392.73' height='197.29' style='stroke-width: 1.04; stroke: none; fill: #FFFFFF;' />
+<rect x='74.00' y='176.27' width='41.73' height='69.59' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #1C7D72;' />
+<rect x='196.73' y='74.30' width='41.73' height='171.56' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #1C7D72;' />
+<rect x='319.46' y='163.32' width='41.73' height='82.54' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #1C7D72;' />
+<rect x='118.18' y='164.94' width='41.73' height='80.92' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #C2B2CF;' />
+<rect x='240.91' y='84.01' width='41.73' height='161.85' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #C2B2CF;' />
+<rect x='363.64' y='164.94' width='41.73' height='80.92' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #C2B2CF;' />
+<text x='94.86' y='173.53' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>43</text>
+<text x='217.59' y='71.57' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>106</text>
+<text x='340.32' y='160.59' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>51</text>
+<text x='139.05' y='162.21' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>50</text>
+<text x='261.78' y='81.28' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>100</text>
+<text x='384.51' y='162.21' text-anchor='middle' style='font-size: 9.45px;fill: #243647; font-family: "Arial";'>50</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0NTAuMDB8MC4wMHwyOTUuMjA=)'>
+<polyline points='43.32,245.86 43.32,48.57 ' style='stroke-width: 0.81; stroke: #3F4654; stroke-linecap: butt;' />
+<text x='38.52' y='249.17' text-anchor='end' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>0</text>
+<text x='38.52' y='200.62' text-anchor='end' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>30</text>
+<text x='38.52' y='152.06' text-anchor='end' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>60</text>
+<text x='38.52' y='103.51' text-anchor='end' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>90</text>
+<text x='38.52' y='54.95' text-anchor='end' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>120</text>
+<polyline points='40.65,245.86 43.32,245.86 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='40.65,197.31 43.32,197.31 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='40.65,148.75 43.32,148.75 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='40.65,100.20 43.32,100.20 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='40.65,51.64 43.32,51.64 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='43.32,245.86 436.05,245.86 ' style='stroke-width: 0.81; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='116.96,248.53 116.96,245.86 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='239.68,248.53 239.68,245.86 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='362.41,248.53 362.41,245.86 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<text x='116.96' y='257.28' text-anchor='middle' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>AA</text>
+<text x='239.68' y='257.28' text-anchor='middle' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>Aa</text>
+<text x='362.41' y='257.28' text-anchor='middle' style='font-size: 9.63px;fill: #394655; font-family: "Arial";'>aa</text>
+<text x='239.68' y='269.49' text-anchor='middle' style='font-size: 10.97px;fill: #202937; font-family: "Arial";'>Offspring genotype</text>
+<text transform='translate(17.51,147.21) rotate(-90)' text-anchor='middle' style='font-size: 10.97px;fill: #202937; font-family: "Arial";'>Count</text>
+<rect x='156.63' y='9.96' width='166.12' height='27.94' style='stroke-width: 1.04; stroke: none; fill: #FFFFFF;' />
+<rect x='161.96' y='15.29' width='17.28' height='17.28' style='stroke-width: 1.04; stroke: none; fill: #FFFFFF;' />
+<rect x='162.27' y='15.61' width='16.66' height='16.66' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #1C7D72;' />
+<rect x='231.22' y='15.29' width='17.28' height='17.28' style='stroke-width: 1.04; stroke: none; fill: #FFFFFF;' />
+<rect x='231.53' y='15.61' width='16.66' height='16.66' style='stroke-width: 0.47; stroke: #43556A; stroke-linecap: butt; stroke-linejoin: miter; fill: #C2B2CF;' />
+<text x='184.57' y='27.21' style='font-size: 9.54px; font-family: "Arial";'>Observed</text>
+<text x='253.83' y='27.21' style='font-size: 9.54px; font-family: "Arial";'>Expected 1:2:1</text>
+<text x='43.32' y='283.35' style='font-size: 9.10px;fill: #405066; font-family: "Arial";'>Simulated Aa x Aa cross. Total offspring: 200. No test shown.</text>
+</g>
+</svg>

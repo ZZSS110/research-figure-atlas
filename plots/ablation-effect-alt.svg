@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='453.60pt' height='313.20pt' viewBox='0 0 453.60 313.20'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA='>
+    <rect x='0.00' y='0.00' width='453.60' height='313.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<rect x='0.00' y='0.00' width='453.60' height='313.20' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTA0LjQzfDQzOC42NnwyMy4wMHwyNzYuNTM='>
+    <rect x='104.43' y='23.00' width='334.22' height='253.53' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTA0LjQzfDQzOC42NnwyMy4wMHwyNzYuNTM=)'>
+<rect x='104.43' y='23.00' width='334.22' height='253.53' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='374.27' y1='276.53' x2='374.27' y2='23.00' style='stroke-width: 1.07; stroke: #78818A; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='290.20' y1='119.58' x2='370.26' y2='119.58' style='stroke-width: 1.60; stroke: #684498; stroke-linecap: butt;' />
+<line x1='367.16' y1='59.22' x2='423.46' y2='59.22' style='stroke-width: 1.60; stroke: #684498; stroke-linecap: butt;' />
+<line x1='119.62' y1='240.31' x2='182.36' y2='240.31' style='stroke-width: 1.60; stroke: #684498; stroke-linecap: butt;' />
+<line x1='231.64' y1='179.95' x2='284.89' y2='179.95' style='stroke-width: 1.60; stroke: #684498; stroke-linecap: butt;' />
+<circle cx='330.23' cy='119.58' r='3.56' style='stroke-width: 0.71; stroke: #684498; fill: #684498;' />
+<circle cx='395.31' cy='59.22' r='3.56' style='stroke-width: 0.71; stroke: #684498; fill: #684498;' />
+<circle cx='150.99' cy='240.31' r='3.56' style='stroke-width: 0.71; stroke: #684498; fill: #684498;' />
+<circle cx='258.26' cy='179.95' r='3.56' style='stroke-width: 0.71; stroke: #684498; fill: #684498;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<polyline points='104.43,276.53 104.43,23.00 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<text x='99.05' y='243.61' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Without sequence</text>
+<text x='99.05' y='183.25' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Without structure</text>
+<text x='99.05' y='122.88' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Without auxiliary loss</text>
+<text x='99.05' y='62.52' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Without calibration</text>
+<polyline points='101.44,240.31 104.43,240.31 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='101.44,179.95 104.43,179.95 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='101.44,119.58 104.43,119.58 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='101.44,59.22 104.43,59.22 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='104.43,276.53 438.66,276.53 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<polyline points='191.34,279.52 191.34,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='282.81,279.52 282.81,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='374.27,279.52 374.27,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<text x='191.34' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>-0.050</text>
+<text x='282.81' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>-0.025</text>
+<text x='374.27' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.000</text>
+<text x='271.54' y='301.74' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";'>AP difference: ablated minus full</text>
+<text x='104.43' y='15.16' style='font-size: 9.00px;fill: #394252; font-family: "Arial";'>Mean paired difference and 95% t interval across 16 simulated repeats</text>
+</g>
+</svg>

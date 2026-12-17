@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='453.60pt' height='313.20pt' viewBox='0 0 453.60 313.20'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA='>
+    <rect x='0.00' y='0.00' width='453.60' height='313.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<rect x='0.00' y='0.00' width='453.60' height='313.20' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDguOTl8NDM4LjY2fDY0LjE5fDI3Ni41Mw=='>
+    <rect x='48.99' y='64.19' width='389.66' height='212.34' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDguOTl8NDM4LjY2fDY0LjE5fDI3Ni41Mw==)'>
+<rect x='48.99' y='64.19' width='389.66' height='212.34' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='314.67' y1='258.84' x2='325.30' y2='258.84' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='293.42' y1='229.35' x2='346.55' y2='229.35' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='339.47' y1='199.85' x2='346.55' y2='199.85' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='279.25' y1='170.36' x2='307.59' y2='170.36' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='357.18' y1='140.87' x2='350.10' y2='140.87' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='286.33' y1='111.38' x2='332.38' y2='111.38' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<line x1='328.84' y1='81.89' x2='339.47' y2='81.89' style='stroke-width: 1.28; stroke: #ADB5C0; stroke-linecap: butt;' />
+<circle cx='314.67' cy='258.84' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='293.42' cy='229.35' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='339.47' cy='199.85' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='279.25' cy='170.36' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='357.18' cy='140.87' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='286.33' cy='111.38' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<circle cx='328.84' cy='81.89' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<polygon points='325.30,253.47 329.94,261.52 320.65,261.52 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='346.55,223.98 351.20,232.03 341.91,232.03 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='346.55,194.49 351.20,202.54 341.91,202.54 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='307.59,165.00 312.23,173.04 302.94,173.04 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='350.10,135.51 354.74,143.55 345.45,143.55 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='332.38,106.02 337.03,114.06 327.74,114.06 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<polygon points='339.47,76.52 344.11,84.57 334.82,84.57 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<polyline points='48.99,276.53 48.99,64.19 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<text x='43.61' y='262.14' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch A</text>
+<text x='43.61' y='232.64' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch B</text>
+<text x='43.61' y='203.15' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch C</text>
+<text x='43.61' y='173.66' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch D</text>
+<text x='43.61' y='144.17' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch E</text>
+<text x='43.61' y='114.68' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch F</text>
+<text x='43.61' y='85.18' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>Batch G</text>
+<polyline points='46.00,258.84 48.99,258.84 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,229.35 48.99,229.35 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,199.85 48.99,199.85 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,170.36 48.99,170.36 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,140.87 48.99,140.87 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,111.38 48.99,111.38 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='46.00,81.89 48.99,81.89 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='48.99,276.53 438.66,276.53 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<polyline points='66.70,279.52 66.70,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='137.55,279.52 137.55,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='208.40,279.52 208.40,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='279.25,279.52 279.25,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='350.10,279.52 350.10,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='420.94,279.52 420.94,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<text x='66.70' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.0</text>
+<text x='137.55' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.2</text>
+<text x='208.40' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.4</text>
+<text x='279.25' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.6</text>
+<text x='350.10' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.8</text>
+<text x='420.94' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>1.0</text>
+<text x='243.82' y='301.74' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";'>Average precision on held-out batch</text>
+<rect x='176.68' y='23.00' width='134.29' height='29.24' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='182.66' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<circle cx='191.30' cy='37.62' r='3.45' style='stroke-width: 0.71; stroke: none; fill: #684498;' />
+<rect x='246.55' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<polygon points='255.19,32.26 259.83,40.30 250.54,40.30 ' style='stroke-width: 0.71; stroke: none; fill: #AA5F15;' />
+<text x='205.92' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>Model A</text>
+<text x='269.80' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>Model B</text>
+<text x='48.99' y='15.16' style='font-size: 9.00px;fill: #394252; font-family: "Arial";'>Paired models evaluated on the same samples within each batch</text>
+</g>
+</svg>

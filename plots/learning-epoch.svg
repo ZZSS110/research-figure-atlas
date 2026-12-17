@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='453.60pt' height='313.20pt' viewBox='0 0 453.60 313.20'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA='>
+    <rect x='0.00' y='0.00' width='453.60' height='313.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<rect x='0.00' y='0.00' width='453.60' height='313.20' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDEuNDJ8NDM4LjY2fDY0LjE5fDI3Ni41Mw=='>
+    <rect x='41.42' y='64.19' width='397.24' height='212.34' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDEuNDJ8NDM4LjY2fDY0LjE5fDI3Ni41Mw==)'>
+<rect x='41.42' y='64.19' width='397.24' height='212.34' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='211.82' y1='276.53' x2='211.82' y2='64.19' style='stroke-width: 1.07; stroke: #8994A0; stroke-dasharray: 1.42,4.27; stroke-linecap: butt;' />
+<polyline points='59.48,76.58 65.12,87.70 70.76,96.15 76.40,109.99 82.05,116.62 87.69,127.60 93.33,141.07 98.97,146.56 104.62,154.89 110.26,162.69 115.90,166.18 121.54,176.69 127.19,183.12 132.83,185.79 138.47,192.38 144.11,193.53 149.76,197.82 155.40,202.83 161.04,213.53 166.68,211.94 172.33,217.01 177.97,218.32 183.61,221.39 189.25,226.23 194.90,232.77 200.54,231.74 206.18,233.77 211.82,232.44 217.47,239.39 223.11,240.93 228.75,243.26 234.39,242.46 240.04,240.22 245.68,241.29 251.32,246.04 256.97,249.15 262.61,247.05 268.25,250.95 273.89,252.22 279.54,253.53 285.18,254.60 290.82,254.85 296.46,254.70 302.11,263.31 307.75,257.40 313.39,254.34 319.03,255.60 324.68,253.86 330.32,255.88 335.96,260.54 341.60,257.79 347.25,262.73 352.89,263.40 358.53,261.34 364.17,259.81 369.82,264.44 375.46,262.81 381.10,259.73 386.74,265.77 392.39,263.84 398.03,260.74 403.67,263.45 409.31,263.85 414.96,262.29 420.60,266.88 ' style='stroke-width: 1.60; stroke: #315D96; stroke-linecap: butt;' />
+<polyline points='59.48,73.84 65.12,87.45 70.76,103.51 76.40,110.69 82.05,125.02 87.69,128.69 93.33,136.66 98.97,146.33 104.62,151.68 110.26,159.69 115.90,165.90 121.54,177.52 127.19,183.08 132.83,180.31 138.47,184.83 144.11,191.69 149.76,193.39 155.40,198.02 161.04,202.80 166.68,208.33 172.33,213.09 177.97,218.54 183.61,213.90 189.25,215.51 194.90,220.06 200.54,220.11 206.18,221.47 211.82,232.91 217.47,215.95 223.11,223.41 228.75,229.99 234.39,226.92 240.04,227.09 245.68,231.83 251.32,221.41 256.97,228.51 262.61,231.80 268.25,230.54 273.89,224.15 279.54,231.90 285.18,222.26 290.82,223.39 296.46,221.21 302.11,227.35 307.75,220.72 313.39,223.72 319.03,229.25 324.68,223.94 330.32,220.18 335.96,219.85 341.60,222.78 347.25,218.93 352.89,216.62 358.53,216.38 364.17,213.95 369.82,218.06 375.46,211.44 381.10,219.40 386.74,214.03 392.39,214.18 398.03,214.71 403.67,211.16 409.31,209.61 414.96,206.37 420.60,208.85 ' style='stroke-width: 1.60; stroke: #B24935; stroke-dasharray: 4.27,4.27; stroke-linecap: butt;' />
+<circle cx='211.82' cy='232.91' r='3.56' style='stroke-width: 0.71; stroke: #B24935; fill: #B24935;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NTMuNjB8MC4wMHwzMTMuMjA=)'>
+<polyline points='41.42,276.53 41.42,64.19 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<text x='36.04' y='241.39' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.2</text>
+<text x='36.04' y='177.13' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.4</text>
+<text x='36.04' y='112.87' text-anchor='end' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0.6</text>
+<polyline points='38.43,238.09 41.42,238.09 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='38.43,173.83 41.42,173.83 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='38.43,109.58 41.42,109.58 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='41.42,276.53 438.66,276.53 ' style='stroke-width: 0.81; stroke-linecap: butt;' />
+<polyline points='53.83,279.52 53.83,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='166.68,279.52 166.68,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='279.54,279.52 279.54,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='392.39,279.52 392.39,276.53 ' style='stroke-width: 0.81; stroke: #333333; stroke-linecap: butt;' />
+<text x='53.83' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>0</text>
+<text x='166.68' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>20</text>
+<text x='279.54' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>40</text>
+<text x='392.39' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #394252; font-family: "Arial";'>60</text>
+<text x='240.04' y='301.74' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";'>Training epoch</text>
+<text transform='translate(17.22,170.36) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";'>Cross-entropy loss</text>
+<rect x='169.95' y='23.00' width='140.17' height='29.24' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='175.93' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='177.66' y1='37.62' x2='191.48' y2='37.62' style='stroke-width: 1.60; stroke: #315D96; stroke-linecap: butt;' />
+<rect x='239.47' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='241.20' y1='37.62' x2='255.03' y2='37.62' style='stroke-width: 1.60; stroke: #B24935; stroke-dasharray: 4.27,4.27; stroke-linecap: butt;' />
+<text x='199.19' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>Training</text>
+<text x='262.73' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>Validation</text>
+<text x='41.42' y='15.16' style='font-size: 9.00px;fill: #394252; font-family: "Arial";'>Validation minimum at epoch 28</text>
+</g>
+</svg>
