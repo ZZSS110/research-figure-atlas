@@ -437,7 +437,6 @@ window.ATLAS = {
         "累积分布",
         "经验分布",
         "cumulative",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "不选分箱或带宽，直接读出不超过某阈值的比例。",
@@ -720,7 +719,6 @@ window.ATLAS = {
         "删失",
         "risk table",
         "置信带",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "显示合成队列随时间的生存估计和删失。",
@@ -1302,7 +1300,8 @@ window.ATLAS = {
         "方形坐标",
         "一致性",
         "相关性",
-        "prediction vs observed"
+        "prediction vs observed",
+        "算法比较"
       ],
       "summary": "比较两种方法在同一批对象上的定量结果。",
       "recipe": "从完整的成对数值计算 Pearson r（图内记为 PCC）。等单位时让 x/y 使用相同范围和刻度，绘图区四边有细框。",
@@ -1341,7 +1340,8 @@ window.ATLAS = {
         "密度散点",
         "方形坐标",
         "大样本",
-        "预测比较"
+        "预测比较",
+        "算法比较"
       ],
       "summary": "数千个观测点堆叠时，用六边形计数看清中心和稀疏区。",
       "recipe": "用原始成对数值计算 PCC 和 n；六边形仅负责显示局部计数。保留共同范围、相同刻度和四边框。",
@@ -1561,7 +1561,7 @@ window.ATLAS = {
         "ES"
       ],
       "summary": "看一个基因集主要集中在有序列表的哪一端。",
-      "recipe": "沿预先排序的模拟基因逐个累计命中与未命中的权重，展示运行富集分数和命中刻线。",
+      "recipe": "沿预先排序的模拟基因逐个累积命中与未命中的权重，展示运行富集分数和命中刻线。",
       "design": "用对齐的坐标显示 ES 轨迹与命中位置，标峰值而非装饰。",
       "caution": "此模拟不做置换检验，不提供真实 P/FDR。ES、NES、显著性不能互换。",
       "paletteType": "categorical",
@@ -1769,7 +1769,6 @@ window.ATLAS = {
         "alpha diversity",
         "ASV",
         "物种丰度",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "比较不同抽样深度下预计能观察到的类别数。",
@@ -1864,21 +1863,20 @@ window.ATLAS = {
     },
     {
       "id": "read-nx",
-      "title": "读长累计 Nx 曲线",
+      "title": "读长累积 Nx 曲线",
       "en": "Read-length Nx curve",
       "category": "测序",
       "aliases": [
         "Nx",
         "N50",
         "read lengths",
-        "累计碱基",
+        "累积碱基",
         "测序质控",
         "length distribution",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "比较不同样本的长读段对总碱基产量的贡献。",
-      "recipe": "读段按长度降序排列，累计其碱基数；Nx 是达到总碱基数 x% 时对应的读长。",
+      "recipe": "读段按长度降序排列，累积其碱基数；Nx 是达到总碱基数 x% 时对应的读长。",
       "design": "标示 x=50% 和对应 N50，同时交代读段筛选条件。",
       "caution": "read N50 与 assembly contig N50 不是同一个对象；较高的 N50 也不保证测序质量更好。",
       "paletteType": "categorical",
@@ -2131,7 +2129,6 @@ window.ATLAS = {
         "竞争风险",
         "累积发生率",
         "生存",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "随时间比较特定事件的出现概率，同时考虑会阻止其发生的其他事件。",
@@ -2154,7 +2151,7 @@ window.ATLAS = {
       "domains": [
         "临床与生存"
       ],
-      "familyTitle": "随访累计事件与风险"
+      "familyTitle": "随访累积事件与风险"
     },
     {
       "id": "waterfall-mutations",
@@ -2375,7 +2372,8 @@ window.ATLAS = {
         "motif",
         "DRACH",
         "non-DRACH",
-        "pearson"
+        "pearson",
+        "算法比较"
       ],
       "summary": "看总体相关是否由某个基序组主导。",
       "recipe": "按基序切分模拟配对点，逐组用原点计算 r 和 n。",
@@ -2468,7 +2466,7 @@ window.ATLAS = {
     },
     {
       "id": "cumulative-yield",
-      "title": "累计测序产量",
+      "title": "累积测序产量",
       "en": "Cumulative sequencing yield",
       "category": "测序",
       "aliases": [
@@ -2477,13 +2475,12 @@ window.ATLAS = {
         "产量",
         "测序时长",
         "throughput",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "查看各次测序运行的碱基产量增长。",
-      "recipe": "按时间排序，累计已产出的碱基量。",
+      "recipe": "按时间排序，累积已产出的碱基量。",
       "design": "统一时间起点与单位。若平段代表停机或掉线，注明。",
-      "caution": "累计总量是单调结果，不等于某时点的瞬时速度。",
+      "caution": "累积总量是单调结果，不等于某时点的瞬时速度。",
       "paletteType": "categorical",
       "family": "cumulative-yield",
       "source": {
@@ -3283,7 +3280,8 @@ window.ATLAS = {
         "AP",
         "覆盖分层",
         "coverage",
-        "修饰评估"
+        "修饰评估",
+        "算法比较"
       ],
       "summary": "检查读段深度变化下的识别表现。",
       "recipe": "按模拟覆盖分层计算 PR，并保留每层 n 与阳性率基线。",
@@ -3318,7 +3316,8 @@ window.ATLAS = {
         "decision curve",
         "net benefit",
         "treat all",
-        "净获益"
+        "净获益",
+        "算法比较"
       ],
       "summary": "看不同决策阈值下模型相对于基线的净获益。",
       "recipe": "用模拟二分类预测和真实标签，在阈值处计算加权的 TP 与 FP。",
@@ -3352,7 +3351,8 @@ window.ATLAS = {
         "残差",
         "fitted",
         "回归诊断",
-        "heteroscedastic"
+        "heteroscedastic",
+        "算法比较"
       ],
       "summary": "检查拟合偏差和方差随拟合值变化的趋势。",
       "recipe": "对模拟数据实际拟合回归，画残差与预测值。",
@@ -3385,7 +3385,8 @@ window.ATLAS = {
         "cross validation",
         "split",
         "数据泄漏",
-        "拆分"
+        "拆分",
+        "算法比较"
       ],
       "summary": "说明独立样本如何分配到训练、验证和测试。",
       "recipe": "用离散块显示模拟来源组到拆分集合的映射。",
@@ -3418,7 +3419,8 @@ window.ATLAS = {
         "回归系数",
         "特征权重",
         "interval",
-        "置信区间"
+        "置信区间",
+        "算法比较"
       ],
       "summary": "比较模型各特征与响应的估计关联方向和不确定性。",
       "recipe": "对模拟数据拟合模型并显示系数点和估计区间。",
@@ -3518,14 +3520,13 @@ window.ATLAS = {
         "发现饱和",
         "read 下采样",
         "m6A",
-        "累计位点",
-        "累计曲线",
+        "累积位点",
         "累积曲线"
       ],
       "summary": "看追加 reads 还能发现多少新位点。",
-      "recipe": "取各批首先发现的位点，按累计 reads 统计并集。",
-      "design": "同图标读数与累计独立位点，斜率表示追加读数的边际发现量。",
-      "caution": "与每个深度独立调用不同，累计并集只增不减；不要把位点数当作准确性。",
+      "recipe": "取各批首先发现的位点，按累积 reads 统计并集。",
+      "design": "同图标读数与累积独立位点，斜率表示追加读数的边际发现量。",
+      "caution": "与每个深度独立调用不同，累积并集只增不减；不要把位点数当作准确性。",
       "source": {
         "journal": "Briefings in Bioinformatics",
         "year": 2024,
@@ -3546,7 +3547,7 @@ window.ATLAS = {
     },
     {
       "id": "nelson-aalen",
-      "title": "Nelson–Aalen 累计风险",
+      "title": "Nelson–Aalen 累积风险",
       "en": "Nelson–Aalen cumulative hazard",
       "category": "临床",
       "aliases": [
@@ -3554,13 +3555,12 @@ window.ATLAS = {
         "累积风险",
         "hazard",
         "删失",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "观察发生速率怎样随随访累积。",
       "recipe": "在每个事件时刻用事件数除以风险集大小，再按时间求和。",
-      "design": "保留阶梯形，与累计发生概率的图分开。",
-      "caution": "累计 hazard 不是概率，可以大于 1；删失个体从后续风险集移除。",
+      "design": "保留阶梯形，与累积发生概率的图分开。",
+      "caution": "累积 hazard 不是概率，可以大于 1；删失个体从后续风险集移除。",
       "source": {
         "journal": "BMJ Open Gastroenterology",
         "year": 2025,
@@ -3577,24 +3577,23 @@ window.ATLAS = {
         "nelson-aalen-default",
         "nelson-aalen-alt"
       ],
-      "familyTitle": "随访累计事件与风险"
+      "familyTitle": "随访累积事件与风险"
     },
     {
       "id": "competing-stacked-cif",
-      "title": "竞争风险堆叠累计发生率",
+      "title": "竞争风险堆叠累积发生率",
       "en": "Stacked competing-risk cumulative incidence",
       "category": "临床",
       "aliases": [
         "competing risk",
         "stacked CIF",
-        "累计发生率",
+        "累积发生率",
         "竞争风险",
         "Aalen Johansen",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "同时表示多种互斥的首次事件与无事件状态。",
-      "recipe": "用 Aalen–Johansen 递推估计两类事件的累计发生量，剩余为无事件概率。",
+      "recipe": "用 Aalen–Johansen 递推估计两类事件的累积发生量，剩余为无事件概率。",
       "design": "各色带厚度代表一种结局的概率，始终加总为一。",
       "caution": "不能把竞争事件直接按普通删失处理，再分别用 1−KM 相加。",
       "source": {
@@ -3613,7 +3612,7 @@ window.ATLAS = {
         "competing-stacked-cif-default",
         "competing-stacked-cif-alt"
       ],
-      "familyTitle": "随访累计事件与风险"
+      "familyTitle": "随访累积事件与风险"
     },
     {
       "id": "cumulative-coverage",
@@ -3625,7 +3624,6 @@ window.ATLAS = {
         "coverage uniformity",
         "累积分布",
         "覆盖均匀度",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "比较 reads 是否集中在少数基因组窗口。",
@@ -3660,7 +3658,8 @@ window.ATLAS = {
         "FPR",
         "漏检",
         "误报",
-        "detection error"
+        "detection error",
+        "算法比较"
       ],
       "summary": "直观看降低漏检会付出多少额外误报。",
       "recipe": "从同一组预测分数扫阈值，计算假阳性率和假阴性率。",
@@ -3694,7 +3693,8 @@ window.ATLAS = {
         "scalability",
         "内存",
         "运行时间",
-        "资源曲线"
+        "资源曲线",
+        "算法比较"
       ],
       "summary": "选择资源受限的分析工具时同时考虑耗时和峰值内存。",
       "recipe": "固定输入和硬件配置，对多次运行取中位数。",
@@ -3727,7 +3727,8 @@ window.ATLAS = {
         "消融",
         "paired AP",
         "差值区间",
-        "置信区间"
+        "置信区间",
+        "算法比较"
       ],
       "summary": "对比移除模块后性能变化，而不只看几根高低接近的柱。",
       "recipe": "按同一随机种子/数据划分配对，绘制去掉模块减去完整模型的平均 AP 差和区间。",
@@ -3762,7 +3763,8 @@ window.ATLAS = {
         "召回率",
         "保留率",
         "F1",
-        "Precision"
+        "Precision",
+        "算法比较"
       ],
       "summary": "同一阈值同时改变精确率、召回率以及高置信调用量。",
       "recipe": "从模拟分数扫阈值，记录 precision、recall、F1 与高置信两端保留比例。",
@@ -3797,7 +3799,8 @@ window.ATLAS = {
         "epoch",
         "validation loss",
         "训练曲线",
-        "过拟合"
+        "过拟合",
+        "算法比较"
       ],
       "summary": "诊断训练损失下降但验证损失回升的阶段。",
       "recipe": "用同一评估损失绘训练与验证，标出验证最小点。",
@@ -3864,12 +3867,11 @@ window.ATLAS = {
         "ECDF",
         "cumulative distribution",
         "测序错误率",
-        "累计分布",
-        "累计曲线",
+        "累积分布",
         "累积曲线"
       ],
       "summary": "读出错误率不超过任一给定阈值的读段占比。",
-      "recipe": "以每条读段的合成错误率为统计单位，计算经验累计分布。",
+      "recipe": "以每条读段的合成错误率为统计单位，计算经验累积分布。",
       "design": "用阶梯曲线强调经验分布；同图明确两组数据的单位。",
       "caution": "这里分母是读段数，不是碱基数；两种加权方式不可混用。",
       "source": {
@@ -3901,7 +3903,8 @@ window.ATLAS = {
         "leave one batch out",
         "held-out",
         "domain shift",
-        "批次泛化"
+        "批次泛化",
+        "算法比较"
       ],
       "summary": "显示总体均值可能掩盖的跨批次性能差别。",
       "recipe": "每批用未参与该折训练的数据评估两个模型；按批次连接同测试样本的点。",
@@ -4571,7 +4574,6 @@ window.ATLAS = {
         "物种累积曲线",
         "样本数",
         "richness by site",
-        "累计曲线",
         "累积曲线"
       ],
       "summary": "检查增加独立调查样点时，累积检出的物种数有没有趋于饱和。",
@@ -6067,7 +6069,7 @@ window.ATLAS = {
     },
     {
       "id": "read-nx-default",
-      "name": "读长累计 Nx 曲线 · 默认配色",
+      "name": "读长累积 Nx 曲线 · 默认配色",
       "type": "categorical",
       "colors": [
         "#4167B1",
@@ -6078,7 +6080,7 @@ window.ATLAS = {
     },
     {
       "id": "read-nx-alt",
-      "name": "读长累计 Nx 曲线 · 备选",
+      "name": "读长累积 Nx 曲线 · 备选",
       "type": "categorical",
       "colors": [
         "#18786E",
@@ -6469,7 +6471,7 @@ window.ATLAS = {
     },
     {
       "id": "cumulative-yield-default",
-      "name": "累计测序产量 · 默认配色",
+      "name": "累积测序产量 · 默认配色",
       "type": "categorical",
       "colors": [
         "#4167B1",
@@ -6480,7 +6482,7 @@ window.ATLAS = {
     },
     {
       "id": "cumulative-yield-alt",
-      "name": "累计测序产量 · 备选",
+      "name": "累积测序产量 · 备选",
       "type": "categorical",
       "colors": [
         "#67489B",
@@ -7223,7 +7225,7 @@ window.ATLAS = {
     },
     {
       "id": "nelson-aalen-default",
-      "name": "Nelson–Aalen 累计风险 · 默认配色",
+      "name": "Nelson–Aalen 累积风险 · 默认配色",
       "type": "categorical",
       "colors": [
         "#315D96",
@@ -7236,7 +7238,7 @@ window.ATLAS = {
     },
     {
       "id": "nelson-aalen-alt",
-      "name": "Nelson–Aalen 累计风险 · 备选",
+      "name": "Nelson–Aalen 累积风险 · 备选",
       "type": "categorical",
       "colors": [
         "#684498",
@@ -7249,7 +7251,7 @@ window.ATLAS = {
     },
     {
       "id": "competing-stacked-cif-default",
-      "name": "竞争风险堆叠累计发生率 · 默认配色",
+      "name": "竞争风险堆叠累积发生率 · 默认配色",
       "type": "categorical",
       "colors": [
         "#315D96",
@@ -7262,7 +7264,7 @@ window.ATLAS = {
     },
     {
       "id": "competing-stacked-cif-alt",
-      "name": "竞争风险堆叠累计发生率 · 备选",
+      "name": "竞争风险堆叠累积发生率 · 备选",
       "type": "categorical",
       "colors": [
         "#684498",
@@ -8087,6 +8089,8 @@ window.ATLAS = {
       "通用分析",
       [
         "算法与基准",
+        "生信工具比较",
+        "神经网络比较",
         "通用统计与表达"
       ]
     ]

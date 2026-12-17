@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查找科研配色，按分类、连续和发散色板筛选，复制 HEX 色值。">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>配色 · 科研图谱</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=benchmark1">
+  <script src="./data.js?v=benchmark1" defer></script>
+  <script src="./palette.js?v=benchmark1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" id="brand" href="./#gallery"><img src="./icon.svg" width="33" height="33" alt=""><span>科研图谱<small>FIGURE ATLAS</small></span></a>
+      <nav aria-label="主要导航">
+        <a href="./#gallery" id="nav-gallery">图例</a>
+        <a href="./palettes.html" id="nav-palettes" aria-current="page">配色</a>
+        <a href="./?view=favorites#library" id="nav-favorites"><span aria-hidden="true">☆</span> 收藏</a>
+        <a href="./#skill" id="nav-skill">Skill</a>
+      </nav>
+      <label class="theme-control" for="theme-choice" title="网站主题">
+        <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M20.8 15.5a8.3 8.3 0 0 1-12.3-12A8.8 8.8 0 1 0 20.8 15.5Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sr-only">网站主题</span><span id="theme-display" class="theme-display" aria-hidden="true">跟随系统</span>
+        <select id="theme-choice">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">暗色</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="palettes" id="palettes" aria-labelledby="palette-title">
+      <div class="section-head">
+        <h1 id="palette-title">配色</h1><p id="palette-count" class="result-count" role="status"></p>
+      </div>
+      <label class="palette-search"><span>搜索色板</span><input id="palette-search" type="search" placeholder="图型名称或 HEX 色值" autocomplete="off" spellcheck="false"></label>
+      <div class="palette-filters" id="palette-filters" aria-label="按色板用途筛选"></div>
+      <div class="palette-grid" id="palette-list"></div>
+      <p id="palette-empty" class="empty" hidden>没有匹配的色板。</p>
+      <div class="palette-more"><button type="button" class="button secondary" id="palette-more" hidden>显示更多色板</button></div>
+      <aside class="editor-note">
+        <div><strong>导出与投稿</strong><p>轴应注明量和单位。用点形、线型和标签补足颜色编码，避免只靠颜色区分类别。本图鉴的 SVG 保留可编辑文字；投稿时查看目标期刊的尺寸与格式要求。</p></div>
+        <a href="https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/" target="_blank" rel="noopener noreferrer">Nature 制图规范 ↗</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><div><strong>科研图谱</strong></div><a href="#main">回到顶部 ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

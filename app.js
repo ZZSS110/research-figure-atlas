@@ -5,7 +5,6 @@
   const entries = data.entries;
   const palettes = new Map(data.palettes.map((p) => [p.id, p]));
   const names = {categorical:"分类色板", sequential:"连续色阶", diverging:"发散色阶"};
-  const typeOrder = ["categorical","sequential","diverging"];
   const categoryOrder = ["全部","分布","关系","差异","矩阵","多维"];
   const favoriteKey = "figure-atlas-favorites-v1";
   const viewKey = "figure-atlas-gallery-view-v1";
@@ -16,7 +15,7 @@
     if (!families.has(group)) families.set(group, []);
     families.get(group).push(e);
   }
-  const state = {category:"全部", domain:"all", family:"all", viewMode:"grouped", paletteFilter:"all", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
+  const state = {category:"全部", domain:"all", family:"all", viewMode:"grouped", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
   const codeCache = new Map();
   const dialog = $("detail");
   const search = $("search");
@@ -134,6 +133,7 @@
   }
   function route() {
     const hash = location.hash.slice(1);
+    if (hash === "palettes") {location.replace(new URL("./palettes.html",location.href).href); return;}
     if (hash.startsWith("plot/")) {
       try {
         const id = decodeURIComponent(hash.slice(5));
@@ -144,10 +144,10 @@
       navFromDialog = true;
       dialog.close();
     }
-    const group = hash === "skill" ? "skill" : hash === "palettes" ? "palettes" : "gallery";
+    const group = hash === "skill" ? "skill" : "gallery";
     const leavingSkill = activeView === "skill" && group !== "skill";
     if (group === "skill" && activeView !== "skill") galleryScroll = window.scrollY;
-    for (const id of ["gallery","library","palettes"]) $(id).hidden = group === "skill";
+    for (const id of ["gallery","library"]) $(id).hidden = group === "skill";
     $("skill").hidden = group !== "skill";
     if (activeView !== group && group === "skill") {
       requestAnimationFrame(() => {
@@ -157,16 +157,15 @@
       });
     } else if (leavingSkill) {
       requestAnimationFrame(() => {
-        if (location.hash === "#palettes" || location.hash === "#library") {
-          const target = location.hash === "#palettes" ? "palettes" : "library";
-          $(target).scrollIntoView({block:"start",behavior:"instant"});
+        if (location.hash === "#library") {
+          $("library").scrollIntoView({block:"start",behavior:"instant"});
         } else if (!location.hash.startsWith("#plot/")) {
           window.scrollTo({top:galleryScroll,behavior:"instant"});
         }
       });
     }
     activeView = group;
-    for (const nav of ["gallery","palettes","skill"]) {
+    for (const nav of ["gallery","skill"]) {
       const link = $("nav-" + nav);
       if (nav === group && (group !== "gallery" || !state.favoritesOnly)) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
@@ -228,7 +227,7 @@
     }
   }
   function normalize(value) {
-    return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\p{Pd}_]/gu," ").replace(/\s+/g," ").trim();
+    return String(value ?? "").normalize("NFKC").toLowerCase().replace(/累计/g,"累积").replace(/[\p{Pd}_]/gu," ").replace(/\s+/g," ").trim();
   }
   function searchIndex(entry) {
     const source = entry.source || {};
@@ -302,7 +301,8 @@
     $("library-title").textContent = state.favoritesOnly ? "已收藏的图例" : "图例";
     $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
     $("clear-search").hidden = search.value.length === 0;
-    $("quick-cumulative").setAttribute("aria-pressed",String(normalize(search.value) === "累计曲线"));
+    $("quick-cumulative").setAttribute("aria-pressed",String(["累积曲线","累计曲线"].includes(normalize(search.value))));
+    $("quick-benchmark").setAttribute("aria-pressed",String(normalize(search.value) === "算法比较"));
     $("view-grouped").setAttribute("aria-pressed",String(grouped));
     $("view-expanded").setAttribute("aria-pressed",String(!grouped));
     $("view-expanded").textContent = "展开全部 " + found.length + " 个示例";
@@ -425,39 +425,6 @@
     }
     const hex = p.colors.join(" · ");
     container.append(row,el("div","hexvalues",hex));
-  }
-  function paletteList() {
-    const seen = new Set();
-    return data.palettes.filter((p) => {
-      const signature = p.type + ":" + p.colors.join(",");
-      if (seen.has(signature)) return false;
-      seen.add(signature);
-      return state.paletteFilter === "all" || state.paletteFilter === p.type;
-    });
-  }
-  function paintPalettes() {
-    const items = paletteList().map((p) => {
-      const item = el("article","palette-card");
-      item.append(el("h3","",p.name),el("p","type-label",names[p.type] || p.type));
-      paintSwatches(p,item);
-      item.append(el("p","",p.usage));
-      const actions = el("div","palette-actions");
-      actions.append(button("复制 HEX","text-action",() => copyText(p.colors.join(", "),"已复制色值")));
-      if (p.url) actions.append(external("选色依据 ↗",p.url,"text-action"));
-      item.append(actions); return item;
-    });
-    $("palette-list").replaceChildren(...items);
-  }
-  function paintPaletteFilters() {
-    $("palette-filters").replaceChildren(...[["all","全部色板"],...typeOrder.map((id) => [id,names[id]])].map(([id,label]) => {
-      const b = button(label,"filter",() => {
-        state.paletteFilter = id;
-        for (const item of $("palette-filters").children) item.setAttribute("aria-pressed",String(b === item));
-        paintPalettes();
-      });
-      b.setAttribute("aria-pressed",String(state.paletteFilter === id));
-      return b;
-    }));
   }
   function openPlot(entry) {
     if (dialog.open && state.selected === entry) return;
@@ -681,14 +648,16 @@
     state.domain = domainSelect.value;
     persistView(); paintGallery();
   });
-  $("quick-cumulative").addEventListener("click",() => {
-    const clear = normalize(search.value) === "累计曲线";
+  function quickFilter(terms) {
+    const clear = terms.includes(normalize(search.value));
     if (clear) {search.value = ""; persistView(); paintGallery(); return;}
-    search.value = "累计曲线";
+    search.value = terms[0];
     state.category = "全部"; state.domain = "all"; state.family = "all"; state.favoritesOnly = false;
     familySelect.value = state.family; domainSelect.value = state.domain;
     updateFamilyLabel(); persistView(); paintFilters(); paintGallery();
-  });
+  }
+  $("quick-cumulative").addEventListener("click",() => quickFilter(["累积曲线","累计曲线"]));
+  $("quick-benchmark").addEventListener("click",() => quickFilter(["算法比较"]));
   familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});
   $("clear-search").addEventListener("click",() => {search.value = ""; persistView(); paintGallery(); search.focus();});
   $("reset").addEventListener("click",() => {reset(); search.focus();});
@@ -699,7 +668,7 @@
     route();
     $("library").scrollIntoView({block:"start"});
   });
-  for (const id of ["brand","nav-gallery","nav-palettes"]) $(id).addEventListener("click",() => {
+  for (const id of ["brand","nav-gallery"]) $(id).addEventListener("click",() => {
     if (state.favoritesOnly) {state.favoritesOnly = false; paintGallery(); route();}
   });
   document.addEventListener("keydown",(ev) => {
@@ -715,5 +684,12 @@
     $("main").focus();
   });
   window.addEventListener("hashchange",route);
-  restoreView(); paintDomains(); paintFamilySelect(); paintFilters(); paintGallery(); paintPaletteFilters(); paintPalettes(); paintSkill(); route();
+  restoreView();
+  const pageURL = new URL(location.href);
+  if (pageURL.searchParams.get("view") === "favorites") {
+    state.favoritesOnly = true;
+    pageURL.searchParams.delete("view");
+    history.replaceState(null,"",pageURL);
+  }
+  paintDomains(); paintFamilySelect(); paintFilters(); paintGallery(); paintSkill(); route();
 })();
