@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向生物和生信的科研绘图图谱。查找已发表图例、用 R 复现、对比科研配色，并下载可编辑 SVG。">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>科研图谱 · Figure Atlas</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" id="brand" href="#gallery"><img src="./icon.svg" width="33" height="33" alt=""><span>科研图谱<small>FIGURE ATLAS</small></span></a>
+      <nav aria-label="主要导航">
+        <a href="#gallery" id="nav-gallery" aria-current="page">图例</a>
+        <a href="#palettes" id="nav-palettes">配色</a>
+        <button type="button" id="nav-favorites" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+      </nav>
+      <span class="edition">BIOLOGY / BIOINFORMATICS</span>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" id="gallery" aria-labelledby="hero-title">
+      <div class="hero-body">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PAPER → PLOT → R</p>
+        <h1 id="hero-title">科研绘图，<br class="mobile-break">从一张好图开始。</h1>
+        <p class="hero-desc">找论文里的图例，试一组配色，再用 R 画成自己的图。</p>
+        <form role="search" id="search-form" class="search-form">
+          <label for="search" class="sr-only">搜索图型、相关术语、论文</label>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.75" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 4.3 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="search" placeholder="搜索图型、关键词或论文，如「热图」「DEG」" autocomplete="off" spellcheck="false">
+          <button type="button" id="clear-search" aria-label="清除搜索" hidden>×</button>
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+      </div>
+      <figure class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 268" fill="none" focusable="false">
+          <defs><pattern id="hero-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#63836f" stroke-opacity=".2"/></pattern></defs>
+          <rect x="0" y="0" width="420" height="268" fill="url(#hero-grid)"/>
+          <path d="M30 214H395M30 36V214" stroke="#5a7663" stroke-opacity=".5"/>
+          <path d="M31 211C73 207 102 193 126 169C135 160 141 145 152 129C172 97 192 83 213 88C237 93 253 119 266 149C278 177 298 199 343 207C357 209 380 212 395 212V214H31Z" fill="#5e9575" fill-opacity=".21"/>
+          <path d="M31 211C73 207 102 193 126 169C135 160 141 145 152 129C172 97 192 83 213 88C237 93 253 119 266 149C278 177 298 199 343 207C357 209 380 212 395 212" stroke="#387358" stroke-width="2.7"/>
+          <path d="M31 212C80 213 142 209 179 183C207 164 218 145 233 126C248 107 265 104 281 113C305 126 314 148 329 171C345 196 368 208 395 210" stroke="#ae694e" stroke-width="2.3" stroke-dasharray="6 5"/>
+          <path d="M208 88V214M275 110V214" stroke="#416957" stroke-opacity=".6" stroke-dasharray="3 5"/>
+          <circle cx="208" cy="87.5" r="5" fill="#387358" stroke="#e7efe3" stroke-width="2"/><circle cx="275" cy="110" r="5" fill="#ae694e" stroke="#e7efe3" stroke-width="2"/>
+          <text x="31" y="27">FIG 01 / KDE</text><text x="396" y="243" text-anchor="end">FIGURE ATLAS</text>
+        </svg>
+      </figure>
+    </section>
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <div><p class="eyebrow">THE COLLECTION</p><h2 id="library-title">图型图鉴</h2></div>
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="filter-bar" id="filters" aria-label="按用途筛选"></div>
+      <div class="grid" id="results"></div>
+      <div id="empty" class="empty" hidden>
+        <h3 id="empty-title">没找到匹配的图。</h3>
+        <p id="empty-text">试试「火山图」「density」或重置筛选。</p>
+        <button type="button" class="button secondary" id="reset">查看全部图例</button>
+      </div>
+      <noscript><p class="empty">请启用 JavaScript 以使用检索、配色与代码预览。</p></noscript>
+    </section>
+    <section class="palettes" id="palettes" aria-labelledby="palette-title">
+      <div class="section-head">
+        <div><p class="eyebrow">COLOR FIELD GUIDE</p><h2 id="palette-title">配色指南</h2></div>
+        <p class="result-count">先匹配数据，再选颜色。</p>
+      </div>
+      <div class="palette-filters" id="palette-filters" aria-label="按色板用途筛选"></div>
+      <div class="palette-grid" id="palette-list"></div>
+      <aside class="editor-note">
+        <div><strong>导出与投稿</strong><p>轴应注明量和单位。用点形、线型和标签补足颜色编码，避免只靠颜色区分类别。本图鉴的 SVG 保留可编辑文字；投稿时查看目标期刊的尺寸与格式要求。</p></div>
+        <a href="https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/" target="_blank" rel="noopener noreferrer">Nature 制图规范 ↗</a>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><div><strong>科研图谱</strong><p>论文出处供查阅；示例为独立 R 绘制，使用模拟数据，非原文实验结果。</p></div><a href="#gallery">回到顶部 ↑</a></div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-top">
+      <div><p class="eyebrow" id="detail-kicker">FIGURE NOTE</p><h2 id="detail-title"></h2><p id="detail-en" class="en-name"></p></div>
+      <button class="close-button" id="close-detail" type="button" aria-label="关闭图例" autofocus>×</button>
+    </div>
+    <div id="detail-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
