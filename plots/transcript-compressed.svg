@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='478.80pt' height='248.40pt' viewBox='0 0 478.80 248.40'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NzguODB8MC4wMHwyNDguNDA='>
+    <rect x='0.00' y='0.00' width='478.80' height='248.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NzguODB8MC4wMHwyNDguNDA=)'>
+<rect x='0.00' y='0.000000000000057' width='478.80' height='248.40' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNTUuOTJ8NDY0Ljg1fDY0LjE5fDIyNS43MA=='>
+    <rect x='55.92' y='64.19' width='408.93' height='161.50' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTUuOTJ8NDY0Ljg1fDY0LjE5fDIyNS43MA==)'>
+<rect x='55.92' y='64.19' width='408.93' height='161.50' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='126.74' y1='94.64' x2='238.88' y2='94.64' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='274.21' y1='94.64' x2='295.72' y2='94.64' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='355.63' y1='94.64' x2='377.14' y2='94.64' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='126.74' y1='142.78' x2='295.72' y2='142.78' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='355.63' y1='142.78' x2='377.14' y2='142.78' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='202.01' y1='190.92' x2='223.52' y2='190.92' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='274.21' y1='190.92' x2='295.72' y2='190.92' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='355.63' y1='190.92' x2='377.14' y2='190.92' style='stroke-width: 0.96; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='181.73' y1='94.64' x2='183.88' y2='94.64' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='180.08,96.84 183.88,94.64 180.08,92.44 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='283.89' y1='94.64' x2='286.04' y2='94.64' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='282.23,96.84 286.04,94.64 282.23,92.44 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='365.31' y1='94.64' x2='367.46' y2='94.64' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='363.65,96.84 367.46,94.64 363.65,92.44 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='210.15' y1='142.78' x2='212.30' y2='142.78' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='208.50,144.97 212.30,142.78 208.50,140.58 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='365.31' y1='142.78' x2='367.46' y2='142.78' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='363.65,144.97 367.46,142.78 363.65,140.58 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='211.69' y1='190.92' x2='213.84' y2='190.92' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='210.03,193.11 213.84,190.92 210.03,188.72 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='283.89' y1='190.92' x2='286.04' y2='190.92' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='282.23,193.11 286.04,190.92 282.23,188.72 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<line x1='365.31' y1='190.92' x2='367.46' y2='190.92' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<polyline points='363.65,193.11 367.46,190.92 363.65,188.72 ' style='stroke-width: 0.81; stroke: #7A838D; stroke-linecap: butt;' />
+<rect x='74.51' y='89.49' width='52.23' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='238.88' y='89.49' width='35.33' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='295.72' y='89.49' width='59.91' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='377.14' y='89.49' width='69.13' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='74.51' y='137.63' width='52.23' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='295.72' y='137.63' width='59.91' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='377.14' y='137.63' width='56.84' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='148.24' y='185.76' width='53.77' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='223.52' y='185.76' width='50.69' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='295.72' y='185.76' width='59.91' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='377.14' y='185.76' width='39.94' height='10.30' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<rect x='95.25' y='85.01' width='31.49' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='238.88' y='85.01' width='35.33' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='295.72' y='85.01' width='59.91' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='377.14' y='85.01' width='24.58' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='95.25' y='133.15' width='31.49' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='295.72' y='133.15' width='59.91' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='377.14' y='133.15' width='24.58' height='19.26' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<line x1='135.29' y1='214.30' x2='139.69' y2='209.89' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='135.29' y1='209.89' x2='139.69' y2='214.30' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='210.56' y1='214.30' x2='214.97' y2='209.89' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='210.56' y1='209.89' x2='214.97' y2='214.30' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='282.76' y1='214.30' x2='287.17' y2='209.89' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='282.76' y1='209.89' x2='287.17' y2='214.30' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='364.18' y1='214.30' x2='368.59' y2='209.89' style='stroke-width: 0.99; stroke: #6A7280;' />
+<line x1='364.18' y1='209.89' x2='368.59' y2='214.30' style='stroke-width: 0.99; stroke: #6A7280;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NzguODB8MC4wMHwyNDguNDA=)'>
+<text x='50.54' y='97.94' text-anchor='end' style='font-size: 9.60px;fill: #273444; font-family: "Arial";'>Isoform A</text>
+<text x='50.54' y='146.07' text-anchor='end' style='font-size: 9.60px;fill: #273444; font-family: "Arial";'>Isoform B</text>
+<text x='50.54' y='194.21' text-anchor='end' style='font-size: 9.60px;fill: #273444; font-family: "Arial";'>Isoform C</text>
+<text x='260.39' y='236.94' text-anchor='middle' style='font-size: 12.00px;fill: #273444; font-family: "Arial";'>Compressed locus (crosses mark shortened gaps; not to scale)</text>
+<rect x='178.86' y='23.00' width='163.06' height='29.24' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='184.83' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='185.54' y='29.69' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5D85;' />
+<rect x='234.32' y='28.98' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='234.75' y='29.42' width='16.40' height='16.40' style='stroke-width: 0.66; stroke: #566879; stroke-linecap: butt; stroke-linejoin: miter; fill: #DDE7EE;' />
+<text x='208.09' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>CDS</text>
+<text x='257.57' y='40.92' style='font-size: 9.60px; font-family: "Arial";'>Exon outside CDS</text>
+<text x='55.92' y='15.16' style='font-size: 9.00px;fill: #384759; font-family: "Arial";'>Exon widths preserved; the same intron compression applied to every isoform</text>
+</g>
+</svg>
