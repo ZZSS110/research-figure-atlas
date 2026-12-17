@@ -511,7 +511,8 @@
     const paper = entry.source || {};
     if (paper.url) {
       const source = el("section","source-panel");
-      source.append(el("h3","",paper.kind === "analogous" ? "同图型论文参考" : "论文图例"));
+      source.append(el("h3","",paper.kind === "method" ? "绘图方法参考" : paper.kind === "analogous" ? "同图型论文参考" : "论文图例"));
+      if (paper.kind === "method") source.append(el("p","","此处链接到方法或工具的原始文档，不是论文面板。"));
       if (paper.kind === "analogous") source.append(el("p","","原文用于对照同类图型，不是当前示例的同一版式。"));
       const title = el("p","source-name");
       title.append(external((paper.title || paper.journal || "原文") + " ↗",paper.url));

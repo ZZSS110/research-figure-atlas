@@ -224,7 +224,8 @@ window.ATLAS = {
         "pca-default",
         "pca-alt"
       ],
-      "family": "pca"
+      "family": "pca",
+      "familyTitle": "PCA 分布与载荷"
     },
     {
       "id": "boxplot",
@@ -895,7 +896,8 @@ window.ATLAS = {
       "paletteIds": [
         "precision-recall-default",
         "precision-recall-alt"
-      ]
+      ],
+      "familyTitle": "PR 曲线及分层评估"
     },
     {
       "id": "roc",
@@ -1298,7 +1300,8 @@ window.ATLAS = {
       "paletteIds": [
         "manhattan-default",
         "manhattan-alt"
-      ]
+      ],
+      "familyTitle": "全基因组与局部关联"
     },
     {
       "id": "qq-plot",
@@ -1495,7 +1498,8 @@ window.ATLAS = {
       "paletteIds": [
         "stoichiometry-default",
         "stoichiometry-alt"
-      ]
+      ],
+      "familyTitle": "RNA 修饰比例校准"
     },
     {
       "id": "atactss",
@@ -2078,6 +2082,1096 @@ window.ATLAS = {
       ],
       "familyTitle": "层次关系树",
       "familyPrimary": false
+    },
+    {
+      "id": "regional-gwas",
+      "title": "区域关联图",
+      "en": "Regional association plot",
+      "category": "基因组",
+      "aliases": [
+        "regional GWAS",
+        "LocusZoom",
+        "LD",
+        "关联峰",
+        "局部曼哈顿"
+      ],
+      "summary": "放大一个关联峰，查看邻近变异与先导变异的连锁关系。",
+      "recipe": "位置与 −log₁₀(P) 正交编码，颜色表示相对先导变异的模拟 r²。",
+      "design": "标明参考区间和 lead SNP；不要让 LD 颜色与显著性颜色混淆。",
+      "caution": "LD 高不代表共因果；真实研究注明祖源、参考面板与坐标版本。",
+      "paletteType": "sequential",
+      "family": "manhattan",
+      "source": {
+        "journal": "npj Parkinson’s Disease",
+        "year": 2023,
+        "panel": "Fig. 4",
+        "title": "Genome-wide association study using whole-genome sequencing identifies risk loci for Parkinson’s disease in Chinese population",
+        "url": "https://www.nature.com/articles/s41531-023-00456-6#Fig4"
+      },
+      "paletteIds": [
+        "regional-gwas-default",
+        "regional-gwas-alt"
+      ],
+      "familyTitle": "全基因组与局部关联"
+    },
+    {
+      "id": "chromosome-ideogram",
+      "title": "染色体示意图",
+      "en": "Chromosome ideogram",
+      "category": "基因组",
+      "aliases": [
+        "ideogram",
+        "染色体带",
+        "karyogram",
+        "基因位点",
+        "全基因组"
+      ],
+      "summary": "概览位点在多条染色体上的分布。",
+      "recipe": "用模拟长度和示意区带绘染色体，再把候选位置对齐。",
+      "design": "强调区带与标记；编号和坐标单位应一致。",
+      "caution": "这是模拟区带，不可代替实测核型或参考基因组 ideogram。",
+      "paletteType": "categorical",
+      "family": "chromosome-ideogram",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 1a",
+        "title": "Genome maps across 26 human populations reveal population-specific patterns of structural variation",
+        "url": "https://www.nature.com/articles/s41467-019-08992-7#Fig1"
+      },
+      "paletteIds": [
+        "chromosome-ideogram-default",
+        "chromosome-ideogram-alt"
+      ]
+    },
+    {
+      "id": "motif-pcc-facets",
+      "title": "按基序分面的 PCC",
+      "en": "Motif-stratified Pearson scatter",
+      "category": "关系",
+      "aliases": [
+        "PCC",
+        "分面相关",
+        "motif",
+        "DRACH",
+        "non-DRACH",
+        "pearson"
+      ],
+      "summary": "看总体相关是否由某个基序组主导。",
+      "recipe": "按基序切分模拟配对点，逐组用原点计算 r 和 n。",
+      "design": "所有轴范围与比例共享，面板左上角分别标注。",
+      "caution": "只比较各面板可调用的同定义对象，别用相关替代一致性。",
+      "paletteType": "categorical",
+      "family": "pcc-scatter",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 7a",
+        "title": "Comprehensive discovery of m6A sites in the human transcriptome at single-molecule resolution",
+        "url": "https://www.nature.com/articles/s41467-025-67417-w#Fig7",
+        "kind": "analogous"
+      },
+      "paletteIds": [
+        "motif-pcc-facets-default",
+        "motif-pcc-facets-alt"
+      ]
+    },
+    {
+      "id": "splice-psi",
+      "title": "外显子纳入率 PSI",
+      "en": "Splice inclusion PSI",
+      "category": "基因组",
+      "aliases": [
+        "PSI",
+        "percent spliced in",
+        "剪接",
+        "外显子纳入率"
+      ],
+      "summary": "比较同一剪接事件在多个样本中的纳入比例。",
+      "recipe": "根据模拟纳入和跳过支持量算每样本比例，再显示分组。",
+      "design": "保留样本级观测与分母，百分比轴固定。",
+      "caution": "不同转录本共享连接时不能简单做分母；无可调用 reads 不是 PSI=0。",
+      "paletteType": "categorical",
+      "family": "splice-psi",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 6a,b",
+        "title": "Single cell and spatial alternative splicing analysis with Nanopore long read sequencing",
+        "url": "https://www.nature.com/articles/s41467-025-60902-2#Fig6"
+      },
+      "paletteIds": [
+        "splice-psi-default",
+        "splice-psi-alt"
+      ]
+    },
+    {
+      "id": "read-quality-length",
+      "title": "读长–读段质量图",
+      "en": "Read length versus read quality",
+      "category": "测序",
+      "aliases": [
+        "read Q",
+        "Phred",
+        "读长质量",
+        "测序质控",
+        "NanoPlot"
+      ],
+      "summary": "检查长读段是否集中在较低质量区。",
+      "recipe": "将模拟读长与平均读段 Q 画在二维坐标，必要时用密度或阈值。",
+      "design": "轴单位分开说明，不使用双纵轴代表两变量。",
+      "caution": "单个 Q 不能解释错误类型，比较时统一过滤和 basecaller。",
+      "paletteType": "sequential",
+      "family": "read-quality-length",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2018,
+        "panel": "Fig. 1e",
+        "title": "NanoPack: visualizing and processing long-read sequencing data",
+        "url": "https://doi.org/10.1093/bioinformatics/bty149"
+      },
+      "paletteIds": [
+        "read-quality-length-default",
+        "read-quality-length-alt"
+      ]
+    },
+    {
+      "id": "cumulative-yield",
+      "title": "累计测序产量",
+      "en": "Cumulative sequencing yield",
+      "category": "测序",
+      "aliases": [
+        "yield",
+        "cumulative bases",
+        "产量",
+        "测序时长",
+        "throughput"
+      ],
+      "summary": "查看各次测序运行的碱基产量增长。",
+      "recipe": "按时间排序，累计已产出的碱基量。",
+      "design": "统一时间起点与单位。若平段代表停机或掉线，注明。",
+      "caution": "累计总量是单调结果，不等于某时点的瞬时速度。",
+      "paletteType": "categorical",
+      "family": "cumulative-yield",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2018,
+        "panel": "Fig. 1a",
+        "title": "NanoPack: visualizing and processing long-read sequencing data",
+        "url": "https://doi.org/10.1093/bioinformatics/bty149"
+      },
+      "paletteIds": [
+        "cumulative-yield-default",
+        "cumulative-yield-alt"
+      ]
+    },
+    {
+      "id": "pore-occupancy",
+      "title": "孔道状态堆积面积图",
+      "en": "Pore state occupancy",
+      "category": "测序",
+      "aliases": [
+        "pore",
+        "occupancy",
+        "MinKNOW",
+        "堆积面积",
+        "孔道状态"
+      ],
+      "summary": "随时间观察不同状态的孔道组成。",
+      "recipe": "基于互斥的模拟状态画随时间变化的面积，保持总量守恒。",
+      "design": "固定颜色与层顺序，区分有用状态与不可用状态。",
+      "caution": "总孔道数和纳入分母必须说明，状态组成不等于数据质量。",
+      "paletteType": "categorical",
+      "family": "pore-occupancy",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2023,
+        "panel": "Fig. 1f",
+        "title": "capTEs enables locus-specific dissection of transcriptional outputs from reference and nonreference transposable elements",
+        "url": "https://www.nature.com/articles/s42003-023-05349-1#Fig1",
+        "kind": "analogous"
+      },
+      "paletteIds": [
+        "pore-occupancy-default",
+        "pore-occupancy-alt"
+      ]
+    },
+    {
+      "id": "perbase-quality",
+      "title": "逐位置质量分位带",
+      "en": "Per-position quality quantiles",
+      "category": "测序",
+      "aliases": [
+        "FastQC",
+        "per-base quality",
+        "position",
+        "IQR",
+        "碱基质量"
+      ],
+      "summary": "定位读段中特定位置的质量下降或离散。",
+      "recipe": "按位置汇总模拟的 Phred 中位数及四分位数。",
+      "design": "分位带和中位线保持明显区分；标注带是 IQR。",
+      "caution": "IQR 表示中间一半观测，不是均值的置信区间。",
+      "paletteType": "categorical",
+      "family": "perbase-quality",
+      "source": {
+        "journal": "BMC Genomics",
+        "year": 2023,
+        "panel": "Fig. 7a–c",
+        "title": "CryoGrid-PIXUL-RNA: high throughput RNA isolation platform for tissue transcript analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408117/pdf/#page=11"
+      },
+      "paletteIds": [
+        "perbase-quality-default",
+        "perbase-quality-alt"
+      ]
+    },
+    {
+      "id": "gene-body-profile",
+      "title": "标准化基因体覆盖图",
+      "en": "Scaled gene-body coverage",
+      "category": "测序",
+      "aliases": [
+        "gene body",
+        "coverage profile",
+        "5 prime",
+        "3 prime",
+        "基因体覆盖"
+      ],
+      "summary": "检查从转录本 5′ 到 3′ 的覆盖偏倚。",
+      "recipe": "按转录方向对齐，并把长度换算为可比较的相对位置。",
+      "design": "在轴端明确 5′ 和 3′；写清归一化方案。",
+      "caution": "相对覆盖不表示绝对表达，也不替代 isoform 层级的检查。",
+      "paletteType": "categorical",
+      "family": "gene-body-profile",
+      "source": {
+        "journal": "BMC Genomics",
+        "year": 2023,
+        "panel": "Fig. 7e–g",
+        "title": "CryoGrid-PIXUL-RNA: high throughput RNA isolation platform for tissue transcript analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408117/pdf/#page=11"
+      },
+      "paletteIds": [
+        "gene-body-profile-default",
+        "gene-body-profile-alt"
+      ]
+    },
+    {
+      "id": "regional-ld",
+      "title": "区域 LD 三角图",
+      "en": "Triangular LD heatmap",
+      "category": "基因组",
+      "aliases": [
+        "LD",
+        "r2",
+        "连锁不平衡",
+        "三角矩阵",
+        "haplotype"
+      ],
+      "summary": "展示相邻变异之间的成对连锁关系。",
+      "recipe": "从模拟基因型计算成对 r²，画三角矩阵。",
+      "design": "用 0–1 连续色阶，保持变异顺序和边界一致。",
+      "caution": "真实分析要确认祖源、缺失处理和 SNP 定义，不从色块单独推出因果。",
+      "paletteType": "sequential",
+      "family": "regional-ld",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 6 (lower panels)",
+        "title": "A GWAS in Latin Americans highlights the convergent evolution of lighter skin pigmentation in Eurasia",
+        "url": "https://www.nature.com/articles/s41467-018-08147-0#Fig6"
+      },
+      "paletteIds": [
+        "regional-ld-default",
+        "regional-ld-alt"
+      ]
+    },
+    {
+      "id": "bedmethyl-track",
+      "title": "位点修饰比例轨道",
+      "en": "Site methylation track",
+      "category": "测序",
+      "aliases": [
+        "bedMethyl",
+        "modkit",
+        "修饰比例",
+        "methylation track",
+        "coverage",
+        "no call"
+      ],
+      "summary": "沿基因组位置展示修饰比例和可调用性。",
+      "recipe": "对模拟位点画比例、不确定度或覆盖提示，无调用位点保留独立符号。",
+      "design": "共用基因组坐标；避免把缺失色与低比例混淆。",
+      "caution": "0% 必须有可调用覆盖；缺失和过滤结果不是 0。",
+      "paletteType": "categorical",
+      "family": "bedmethyl-track",
+      "source": {
+        "journal": "Nature",
+        "year": 2026,
+        "panel": "Extended Data Fig. 9b (top)",
+        "title": "Condensate dynamics drive adaptive mRNA regulation in cancer",
+        "url": "https://www.nature.com/articles/s41586-026-11357-y.pdf#page=36"
+      },
+      "paletteIds": [
+        "bedmethyl-track-default",
+        "bedmethyl-track-alt"
+      ]
+    },
+    {
+      "id": "titration-dose",
+      "title": "已知混合比例定量图",
+      "en": "Known-fraction titration",
+      "category": "测序",
+      "aliases": [
+        "titration",
+        "已知比例",
+        "混合梯度",
+        "m6A",
+        "identity",
+        "真值"
+      ],
+      "summary": "用可控的已知输入比例检查估计值的线性和偏差。",
+      "recipe": "在固定合成比例档显示模拟估计及重复波动。",
+      "design": "使用一致坐标和 y=x，明确区间是重复散布还是估计精度。",
+      "caution": "混合梯度校准不能证明在天然样本、不同位点或条件均无偏。",
+      "paletteType": "categorical",
+      "family": "stoichiometry",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2022,
+        "panel": "Fig. 4g",
+        "title": "Detection of m6A from direct RNA sequencing using a multiple instance learning framework",
+        "url": "https://www.nature.com/articles/s41592-022-01666-1#Fig4"
+      },
+      "paletteIds": [
+        "titration-dose-default",
+        "titration-dose-alt"
+      ],
+      "familyTitle": "RNA 修饰比例校准"
+    },
+    {
+      "id": "cell-dot-matrix",
+      "title": "单细胞标记基因点矩阵",
+      "en": "Single-cell marker dot matrix",
+      "category": "单细胞",
+      "aliases": [
+        "Seurat dotplot",
+        "marker",
+        "阳性率",
+        "点矩阵",
+        "single-cell dot plot"
+      ],
+      "summary": "同时比较各细胞群的表达覆盖率和平均量。",
+      "recipe": "点面积编码模拟检测比例，颜色编码均值。",
+      "design": "分别给出颜色与面积图例；说明均值对全细胞还是检测细胞。",
+      "caution": "均值和阳性率是两件事，群体大小需另说明。",
+      "paletteType": "sequential",
+      "family": "cell-dot-matrix",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2026,
+        "panel": "Extended Data Fig. 1a",
+        "title": "PANGEA: an integrated cell atlas across diverse biological contexts enables systematic profiling of multicellular responses in human diseases",
+        "url": "https://www.nature.com/articles/s41592-026-03295-4.pdf#page=19"
+      },
+      "paletteIds": [
+        "cell-dot-matrix-default",
+        "cell-dot-matrix-alt"
+      ]
+    },
+    {
+      "id": "spatial-expression",
+      "title": "空间表达点位图",
+      "en": "Spatial expression map",
+      "category": "单细胞",
+      "aliases": [
+        "spatial",
+        "spot gene expression",
+        "空间转录组",
+        "visium"
+      ],
+      "summary": "在保存空间位置的切片上找表达偏高的区域。",
+      "recipe": "用模拟坐标画 spot，连续色表示模拟表达。",
+      "design": "固定坐标比例和朝向，列明色阶范围。",
+      "caution": "位置和色阶不足以确定细胞类型或空间因果。",
+      "paletteType": "sequential",
+      "family": "spatial-expression",
+      "source": {
+        "journal": "Scientific Data",
+        "year": 2025,
+        "panel": "Fig. 3b",
+        "title": "A spatial transcriptomics dataset of pancreas sections in normal glucose tolerance and type 2 diabetic donors",
+        "url": "https://www.nature.com/articles/s41597-025-05450-6#Fig3"
+      },
+      "paletteIds": [
+        "spatial-expression-default",
+        "spatial-expression-alt"
+      ],
+      "familyTitle": "空间表达与空间域"
+    },
+    {
+      "id": "spatial-domains",
+      "title": "空间分区图",
+      "en": "Spatial domain map",
+      "category": "单细胞",
+      "aliases": [
+        "spatial domain",
+        "空间分区",
+        "切片",
+        "tissue domains"
+      ],
+      "summary": "查看离散空间域在组织中的排列。",
+      "recipe": "使用同类模拟 spot 坐标，以离散颜色编码区域。",
+      "design": "图例直接列出域；跨图比较时共用朝向。",
+      "caution": "聚类边界取决于方法与分辨率，不直接等于病理分界。",
+      "paletteType": "categorical",
+      "family": "spatial-expression",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2024,
+        "panel": "Fig. 2c",
+        "title": "PROST: quantitative identification of spatially variable genes and domain detection in spatial transcriptomics",
+        "url": "https://www.nature.com/articles/s41467-024-44835-w#Fig2"
+      },
+      "paletteIds": [
+        "spatial-domains-default",
+        "spatial-domains-alt"
+      ],
+      "familyTitle": "空间表达与空间域"
+    },
+    {
+      "id": "pseudotime-trajectory",
+      "title": "伪时间轨迹图",
+      "en": "Pseudotime trajectory",
+      "category": "单细胞",
+      "aliases": [
+        "trajectory",
+        "pseudotime",
+        "monocle",
+        "伪时序",
+        "分化"
+      ],
+      "summary": "沿模拟轨迹查看细胞顺序与分支。",
+      "recipe": "以模拟伪时间色阶显示细胞，轨迹路径作为参考。",
+      "design": "方向和起点要能辨认，避免用过多颜色。",
+      "caution": "伪时间不是实验时钟，也不能单凭轨迹证明真实分化路径。",
+      "paletteType": "sequential",
+      "family": "pseudotime-trajectory",
+      "source": {
+        "journal": "Experimental & Molecular Medicine",
+        "year": 2022,
+        "panel": "Fig. 3a–c",
+        "title": "Single-cell RNA sequencing analysis of human bone-marrow-derived mesenchymal stem cells and functional subpopulation identification",
+        "url": "https://www.nature.com/articles/s12276-022-00749-5#Fig3"
+      },
+      "paletteIds": [
+        "pseudotime-trajectory-default",
+        "pseudotime-trajectory-alt"
+      ],
+      "familyTitle": "伪时间轨迹与表达"
+    },
+    {
+      "id": "pseudotime-heatmap",
+      "title": "伪时间表达热图",
+      "en": "Pseudotime heatmap",
+      "category": "单细胞",
+      "aliases": [
+        "pseudotime",
+        "伪时序热图",
+        "动态基因",
+        "ordering"
+      ],
+      "summary": "沿连续伪时间看基因模块的表达变化。",
+      "recipe": "按伪时间排列模拟观测列，以标准化表达填色。",
+      "design": "保持列顺序，不把按相似性重排后的图称为时序。",
+      "caution": "行标准化不能比较基因间绝对表达；伪时间有估计误差。",
+      "paletteType": "diverging",
+      "family": "pseudotime-trajectory",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2021,
+        "panel": "Fig. 5e",
+        "title": "Identifying transposable element expression dynamics and heterogeneity during development at the single-cell level with a processing pipeline scTE",
+        "url": "https://www.nature.com/articles/s41467-021-21808-x#Fig5"
+      },
+      "paletteIds": [
+        "pseudotime-heatmap-default",
+        "pseudotime-heatmap-alt"
+      ],
+      "familyTitle": "伪时间轨迹与表达"
+    },
+    {
+      "id": "velocity-field",
+      "title": "细胞速度场示意",
+      "en": "Cell velocity field illustration",
+      "category": "单细胞",
+      "aliases": [
+        "RNA velocity",
+        "箭头场",
+        "vector field",
+        "方向"
+      ],
+      "summary": "展示嵌入上局部方向信息的编码方法。",
+      "recipe": "将纯模拟向量叠到模拟细胞嵌入，不拟合真实 velocity。",
+      "design": "限制箭头密度，标明只是示意方向。",
+      "caution": "箭头不是谱系证明，也不是该示例里推断出的 RNA velocity。",
+      "paletteType": "categorical",
+      "family": "velocity-field",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2022,
+        "panel": "Fig. 3a,b",
+        "title": "UniTVelo: temporally unified RNA velocity reinforces single-cell trajectory inference",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633790/pdf/#page=5",
+        "kind": "analogous"
+      },
+      "paletteIds": [
+        "velocity-field-default",
+        "velocity-field-alt"
+      ]
+    },
+    {
+      "id": "barcode-knee",
+      "title": "条形码 UMI 膝点图",
+      "en": "Barcode UMI knee plot",
+      "category": "单细胞",
+      "aliases": [
+        "barcode rank",
+        "knee",
+        "UMI",
+        "空液滴",
+        "cell calling"
+      ],
+      "summary": "检查高计数与低计数条形码的分界。",
+      "recipe": "按模拟 UMI 从高到低排名，以双对数轴显示。",
+      "design": "注明候选阈值是示意，并显示坐标单位。",
+      "caution": "膝点不是通用的细胞调用规则，低 RNA 含量细胞可能落在尾部。",
+      "paletteType": "categorical",
+      "family": "barcode-knee",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2023,
+        "panel": "Fig. 4b",
+        "title": "spinDrop: a droplet microfluidic platform to maximise single-cell sequencing information content",
+        "url": "https://www.nature.com/articles/s41467-023-40322-w#Fig4"
+      },
+      "paletteIds": [
+        "barcode-knee-default",
+        "barcode-knee-alt"
+      ]
+    },
+    {
+      "id": "composition-ternary",
+      "title": "三元组成图",
+      "en": "Ternary composition plot",
+      "category": "组成",
+      "aliases": [
+        "ternary",
+        "三元",
+        "三角",
+        "composition",
+        "三组分"
+      ],
+      "summary": "对比样本在三种互斥组分之间的配比。",
+      "recipe": "把三个加总为 1 的模拟比例变换到三角坐标。",
+      "design": "三角三个顶点清楚标记；每个点对应一个样本。",
+      "caution": "三份的总量守恒，因此三个比例不独立。",
+      "paletteType": "categorical",
+      "family": "composition-ternary",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2022,
+        "panel": "Fig. 1a",
+        "title": "Identifying plant genes shaping microbiota composition in the barley rhizosphere",
+        "url": "https://www.nature.com/articles/s41467-022-31022-y#Fig1"
+      },
+      "paletteIds": [
+        "composition-ternary-default",
+        "composition-ternary-alt"
+      ]
+    },
+    {
+      "id": "pca-biplot",
+      "title": "带变量载荷的 PCA 双标图",
+      "en": "PCA biplot",
+      "category": "多维",
+      "aliases": [
+        "PCA",
+        "biplot",
+        "loading",
+        "载荷",
+        "主成分双标"
+      ],
+      "summary": "同时看样本在主成分上的位置与变量方向。",
+      "recipe": "在同一主成分平面画分数和经明确缩放的载荷矢量。",
+      "design": "标签只保留部分贡献大的变量；说明箭头缩放。",
+      "caution": "箭头长度不是原始效应量，样本-变量间距离也要按双标图缩放解读。",
+      "paletteType": "categorical",
+      "family": "pca",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2026,
+        "panel": "Fig. 6",
+        "title": "Enhancement of essential oil yield and quality of basil (Ocimum basilicum L.) via intercropping system, AMF and PGPR",
+        "url": "https://www.nature.com/articles/s41598-026-39446-y#Fig6"
+      },
+      "paletteIds": [
+        "pca-biplot-default",
+        "pca-biplot-alt"
+      ],
+      "familyTitle": "PCA 分布与载荷"
+    },
+    {
+      "id": "taxa-treemap",
+      "title": "分类群组成矩形树图",
+      "en": "Taxon treemap",
+      "category": "生态",
+      "aliases": [
+        "treemap",
+        "矩形树图",
+        "taxonomy",
+        "占比",
+        "分类群"
+      ],
+      "summary": "以面积显示分类组成和从属层级。",
+      "recipe": "将模拟分类的互斥比重映射到矩形面积。",
+      "design": "少量颜色辅助分上层类群；小矩形不强塞标签。",
+      "caution": "只有互斥份额才能正确加总。面积比较接近时用条形更准确。",
+      "paletteType": "categorical",
+      "family": "taxa-treemap",
+      "source": {
+        "journal": "npj Biofilms and Microbiomes",
+        "year": 2024,
+        "panel": "Fig. 5a",
+        "title": "The gut microbiota modulate locomotion via vagus-dependent glucagon-like peptide-1 signaling",
+        "url": "https://www.nature.com/articles/s41522-024-00477-w#Fig5"
+      },
+      "paletteIds": [
+        "taxa-treemap-default",
+        "taxa-treemap-alt"
+      ]
+    },
+    {
+      "id": "interaction-network",
+      "title": "共现网络图",
+      "en": "Weighted co-occurrence network",
+      "category": "生态",
+      "aliases": [
+        "network",
+        "cooccurrence",
+        "共现",
+        "边权",
+        "网络"
+      ],
+      "summary": "展示模拟对象之间的共现权重和群落连接。",
+      "recipe": "节点代表对象，边宽代表模拟共现权重；布局用于阅读。",
+      "design": "控制标注和边密度；说明筛选阈值。",
+      "caution": "共现和布局距离不能解释为直接机制或因果。",
+      "paletteType": "categorical",
+      "family": "interaction-network",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2025,
+        "panel": "Fig. 3a",
+        "title": "Identifying and validating PLAU as a potential prognostic biomarker for PDAC",
+        "url": "https://www.nature.com/articles/s41598-025-97629-5#Fig3"
+      },
+      "paletteIds": [
+        "interaction-network-default",
+        "interaction-network-alt"
+      ]
+    },
+    {
+      "id": "expression-beeswarm",
+      "title": "表达蜂群图",
+      "en": "Expression beeswarm",
+      "category": "分布",
+      "aliases": [
+        "beeswarm",
+        "蜂群",
+        "expression",
+        "防重叠",
+        "原始点"
+      ],
+      "summary": "保留分组表达的每个观测值，同时减少覆盖。",
+      "recipe": "在不改变纵向数值的前提下横向排布模拟点。",
+      "design": "点数适中时使用；各组共用数值尺度。",
+      "caution": "横向偏移只用于显示，不是另一项测量。",
+      "paletteType": "categorical",
+      "family": "boxplot",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2021,
+        "panel": "Fig. 5a",
+        "title": "Elevating CDCA3 levels in non-small cell lung cancer enhances sensitivity to platinum-based chemotherapy",
+        "url": "https://www.nature.com/articles/s42003-021-02136-8#Fig5"
+      },
+      "paletteIds": [
+        "expression-beeswarm-default",
+        "expression-beeswarm-alt"
+      ]
+    },
+    {
+      "id": "response-waterfall",
+      "title": "个体响应瀑布图",
+      "en": "Response waterfall",
+      "category": "临床",
+      "aliases": [
+        "waterfall",
+        "response",
+        "个体变化",
+        "RECIST",
+        "最佳变化"
+      ],
+      "summary": "按个体排序显示某个连续终点的变化方向与幅度。",
+      "recipe": "以模拟样本为独立条，正负相对同一基准。",
+      "design": "保留 0 线，若加参考门槛说明其用途。",
+      "caution": "这是连续响应示例，阈值不构成真实疗效分类。",
+      "paletteType": "categorical",
+      "family": "response-waterfall",
+      "source": {
+        "journal": "Communications Medicine",
+        "year": 2026,
+        "panel": "Fig. 2a",
+        "title": "Fruquintinib plus sintilimab in advanced cervical cancer: an open-label, multicentre, phase 2 study",
+        "url": "https://www.nature.com/articles/s43856-026-01572-z#Fig2"
+      },
+      "paletteIds": [
+        "response-waterfall-default",
+        "response-waterfall-alt"
+      ]
+    },
+    {
+      "id": "clinical-swimmer",
+      "title": "随访泳道图",
+      "en": "Clinical swimmer plot",
+      "category": "临床",
+      "aliases": [
+        "swimmer",
+        "follow-up",
+        "泳道",
+        "临床时间线",
+        "随访"
+      ],
+      "summary": "浏览每个对象的观察时间、事件发生与仍在随访状态。",
+      "recipe": "每位模拟对象一条时间带，事件和删失用不同符号。",
+      "design": "注明计时起点、截止点和符号意义。",
+      "caution": "观察长短不是疗效；失访不能当作未发生事件。",
+      "paletteType": "categorical",
+      "family": "clinical-swimmer",
+      "source": {
+        "journal": "Communications Medicine",
+        "year": 2026,
+        "panel": "Fig. 2b",
+        "title": "Fruquintinib plus sintilimab in advanced cervical cancer: an open-label, multicentre, phase 2 study",
+        "url": "https://www.nature.com/articles/s43856-026-01572-z#Fig2"
+      },
+      "paletteIds": [
+        "clinical-swimmer-default",
+        "clinical-swimmer-alt"
+      ]
+    },
+    {
+      "id": "response-spider",
+      "title": "个体随访轨迹图",
+      "en": "Longitudinal response spider",
+      "category": "临床",
+      "aliases": [
+        "spider plot",
+        "longitudinal",
+        "随访轨迹",
+        "个体反应"
+      ],
+      "summary": "查看个体响应怎样随时间分化，而不只读均值。",
+      "recipe": "每个模拟个体的已观测时点按时间连线。",
+      "design": "个体线淡一些；对关键参考线采用不同线型。",
+      "caution": "与雷达图不同；末尾缺点表示未观测，不能补零当恢复。",
+      "paletteType": "categorical",
+      "family": "response-spider",
+      "source": {
+        "journal": "Communications Medicine",
+        "year": 2026,
+        "panel": "Fig. 2c",
+        "title": "Fruquintinib plus sintilimab in advanced cervical cancer: an open-label, multicentre, phase 2 study",
+        "url": "https://www.nature.com/articles/s43856-026-01572-z#Fig2"
+      },
+      "paletteIds": [
+        "response-spider-default",
+        "response-spider-alt"
+      ]
+    },
+    {
+      "id": "ligand-dose-response",
+      "title": "剂量–响应曲线",
+      "en": "Ligand dose response",
+      "category": "趋势",
+      "aliases": [
+        "dose response",
+        "EC50",
+        "log dose",
+        "sigmoid",
+        "药效"
+      ],
+      "summary": "检查响应随剂量升高的饱和趋势。",
+      "recipe": "对模拟剂量–响应观测拟合曲线，说明拟合形式与剂量变换。",
+      "design": "保留重复点或误差表达，标清使用对数轴。",
+      "caution": "对数坐标无法包含零剂量；范围内拟合不能直接外推。",
+      "paletteType": "categorical",
+      "family": "ligand-dose-response",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2017,
+        "panel": "Fig. 5a",
+        "title": "A new electro-optical approach for conductance measurement: an assay for the study of drugs acting on ligand-gated ion channels",
+        "url": "https://www.nature.com/articles/srep44843#Fig5"
+      },
+      "paletteIds": [
+        "ligand-dose-response-default",
+        "ligand-dose-response-alt"
+      ]
+    },
+    {
+      "id": "plate-qc",
+      "title": "微孔板质控热图",
+      "en": "Microplate QC heatmap",
+      "category": "实验质控",
+      "aliases": [
+        "plate",
+        "96-well",
+        "well QC",
+        "微孔板",
+        "空间质控"
+      ],
+      "summary": "沿实际行列位置检查边缘效应或局部异常。",
+      "recipe": "将模拟测量按孔位绘成 8×12 热图。",
+      "design": "保留 A–H 与 1–12 方位；不要按相似性重排行列。",
+      "caution": "孔位模式提示排查，不直接证明污染或实验失败。",
+      "paletteType": "sequential",
+      "family": "plate-qc",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 2 (upper plot)",
+        "title": "shinyMBA: a novel R shiny application for quality control of the multiplex bead assay for serosurveillance studies",
+        "url": "https://www.nature.com/articles/s41598-024-57652-4#Fig2"
+      },
+      "paletteIds": [
+        "plate-qc-default",
+        "plate-qc-alt"
+      ]
+    },
+    {
+      "id": "pr-by-coverage",
+      "title": "按覆盖分层的 PR 曲线",
+      "en": "PR by read coverage",
+      "category": "算法评估",
+      "aliases": [
+        "PRC",
+        "AUPRC",
+        "AP",
+        "覆盖分层",
+        "coverage",
+        "修饰评估"
+      ],
+      "summary": "检查读段深度变化下的识别表现。",
+      "recipe": "按模拟覆盖分层计算 PR，并保留每层 n 与阳性率基线。",
+      "design": "统一坐标；把每层的背景阳性率与模型曲线分开。",
+      "caution": "基线受标签比例影响，跨层 AP 变化不一定由覆盖本身导致。",
+      "paletteType": "categorical",
+      "family": "precision-recall",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 5b",
+        "title": "Comprehensive discovery of m6A sites in the human transcriptome at single-molecule resolution",
+        "url": "https://www.nature.com/articles/s41467-025-67417-w#Fig5"
+      },
+      "paletteIds": [
+        "pr-by-coverage-default",
+        "pr-by-coverage-alt"
+      ],
+      "familyTitle": "PR 曲线及分层评估"
+    },
+    {
+      "id": "decision-curve",
+      "title": "决策净获益曲线",
+      "en": "Decision curve analysis",
+      "category": "算法评估",
+      "aliases": [
+        "DCA",
+        "decision curve",
+        "net benefit",
+        "treat all",
+        "净获益"
+      ],
+      "summary": "看不同决策阈值下模型相对于基线的净获益。",
+      "recipe": "用模拟二分类预测和真实标签，在阈值处计算加权的 TP 与 FP。",
+      "design": "同时标示 treat-all 与 treat-none，避免绘制端点上的无定义代价。",
+      "caution": "净获益依赖阈值效用和适用人群，不是临床建议或证据替代。",
+      "paletteType": "categorical",
+      "family": "decision-curve",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2025,
+        "panel": "Fig. 5a–b",
+        "title": "Development and validation of a machine learning-based nomogram for survival prediction of patients with hilar cholangiocarcinoma after curative-intent resection",
+        "url": "https://www.nature.com/articles/s41598-025-10329-y#Fig5"
+      },
+      "paletteIds": [
+        "decision-curve-default",
+        "decision-curve-alt"
+      ]
+    },
+    {
+      "id": "residual-diagnostic",
+      "title": "残差–拟合值诊断图",
+      "en": "Residuals versus fitted",
+      "category": "算法评估",
+      "aliases": [
+        "residual",
+        "残差",
+        "fitted",
+        "回归诊断",
+        "heteroscedastic"
+      ],
+      "summary": "检查拟合偏差和方差随拟合值变化的趋势。",
+      "recipe": "对模拟数据实际拟合回归，画残差与预测值。",
+      "design": "保留 y=0 参考，可用温和平滑线描述结构。",
+      "caution": "图上看不出规律并不证明所有模型假设成立。",
+      "paletteType": "categorical",
+      "family": "residual-diagnostic",
+      "source": {
+        "journal": "Nature Medicine",
+        "year": 2026,
+        "panel": "Extended Data Fig. 1",
+        "title": "Implementation and effectiveness of a care process to prioritize weight management in primary care: a stepped-wedge cluster-randomized trial",
+        "url": "https://www.nature.com/articles/s41591-025-04051-5.pdf#page=11"
+      },
+      "paletteIds": [
+        "residual-diagnostic-default",
+        "residual-diagnostic-alt"
+      ]
+    },
+    {
+      "id": "split-diagram",
+      "title": "分组训练–验证–测试图",
+      "en": "Grouped holdout diagram",
+      "category": "算法评估",
+      "aliases": [
+        "holdout",
+        "cross validation",
+        "split",
+        "数据泄漏",
+        "拆分"
+      ],
+      "summary": "说明独立样本如何分配到训练、验证和测试。",
+      "recipe": "用离散块显示模拟来源组到拆分集合的映射。",
+      "design": "测试集和调参区视觉上分开，按来源而不是行数强调独立性。",
+      "caution": "同患者、同分子重复和同来源技术批次不要跨集合泄漏。",
+      "paletteType": "categorical",
+      "family": "split-diagram",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2024,
+        "panel": "Fig. 3a",
+        "title": "Deep representation learning of chemical-induced transcriptional profile for phenotype-based drug discovery",
+        "url": "https://www.nature.com/articles/s41467-024-49620-3#Fig3"
+      },
+      "paletteIds": [
+        "split-diagram-default",
+        "split-diagram-alt"
+      ]
+    },
+    {
+      "id": "feature-coefficients",
+      "title": "特征系数与区间",
+      "en": "Feature coefficient intervals",
+      "category": "算法评估",
+      "aliases": [
+        "coefficients",
+        "回归系数",
+        "特征权重",
+        "interval",
+        "置信区间"
+      ],
+      "summary": "比较模型各特征与响应的估计关联方向和不确定性。",
+      "recipe": "对模拟数据拟合模型并显示系数点和估计区间。",
+      "design": "0 参考线、特征尺度和区间方法都要标注。",
+      "caution": "系数不是因果，强相关变量会使单个系数不稳定。",
+      "paletteType": "categorical",
+      "family": "feature-coefficients",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2025,
+        "panel": "Fig. 4e",
+        "title": "Integrative analysis of signaling and metabolic pathways, immune infiltration patterns, and machine learning-based diagnostic model construction in major depressive disorder",
+        "url": "https://www.nature.com/articles/s41598-025-97623-x#Fig4"
+      },
+      "paletteIds": [
+        "feature-coefficients-default",
+        "feature-coefficients-alt"
+      ]
+    },
+    {
+      "id": "variant-circos",
+      "title": "环形区段与连线图",
+      "en": "Genomic Circos-style links",
+      "category": "基因组",
+      "aliases": [
+        "circos",
+        "环图",
+        "染色体连接",
+        "chord",
+        "基因组"
+      ],
+      "summary": "在基因组区段之间显示模拟连接的分布。",
+      "recipe": "用圆弧表示区段，弦连接有模拟关系的两个位置。",
+      "design": "限制弦密度并说明连接和区段各自的含义。",
+      "caution": "弦不表示因果或已验证的结构变异。",
+      "paletteType": "categorical",
+      "family": "variant-circos",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 4a",
+        "title": "Establishment, characterization, and genetic profiling of patient-derived osteosarcoma cells from a patient with retinoblastoma",
+        "url": "https://www.nature.com/articles/s41598-024-60628-z.pdf#page=8"
+      },
+      "paletteIds": [
+        "variant-circos-default",
+        "variant-circos-alt"
+      ]
+    },
+    {
+      "id": "kmer-position-bubble",
+      "title": "位置–k-mer 气泡图",
+      "en": "Position–k-mer bubble matrix",
+      "category": "测序",
+      "aliases": [
+        "kmer",
+        "k-mer bubble",
+        "位置偏差",
+        "连续概率",
+        "motif"
+      ],
+      "summary": "让位置、序列类别、观测量与比例同时可读。",
+      "recipe": "行列为模拟类别和窗口位置；面积编码计数，颜色编码比例。",
+      "design": "色阶和面积分开给图例，保持各位置的分母说明。",
+      "caution": "小样本的高比例可能不可靠；不能仅凭大点称效应强。",
+      "paletteType": "sequential",
+      "family": "kmer-position-bubble",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2026,
+        "panel": "Fig. 5b,e",
+        "title": "Machine and Deep Learning Reveal Sequence Determinants Encoding Bivalent Histone Modifications",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13057473/pdf/#page=7",
+        "kind": "analogous"
+      },
+      "paletteIds": [
+        "kmer-position-bubble-default",
+        "kmer-position-bubble-alt"
+      ]
     }
   ],
   "palettes": [
@@ -3658,6 +4752,852 @@ window.ATLAS = {
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "regional-gwas-default",
+      "name": "区域关联图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#DDE7F1",
+        "#6592B9",
+        "#224B77",
+        "#B2435C"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "regional-gwas-alt",
+      "name": "区域关联图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#DEEEE8",
+        "#6EAA9A",
+        "#205B52",
+        "#914875"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "chromosome-ideogram-default",
+      "name": "染色体示意图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#D6E0EB",
+        "#8FA7C2",
+        "#456386",
+        "#BA475D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "chromosome-ideogram-alt",
+      "name": "染色体示意图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#D6E8DF",
+        "#8BB3A5",
+        "#3D7466",
+        "#934A87"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "motif-pcc-facets-default",
+      "name": "按基序分面的 PCC · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#92A3B5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "motif-pcc-facets-alt",
+      "name": "按基序分面的 PCC · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#9D9AA8"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "splice-psi-default",
+      "name": "外显子纳入率 PSI · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "splice-psi-alt",
+      "name": "外显子纳入率 PSI · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "read-quality-length-default",
+      "name": "读长–读段质量图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "read-quality-length-alt",
+      "name": "读长–读段质量图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "cumulative-yield-default",
+      "name": "累计测序产量 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cumulative-yield-alt",
+      "name": "累计测序产量 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#C8793B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pore-occupancy-default",
+      "name": "孔道状态堆积面积图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#377F86",
+        "#AFC7D9",
+        "#D6DBE4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pore-occupancy-alt",
+      "name": "孔道状态堆积面积图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#7656A2",
+        "#B5AED0",
+        "#D9D9E0"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "perbase-quality-default",
+      "name": "逐位置质量分位带 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#9CB6D5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "perbase-quality-alt",
+      "name": "逐位置质量分位带 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8FBDB3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "gene-body-profile-default",
+      "name": "标准化基因体覆盖图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "gene-body-profile-alt",
+      "name": "标准化基因体覆盖图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "regional-ld-default",
+      "name": "区域 LD 三角图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#F0F3F8",
+        "#829BC8",
+        "#344D84"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "regional-ld-alt",
+      "name": "区域 LD 三角图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#F1F6F4",
+        "#85B5A8",
+        "#23594F"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "bedmethyl-track-default",
+      "name": "位点修饰比例轨道 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#687D98"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "bedmethyl-track-alt",
+      "name": "位点修饰比例轨道 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#767088"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "titration-dose-default",
+      "name": "已知混合比例定量图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#8C9BAD"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "titration-dose-alt",
+      "name": "已知混合比例定量图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#A08CA1"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cell-dot-matrix-default",
+      "name": "单细胞标记基因点矩阵 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#e9f0f8",
+        "#a9cce7",
+        "#4489c4",
+        "#143e79"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "cell-dot-matrix-alt",
+      "name": "单细胞标记基因点矩阵 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#f1eaf4",
+        "#ceb4d9",
+        "#9665ae",
+        "#542b74"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "spatial-expression-default",
+      "name": "空间表达点位图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#edf3f4",
+        "#b7d9e8",
+        "#5294be",
+        "#173e70"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "spatial-expression-alt",
+      "name": "空间表达点位图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#f1ecf5",
+        "#cfb8da",
+        "#9c6cac",
+        "#542d75"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "spatial-domains-default",
+      "name": "空间分区图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "spatial-domains-alt",
+      "name": "空间分区图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#69509A",
+        "#CA7B31",
+        "#328FB3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pseudotime-trajectory-default",
+      "name": "伪时间轨迹图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#e5f3ec",
+        "#a2d5bc",
+        "#397f83",
+        "#163442"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "pseudotime-trajectory-alt",
+      "name": "伪时间轨迹图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#fff1c8",
+        "#edb879",
+        "#ac5c85",
+        "#502c72"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "pseudotime-heatmap-default",
+      "name": "伪时间表达热图 · 默认配色",
+      "type": "diverging",
+      "colors": [
+        "#335AA0",
+        "#F9FAF8",
+        "#C6473D"
+      ],
+      "url": "https://www.nature.com/articles/s41467-020-19160-7#Fig6",
+      "usage": "中心代表 0 或有意义的基准；两端有对应的正负尺度。"
+    },
+    {
+      "id": "pseudotime-heatmap-alt",
+      "name": "伪时间表达热图 · 备选",
+      "type": "diverging",
+      "colors": [
+        "#14786A",
+        "#FAFBF7",
+        "#A13F73"
+      ],
+      "url": "https://www.nature.com/articles/s41467-020-19160-7#Fig6",
+      "usage": "中心代表 0 或有意义的基准；两端有对应的正负尺度。"
+    },
+    {
+      "id": "velocity-field-default",
+      "name": "细胞速度场示意 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#A8BDCF",
+        "#4D8BB4",
+        "#236686",
+        "#183E65"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "velocity-field-alt",
+      "name": "细胞速度场示意 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#C4AECF",
+        "#9A70AB",
+        "#633D85",
+        "#3A2A69"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "barcode-knee-default",
+      "name": "条形码 UMI 膝点图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "barcode-knee-alt",
+      "name": "条形码 UMI 膝点图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "composition-ternary-default",
+      "name": "三元组成图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "composition-ternary-alt",
+      "name": "三元组成图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pca-biplot-default",
+      "name": "带变量载荷的 PCA 双标图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pca-biplot-alt",
+      "name": "带变量载荷的 PCA 双标图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#69509A",
+        "#CA7B31",
+        "#328FB3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "taxa-treemap-default",
+      "name": "分类群组成矩形树图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#376994",
+        "#91547F",
+        "#3C7866"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "taxa-treemap-alt",
+      "name": "分类群组成矩形树图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#58558D",
+        "#AE5A46",
+        "#27828B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "interaction-network-default",
+      "name": "共现网络图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "interaction-network-alt",
+      "name": "共现网络图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "expression-beeswarm-default",
+      "name": "表达蜂群图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "expression-beeswarm-alt",
+      "name": "表达蜂群图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#69509A",
+        "#CA7B31",
+        "#328FB3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "response-waterfall-default",
+      "name": "个体响应瀑布图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#9FAFBF",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "response-waterfall-alt",
+      "name": "个体响应瀑布图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#A2ADAD",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "clinical-swimmer-default",
+      "name": "随访泳道图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "clinical-swimmer-alt",
+      "name": "随访泳道图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "response-spider-default",
+      "name": "个体随访轨迹图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "response-spider-alt",
+      "name": "个体随访轨迹图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ligand-dose-response-default",
+      "name": "剂量–响应曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#9DB5CF"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ligand-dose-response-alt",
+      "name": "剂量–响应曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#92BEB6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "plate-qc-default",
+      "name": "微孔板质控热图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#E7EFF7",
+        "#8EAAD0",
+        "#304E84"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "plate-qc-alt",
+      "name": "微孔板质控热图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#E6F3ED",
+        "#85B7A7",
+        "#235D55"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "pr-by-coverage-default",
+      "name": "按覆盖分层的 PR 曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pr-by-coverage-alt",
+      "name": "按覆盖分层的 PR 曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "decision-curve-default",
+      "name": "决策净获益曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#617389"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "decision-curve-alt",
+      "name": "决策净获益曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6",
+        "#718080"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "residual-diagnostic-default",
+      "name": "残差–拟合值诊断图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "residual-diagnostic-alt",
+      "name": "残差–拟合值诊断图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "split-diagram-default",
+      "name": "分组训练–验证–测试图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#98B8D6",
+        "#99C4AD",
+        "#D4AC83"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "split-diagram-alt",
+      "name": "分组训练–验证–测试图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#A9A1CC",
+        "#85B6BD",
+        "#C6B484"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "feature-coefficients-default",
+      "name": "特征系数与区间 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "feature-coefficients-alt",
+      "name": "特征系数与区间 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "variant-circos-default",
+      "name": "环形区段与连线图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579",
+        "#946CAF"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "variant-circos-alt",
+      "name": "环形区段与连线图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3",
+        "#4A9E8A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "kmer-position-bubble-default",
+      "name": "位置–k-mer 气泡图 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#DCE7F6",
+        "#84A9CB",
+        "#2A5184"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "kmer-position-bubble-alt",
+      "name": "位置–k-mer 气泡图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#E1F0EB",
+        "#84BBAC",
+        "#235E53"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
     }
   ]
 };
