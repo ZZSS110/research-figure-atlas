@@ -30,7 +30,9 @@ window.ATLAS = {
         "volcano-default",
         "volcano-alt"
       ],
-      "family": "volcano"
+      "family": "volcano",
+      "familyTitle": "差异信号：火山图",
+      "familyPrimary": true
     },
     {
       "id": "heatmap",
@@ -61,7 +63,9 @@ window.ATLAS = {
         "heatmap-default",
         "heatmap-alt"
       ],
-      "family": "heatmap"
+      "family": "heatmap",
+      "familyTitle": "表达矩阵热图",
+      "familyPrimary": true
     },
     {
       "id": "density-scatter",
@@ -123,7 +127,9 @@ window.ATLAS = {
         "histogram-default",
         "histogram-alt"
       ],
-      "family": "histogram"
+      "family": "histogram",
+      "familyTitle": "分箱频数分布",
+      "familyPrimary": true
     },
     {
       "id": "density",
@@ -566,7 +572,9 @@ window.ATLAS = {
       "paletteIds": [
         "dendrogram-default",
         "dendrogram-alt"
-      ]
+      ],
+      "familyTitle": "层次关系树",
+      "familyPrimary": true
     },
     {
       "id": "kmer-logo",
@@ -628,7 +636,9 @@ window.ATLAS = {
       "paletteIds": [
         "upset-default",
         "upset-alt"
-      ]
+      ],
+      "familyTitle": "集合交集：Venn 与 UpSet",
+      "familyPrimary": false
     },
     {
       "id": "survival",
@@ -721,7 +731,9 @@ window.ATLAS = {
       "paletteIds": [
         "volcano-facet-default",
         "volcano-facet-alt"
-      ]
+      ],
+      "familyTitle": "差异信号：火山图",
+      "familyPrimary": false
     },
     {
       "id": "heatmap-block",
@@ -751,7 +763,9 @@ window.ATLAS = {
       "paletteIds": [
         "heatmap-block-default",
         "heatmap-block-alt"
-      ]
+      ],
+      "familyTitle": "表达矩阵热图",
+      "familyPrimary": false
     },
     {
       "id": "histogram-step",
@@ -781,7 +795,9 @@ window.ATLAS = {
       "paletteIds": [
         "histogram-step-default",
         "histogram-step-alt"
-      ]
+      ],
+      "familyTitle": "分箱频数分布",
+      "familyPrimary": false
     },
     {
       "id": "density-facet",
@@ -1700,6 +1716,368 @@ window.ATLAS = {
         "read-nx-default",
         "read-nx-alt"
       ]
+    },
+    {
+      "id": "venn-two",
+      "title": "双集合 Venn 图",
+      "en": "Two-set Venn diagram",
+      "category": "集合",
+      "aliases": [
+        "Venn",
+        "韦恩图",
+        "维恩图",
+        "交集",
+        "两集合",
+        "two sets",
+        "overlap"
+      ],
+      "summary": "展示两个基因列表中各自独有和共享的成员。",
+      "recipe": "从实际集合求两个独有区与一个交集区，显示互斥计数。",
+      "design": "优先读三个数；半透明重叠区只是标位置，轮廓不按面积缩放。",
+      "caution": "使用同一基因 ID 和合理的背景全集。总集合大小等于独有数加共享数。",
+      "paletteType": "categorical",
+      "family": "upset",
+      "source": {
+        "journal": "Nature",
+        "year": 2026,
+        "panel": "Fig. 1a",
+        "title": "Single-nucleus transcriptome-wide association study of human brain disorders",
+        "url": "https://www.nature.com/articles/s41586-026-10836-6#Fig1"
+      },
+      "paletteIds": [
+        "venn-two-default",
+        "venn-two-alt"
+      ],
+      "familyTitle": "集合交集：Venn 与 UpSet",
+      "familyPrimary": true
+    },
+    {
+      "id": "venn-three",
+      "title": "三集合 Venn 图",
+      "en": "Three-set Venn diagram",
+      "category": "集合",
+      "aliases": [
+        "Venn",
+        "三集合",
+        "韦恩图",
+        "维恩图",
+        "overlap",
+        "three sets",
+        "三组交集"
+      ],
+      "summary": "同时展示三个列表的七个互斥区域。",
+      "recipe": "按三个列表的成员身份分出独有、两两独有交集和三重交集。",
+      "design": "数字放在对应区域，图注说明面积仅示意。组再多时可改用 UpSet。",
+      "caution": "两两独有区域不含第三组；两集合的总交集需再加中央区域。",
+      "paletteType": "categorical",
+      "family": "upset",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2017,
+        "panel": "Fig. 1",
+        "title": "The molecular mechanisms of Monascus purpureus M9 responses to blue light based on the transcriptome analysis",
+        "url": "https://www.nature.com/articles/s41598-017-05990-x#Fig1"
+      },
+      "paletteIds": [
+        "venn-three-default",
+        "venn-three-alt"
+      ],
+      "familyTitle": "集合交集：Venn 与 UpSet",
+      "familyPrimary": false
+    },
+    {
+      "id": "pie-composition",
+      "title": "饼图",
+      "en": "Pie chart",
+      "category": "组成",
+      "aliases": [
+        "pie",
+        "饼图",
+        "丙图",
+        "百分比",
+        "构成",
+        "组分",
+        "扇形"
+      ],
+      "summary": "展示同一总体中少数互斥类别的构成。",
+      "recipe": "由类别计数计算占比分配扇区角度，注明总数。",
+      "design": "类别少时可以直接加数量或比例；用纯色或文字，避免 3D 和花纹。",
+      "caution": "类别必须互斥且加总为一个总体；差异接近时横向比例条形更易比较。",
+      "paletteType": "categorical",
+      "family": "pie-composition",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2020,
+        "panel": "Fig. 1a",
+        "title": "Epigenetic regulation of spurious transcription initiation in Arabidopsis",
+        "url": "https://www.nature.com/articles/s41467-020-16951-w#Fig1"
+      },
+      "paletteIds": [
+        "pie-composition-default",
+        "pie-composition-alt"
+      ],
+      "familyTitle": "单组构成的三种画法",
+      "familyPrimary": true,
+      "compareDataset": "single-sample-composition-demo"
+    },
+    {
+      "id": "donut-composition",
+      "title": "环形图",
+      "en": "Donut chart",
+      "category": "组成",
+      "aliases": [
+        "donut",
+        "doughnut",
+        "环形",
+        "甜甜圈",
+        "占比",
+        "构成",
+        "pie"
+      ],
+      "summary": "用环形扇区展示构成，并利用中心写总数。",
+      "recipe": "同饼图，从同一类别计数换算占比。中心的空洞不是一个额外类别。",
+      "design": "尽量保持类别排序和颜色一致。中心标总体 n，环外保留比例标签。",
+      "caution": "环宽不编码数值。当要比较多组构成，优先并排条形或百分比堆积图。",
+      "paletteType": "categorical",
+      "family": "pie-composition",
+      "source": {
+        "journal": "British Journal of Cancer",
+        "year": 2023,
+        "panel": "Fig. 1b",
+        "title": "Chromatin profile-based identification of a novel ER-positive breast cancer subgroup",
+        "url": "https://www.nature.com/articles/s41416-023-02178-1#Fig1"
+      },
+      "paletteIds": [
+        "donut-composition-default",
+        "donut-composition-alt"
+      ],
+      "familyTitle": "单组构成的三种画法",
+      "familyPrimary": false,
+      "compareDataset": "single-sample-composition-demo"
+    },
+    {
+      "id": "composition-bar",
+      "title": "横向比例条形图",
+      "en": "Horizontal share bars",
+      "category": "组成",
+      "aliases": [
+        "horizontal bar",
+        "占比条形",
+        "百分比",
+        "组成比较",
+        "bar chart",
+        "构成"
+      ],
+      "summary": "用共享基线和长度比较同一总体的各类占比。",
+      "recipe": "与饼图和环形图使用同一组计数，计算各类占比后按大小排序。",
+      "design": "对接近的比例，条形的长度比弧度容易判断。保留样本总数和百分比轴。",
+      "caution": "必须交代分母。不能拿分母不同的百分比当绝对数量比较。",
+      "paletteType": "categorical",
+      "family": "pie-composition",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2016,
+        "panel": "Fig. 3c",
+        "title": "DNA hydroxymethylation controls cardiomyocyte gene expression in development and hypertrophy",
+        "url": "https://www.nature.com/articles/ncomms12418#Fig3"
+      },
+      "paletteIds": [
+        "composition-bar-default",
+        "composition-bar-alt"
+      ],
+      "familyTitle": "单组构成的三种画法",
+      "familyPrimary": false,
+      "compareDataset": "single-sample-composition-demo"
+    },
+    {
+      "id": "lollipop-variants",
+      "title": "蛋白变异棒棒糖图",
+      "en": "Protein variant lollipop",
+      "category": "基因组",
+      "aliases": [
+        "lollipop",
+        "mutation",
+        "蛋白结构域",
+        "变异",
+        "氨基酸",
+        "突变热点"
+      ],
+      "summary": "查看变异在蛋白序列与结构域上的分布。",
+      "recipe": "沿参考蛋白的氨基酸编号标位置，用棒长绘制模拟变异计数。",
+      "design": "结构域放在共同坐标的下面，表型或组别用清晰图例说明。",
+      "caution": "写出参考蛋白及转录本版本，以及按突变记录还是按受试者计数；高度不等于突变率。",
+      "paletteType": "categorical",
+      "family": "lollipop-variants",
+      "source": {
+        "journal": "npj Parkinson’s Disease",
+        "year": 2024,
+        "panel": "Fig. 2",
+        "title": "Genotype–phenotype correlation in PRKN-associated Parkinson’s disease",
+        "url": "https://www.nature.com/articles/s41531-024-00677-3#Fig2"
+      },
+      "paletteIds": [
+        "lollipop-variants-default",
+        "lollipop-variants-alt"
+      ]
+    },
+    {
+      "id": "cumulative-incidence",
+      "title": "竞争风险累积发生曲线",
+      "en": "Cumulative incidence function",
+      "category": "临床",
+      "aliases": [
+        "CIF",
+        "cumulative incidence",
+        "Aalen Johansen",
+        "竞争风险",
+        "累积发生率",
+        "生存"
+      ],
+      "summary": "随时间比较特定事件的出现概率，同时考虑会阻止其发生的其他事件。",
+      "recipe": "使用 Aalen–Johansen 估计目标事件的累积发生；每个时点同时考虑全部事件类型和在险人数。",
+      "design": "用阶梯线和同一时间轴。图注写明目标事件、竞争事件与删失。",
+      "caution": "有竞争风险时，不能把竞争事件删失后用 1 − KM 估目标事件累积发生。",
+      "paletteType": "categorical",
+      "family": "cumulative-incidence",
+      "source": {
+        "journal": "Blood Cancer Journal",
+        "year": 2026,
+        "panel": "Fig. 2",
+        "title": "Revised criteria for light chain MGUS enhance diagnostic accuracy and risk stratification",
+        "url": "https://www.nature.com/articles/s41408-026-01478-y#Fig2"
+      },
+      "paletteIds": [
+        "cumulative-incidence-default",
+        "cumulative-incidence-alt"
+      ]
+    },
+    {
+      "id": "waterfall-mutations",
+      "title": "OncoPrint 变异矩阵",
+      "en": "OncoPrint",
+      "category": "基因组",
+      "aliases": [
+        "oncoprint",
+        "oncoplot",
+        "waterfall",
+        "体细胞变异",
+        "肿瘤基因组",
+        "变异矩阵"
+      ],
+      "summary": "概览每个样本中多个基因的变异，以及共现的变异类别。",
+      "recipe": "行是基因、列是样本；同格可同时出现不互斥的变异类型，边际统计按样本或基因去重。",
+      "design": "固定变异类型的色义，谨慎选择行列顺序，以便比较共现。",
+      "caution": "空白格和没有覆盖并不相同；边际阳性数不能按非互斥类型简单相加。",
+      "paletteType": "categorical",
+      "family": "waterfall-mutations",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 3",
+        "title": "Whole genome and transcriptome profiling in advanced pancreatic cancer patients on the COMPASS trial",
+        "url": "https://www.nature.com/articles/s41467-025-60808-z#Fig3"
+      },
+      "paletteIds": [
+        "waterfall-mutations-default",
+        "waterfall-mutations-alt"
+      ]
+    },
+    {
+      "id": "paired-before-after",
+      "title": "配对前后图",
+      "en": "Paired before–after plot",
+      "category": "关系",
+      "aliases": [
+        "paired",
+        "前后对照",
+        "配对连线",
+        "重复测量",
+        "before after",
+        "干预"
+      ],
+      "summary": "看到同一对象在两个时点的变化方向和大小。",
+      "recipe": "使用样本 ID 配对，画出两个时点并用线相连；未配对样本单独处理。",
+      "design": "线比点淡，组别用明确的点形或颜色，避免遮挡。",
+      "caution": "只有同一对象才能用线连接；连线不是因果证据，显著性也不能凭外观推断。",
+      "paletteType": "categorical",
+      "family": "paired-before-after",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2021,
+        "panel": "Fig. 3a,b",
+        "title": "Serum miR371 in testicular germ cell cancer before and after orchiectomy, assessed by digital-droplet PCR in a prospective study",
+        "url": "https://www.nature.com/articles/s41598-021-94812-2#Fig3"
+      },
+      "paletteIds": [
+        "paired-before-after-default",
+        "paired-before-after-alt"
+      ]
+    },
+    {
+      "id": "abundance-rank",
+      "title": "秩–丰度曲线",
+      "en": "Rank–abundance curve",
+      "category": "生态",
+      "aliases": [
+        "rank abundance",
+        "生态",
+        "菌群",
+        "物种丰度",
+        "rank",
+        "whittaker"
+      ],
+      "summary": "同时查看群落中的观察类别数与优势程度。",
+      "recipe": "按非零相对丰度降序排序，横轴为秩，纵轴为相对丰度（若用对数则注明）。",
+      "design": "统一检测和过滤口径，再比较截断位置与曲线陡峭程度。",
+      "caution": "不能把曲线长度等同于校正测序量后的真实物种丰富度，另参考稀释曲线。",
+      "paletteType": "categorical",
+      "family": "abundance-rank",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2024,
+        "panel": "Fig. 2b,c",
+        "title": "Disentangling drivers of mudflat intertidal DOM chemodiversity using ecological models",
+        "url": "https://www.nature.com/articles/s41467-024-50841-9#Fig2"
+      },
+      "paletteIds": [
+        "abundance-rank-default",
+        "abundance-rank-alt"
+      ]
+    },
+    {
+      "id": "radial-phylogeny",
+      "title": "径向聚类树",
+      "en": "Radial hierarchical tree",
+      "category": "生态",
+      "aliases": [
+        "radial tree",
+        "circular",
+        "phylogeny",
+        "系统发育树",
+        "树图",
+        "UPGMA",
+        "聚类"
+      ],
+      "summary": "把多个末端对象的层次关系放在一张圆形布局中。",
+      "recipe": "对模拟距离用平均链接聚类，再把树的层级映射到径向坐标。",
+      "design": "同组标签保持可读；图注说明距离算法和枝结构含义。",
+      "caution": "圆形只是布局；模拟距离树不支持物种分类或实测进化时间推断。",
+      "paletteType": "categorical",
+      "family": "dendrogram",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 2a",
+        "title": "Predicting climate-change impacts on the global glacier-fed stream microbiome",
+        "url": "https://www.nature.com/articles/s41467-025-56426-4#Fig2",
+        "kind": "analogous"
+      },
+      "paletteIds": [
+        "radial-phylogeny-default",
+        "radial-phylogeny-alt"
+      ],
+      "familyTitle": "层次关系树",
+      "familyPrimary": false
     }
   ],
   "palettes": [
@@ -3015,6 +3393,268 @@ window.ATLAS = {
       "colors": [
         "#18786E",
         "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "venn-two-default",
+      "name": "双集合 Venn 图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#517DB3",
+        "#BE6D59"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "venn-two-alt",
+      "name": "双集合 Venn 图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#3C927F",
+        "#98639E"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "venn-three-default",
+      "name": "三集合 Venn 图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#517DB3",
+        "#BE6D59",
+        "#329384"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "venn-three-alt",
+      "name": "三集合 Venn 图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#7E61A6",
+        "#C7894C",
+        "#338AA1"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pie-composition-default",
+      "name": "饼图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#88B6D6",
+        "#E7AD72",
+        "#80BBA9",
+        "#C0A6D4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pie-composition-alt",
+      "name": "饼图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#8BB8AE",
+        "#D7A2BB",
+        "#E5C381",
+        "#9DAED5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "donut-composition-default",
+      "name": "环形图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#88B6D6",
+        "#E7AD72",
+        "#80BBA9",
+        "#C0A6D4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "donut-composition-alt",
+      "name": "环形图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#8BB8AE",
+        "#D7A2BB",
+        "#E5C381",
+        "#9DAED5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "composition-bar-default",
+      "name": "横向比例条形图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#88B6D6",
+        "#E7AD72",
+        "#80BBA9",
+        "#C0A6D4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "composition-bar-alt",
+      "name": "横向比例条形图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#8BB8AE",
+        "#D7A2BB",
+        "#E5C381",
+        "#9DAED5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "lollipop-variants-default",
+      "name": "蛋白变异棒棒糖图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "lollipop-variants-alt",
+      "name": "蛋白变异棒棒糖图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cumulative-incidence-default",
+      "name": "竞争风险累积发生曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cumulative-incidence-alt",
+      "name": "竞争风险累积发生曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "waterfall-mutations-default",
+      "name": "OncoPrint 变异矩阵 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95A45",
+        "#168578"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "waterfall-mutations-alt",
+      "name": "OncoPrint 变异矩阵 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#654A92",
+        "#CD7733",
+        "#2E88AA"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "paired-before-after-default",
+      "name": "配对前后图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95A45"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "paired-before-after-alt",
+      "name": "配对前后图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "abundance-rank-default",
+      "name": "秩–丰度曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "abundance-rank-alt",
+      "name": "秩–丰度曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "radial-phylogeny-default",
+      "name": "径向聚类树 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "radial-phylogeny-alt",
+      "name": "径向聚类树 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#6A4998",
+        "#B56B28",
+        "#2882A9"
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
