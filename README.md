@@ -17,7 +17,11 @@ python3 -m http.server 8000
 安装 R 依赖后运行对应脚本，见各脚本顶部说明：
 
 ```r
-install.packages(c("ggplot2", "svglite"))
+install.packages(c("ggplot2", "svglite", "systemfonts"))
 ```
 
-`r/` 存放独立示例；`plots/` 存放预渲染 SVG；`data.js` 存放条目、配色与论文出处。可在 Inkscape 等软件中编辑 SVG 文字。重新生成后的字体与排版可能受本机字体影响。
+`r/` 存放独立示例；`plots/` 存放预渲染 SVG；`data.js` 存放条目、配色与论文出处。可在 Inkscape 等软件中编辑 SVG 文字。示例图内的轴标签、注释和图例采用英文，SVG 文字声明 Arial；未嵌入字体。已安装 Arial 时使用 Arial，否则本机采用度量接近的回退字体。序列 Logo 中作为数据符号的碱基轮廓不是注释文本。各脚本顶部列出所需依赖和运行方法。
+
+## 图形样式
+
+图库共 27 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
