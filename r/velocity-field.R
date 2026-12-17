@@ -1,0 +1,47 @@
+# 模拟数据，仅用于复现科研图，不是原文数据或实测结论。
+# 初次运行：install.packages(c("ggplot2", "svglite", "systemfonts"))
+library(ggplot2)
+set.seed(316)
+variant <- "default"  # 改为 "alt" 可切换配色。
+tag_scale <- 6.4 * 25.4 / 89
+theme_atlas <- theme_classic(base_size=6.0*tag_scale,base_family="Arial") +
+  theme(axis.line=element_line(colour="#3F4654",linewidth=.38),
+        axis.text=element_text(colour="#394655",size=5.4*tag_scale),
+        axis.title=element_text(colour="#202937",size=6.15*tag_scale),
+        axis.ticks=element_line(colour="#3F4654",linewidth=.35),
+        plot.margin=margin(10,14,10,10),
+        plot.subtitle=element_text(colour="#405066",size=5.15*tag_scale,margin=margin(b=6)),
+        plot.caption=element_text(colour="#405066",size=5.1*tag_scale,hjust=0),
+        legend.position="top",legend.title=element_blank(),
+        legend.text=element_text(size=5.35*tag_scale))
+pal <- c("#A8BDCF","#4D8BB4","#236686","#183E65")
+if (variant == "alt") pal <- c("#C4AECF","#9A70AB","#633D85","#3A2A69")
+
+# 解析构造一个模拟向量场；未输入 spliced/unspliced 计数。
+grid <- expand.grid(x=seq(-2.3,2.3,length.out=10),y=seq(-1.65,1.65,length.out=8))
+grid$dx <- .58 - .21*grid$y + .13*grid$x
+grid$dy <- .24*grid$x - .20*grid$y
+grid$speed <- sqrt(grid$dx^2+grid$dy^2)
+grid$xend <- grid$x + .49*grid$dx
+grid$yend <- grid$y + .49*grid$dy
+n <- 395
+back <- data.frame(x=rnorm(n,sd=1.27))
+back$y <- .32*sin(1.5*back$x)+rnorm(n,sd=.73)
+back <- subset(back,x>=-2.6 & x<=3 & y>=-2.0 & y<=2.0)
+p <- ggplot() +
+  geom_point(data=back,aes(x,y),colour="#a1acb9",alpha=.27,size=1.15) +
+  geom_segment(data=grid,aes(x,y,xend=xend,yend=yend,colour=speed),
+               linewidth=.56,arrow=grid::arrow(angle=28,length=grid::unit(1.65,"mm"),type="closed")) +
+  scale_colour_gradientn(colours=pal,name="Vector norm",
+    guide=guide_colourbar(display="rectangles",nbin=80)) +
+  coord_equal(xlim=c(-2.6,3),ylim=c(-2,2),expand=FALSE) +
+  labs(x="Simulated x",y="Simulated y",caption="Analytic field; not estimated RNA velocity.") +
+  theme_atlas + theme(legend.position="right",legend.title=element_text(size=5.2*tag_scale))
+
+# SVG 文字保持可编辑；没有 Arial 时，系统匹配字体仅用于 SVG 排版度量。
+arial <- list(plain=systemfonts::match_fonts("Arial")$path[1],
+              bold=systemfonts::match_fonts("Arial",weight="bold")$path[1])
+svglite::svglite("velocity-field.svg",width=6.4,height=4.5,bg="white",
+                 fix_text_size=FALSE,user_fonts=list(Arial=arial))
+print(p)
+invisible(dev.off())
