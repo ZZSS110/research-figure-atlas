@@ -32,7 +32,11 @@ window.ATLAS = {
       ],
       "family": "volcano",
       "familyTitle": "差异信号：火山图",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ]
     },
     {
       "id": "heatmap",
@@ -65,7 +69,11 @@ window.ATLAS = {
       ],
       "family": "heatmap",
       "familyTitle": "表达矩阵热图",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ]
     },
     {
       "id": "density-scatter",
@@ -97,7 +105,10 @@ window.ATLAS = {
       ],
       "family": "density-scatter",
       "familyTitle": "重叠散点与二维密度",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "histogram",
@@ -129,7 +140,10 @@ window.ATLAS = {
       ],
       "family": "histogram",
       "familyTitle": "分箱频数分布",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "density",
@@ -161,7 +175,10 @@ window.ATLAS = {
       ],
       "family": "density",
       "familyTitle": "核密度分布",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "radar",
@@ -192,7 +209,10 @@ window.ATLAS = {
         "radar-default",
         "radar-alt"
       ],
-      "family": "radar"
+      "family": "radar",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "pca",
@@ -225,7 +245,10 @@ window.ATLAS = {
         "pca-alt"
       ],
       "family": "pca",
-      "familyTitle": "PCA 分布与载荷"
+      "familyTitle": "PCA 分布与载荷",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "boxplot",
@@ -257,7 +280,10 @@ window.ATLAS = {
       ],
       "family": "boxplot",
       "familyTitle": "分组分布与统计摘要",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "violin",
@@ -289,7 +315,10 @@ window.ATLAS = {
       ],
       "family": "boxplot",
       "familyTitle": "分组分布与统计摘要",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "dotplot",
@@ -321,7 +350,10 @@ window.ATLAS = {
         "dotplot-default",
         "dotplot-alt"
       ],
-      "family": "dotplot"
+      "family": "dotplot",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "ma",
@@ -352,6 +384,10 @@ window.ATLAS = {
       "paletteIds": [
         "ma-default",
         "ma-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
       ]
     },
     {
@@ -385,7 +421,10 @@ window.ATLAS = {
         "umap-alt"
       ],
       "familyTitle": "UMAP 坐标与特征",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "ecdf",
@@ -397,7 +436,9 @@ window.ATLAS = {
         "CDF",
         "累积分布",
         "经验分布",
-        "cumulative"
+        "cumulative",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "不选分箱或带宽，直接读出不超过某阈值的比例。",
       "recipe": "按排序后的观测值画阶梯函数 F(x)，纵轴为累积比例。",
@@ -415,7 +456,12 @@ window.ATLAS = {
       "paletteIds": [
         "ecdf-default",
         "ecdf-alt"
-      ]
+      ],
+      "domains": [
+        "通用统计与表达",
+        "测序与基因组"
+      ],
+      "familyTitle": "经验累积分布（ECDF）"
     },
     {
       "id": "ridgeline",
@@ -447,7 +493,10 @@ window.ATLAS = {
         "ridgeline-alt"
       ],
       "familyTitle": "核密度分布",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "raincloud",
@@ -479,7 +528,10 @@ window.ATLAS = {
         "raincloud-alt"
       ],
       "familyTitle": "分组分布与统计摘要",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "hexbin",
@@ -511,7 +563,10 @@ window.ATLAS = {
         "hexbin-alt"
       ],
       "familyTitle": "重叠散点与二维密度",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "correlation",
@@ -542,6 +597,9 @@ window.ATLAS = {
       "paletteIds": [
         "correlation-default",
         "correlation-alt"
+      ],
+      "domains": [
+        "通用统计与表达"
       ]
     },
     {
@@ -575,7 +633,10 @@ window.ATLAS = {
         "dendrogram-alt"
       ],
       "familyTitle": "层次关系树",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "kmer-logo",
@@ -606,6 +667,9 @@ window.ATLAS = {
       "paletteIds": [
         "kmer-logo-default",
         "kmer-logo-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -639,7 +703,10 @@ window.ATLAS = {
         "upset-alt"
       ],
       "familyTitle": "集合交集：Venn 与 UpSet",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "survival",
@@ -652,7 +719,9 @@ window.ATLAS = {
         "生存",
         "删失",
         "risk table",
-        "置信带"
+        "置信带",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "显示合成队列随时间的生存估计和删失。",
       "recipe": "从事件时间与删失状态估计 Kaplan–Meier 逐步生存函数。",
@@ -670,6 +739,9 @@ window.ATLAS = {
       "paletteIds": [
         "survival-default",
         "survival-alt"
+      ],
+      "domains": [
+        "临床与生存"
       ]
     },
     {
@@ -701,6 +773,9 @@ window.ATLAS = {
       "paletteIds": [
         "forest-default",
         "forest-alt"
+      ],
+      "domains": [
+        "临床与生存"
       ]
     },
     {
@@ -734,7 +809,11 @@ window.ATLAS = {
         "volcano-facet-alt"
       ],
       "familyTitle": "差异信号：火山图",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ]
     },
     {
       "id": "heatmap-block",
@@ -766,7 +845,11 @@ window.ATLAS = {
         "heatmap-block-alt"
       ],
       "familyTitle": "表达矩阵热图",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ]
     },
     {
       "id": "histogram-step",
@@ -798,7 +881,10 @@ window.ATLAS = {
         "histogram-step-alt"
       ],
       "familyTitle": "分箱频数分布",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "density-facet",
@@ -830,7 +916,10 @@ window.ATLAS = {
         "density-facet-alt"
       ],
       "familyTitle": "核密度分布",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "density-contours",
@@ -862,7 +951,10 @@ window.ATLAS = {
         "density-contours-alt"
       ],
       "familyTitle": "重叠散点与二维密度",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "precision-recall",
@@ -897,7 +989,10 @@ window.ATLAS = {
         "precision-recall-default",
         "precision-recall-alt"
       ],
-      "familyTitle": "PR 曲线及分层评估"
+      "familyTitle": "PR 曲线及分层评估",
+      "domains": [
+        "算法与基准"
+      ]
     },
     {
       "id": "roc",
@@ -930,6 +1025,9 @@ window.ATLAS = {
       "paletteIds": [
         "roc-default",
         "roc-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -961,6 +1059,9 @@ window.ATLAS = {
       "paletteIds": [
         "calibration-default",
         "calibration-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -995,7 +1096,11 @@ window.ATLAS = {
       "paletteIds": [
         "threshold-sweep-default",
         "threshold-sweep-alt"
-      ]
+      ],
+      "domains": [
+        "算法与基准"
+      ],
+      "familyTitle": "阈值扫描与调用保留率"
     },
     {
       "id": "benchmark-paired",
@@ -1027,6 +1132,9 @@ window.ATLAS = {
       "paletteIds": [
         "benchmark-paired-default",
         "benchmark-paired-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -1060,6 +1168,9 @@ window.ATLAS = {
       "paletteIds": [
         "confusion-matrix-default",
         "confusion-matrix-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -1094,6 +1205,9 @@ window.ATLAS = {
       "paletteIds": [
         "speed-accuracy-default",
         "speed-accuracy-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -1130,7 +1244,10 @@ window.ATLAS = {
         "ci-ribbon-alt"
       ],
       "familyTitle": "趋势与置信带",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "smooth-ci",
@@ -1165,7 +1282,10 @@ window.ATLAS = {
         "smooth-ci-alt"
       ],
       "familyTitle": "趋势与置信带",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "pcc-scatter",
@@ -1202,7 +1322,11 @@ window.ATLAS = {
         "pcc-scatter-alt"
       ],
       "familyTitle": "方形 PCC 关系图",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达",
+        "算法与基准"
+      ]
     },
     {
       "id": "pcc-hexbin",
@@ -1237,7 +1361,11 @@ window.ATLAS = {
         "pcc-hexbin-alt"
       ],
       "familyTitle": "方形 PCC 关系图",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达",
+        "算法与基准"
+      ]
     },
     {
       "id": "bland-altman",
@@ -1269,6 +1397,9 @@ window.ATLAS = {
       "paletteIds": [
         "bland-altman-default",
         "bland-altman-alt"
+      ],
+      "domains": [
+        "通用统计与表达"
       ]
     },
     {
@@ -1301,7 +1432,10 @@ window.ATLAS = {
         "manhattan-default",
         "manhattan-alt"
       ],
-      "familyTitle": "全基因组与局部关联"
+      "familyTitle": "全基因组与局部关联",
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "qq-plot",
@@ -1333,6 +1467,9 @@ window.ATLAS = {
       "paletteIds": [
         "qq-plot-default",
         "qq-plot-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -1368,7 +1505,10 @@ window.ATLAS = {
         "coverage-track-alt"
       ],
       "familyTitle": "基因座轨道与剪接",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "sashimi",
@@ -1402,7 +1542,10 @@ window.ATLAS = {
         "sashimi-alt"
       ],
       "familyTitle": "基因座轨道与剪接",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "gsea",
@@ -1433,6 +1576,9 @@ window.ATLAS = {
       "paletteIds": [
         "gsea-default",
         "gsea-alt"
+      ],
+      "domains": [
+        "遗传与基因表达"
       ]
     },
     {
@@ -1466,6 +1612,9 @@ window.ATLAS = {
       "paletteIds": [
         "current-trace-default",
         "current-trace-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -1499,7 +1648,10 @@ window.ATLAS = {
         "stoichiometry-default",
         "stoichiometry-alt"
       ],
-      "familyTitle": "RNA 修饰比例校准"
+      "familyTitle": "RNA 修饰比例校准",
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "atactss",
@@ -1530,6 +1682,9 @@ window.ATLAS = {
       "paletteIds": [
         "atactss-default",
         "atactss-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -1563,7 +1718,10 @@ window.ATLAS = {
         "feature-umap-alt"
       ],
       "familyTitle": "UMAP 坐标与特征",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "单细胞与空间组学"
+      ]
     },
     {
       "id": "stacked-composition",
@@ -1594,6 +1752,9 @@ window.ATLAS = {
       "paletteIds": [
         "stacked-composition-default",
         "stacked-composition-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
       ]
     },
     {
@@ -1607,7 +1768,9 @@ window.ATLAS = {
         "测序饱和",
         "alpha diversity",
         "ASV",
-        "物种丰度"
+        "物种丰度",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "比较不同抽样深度下预计能观察到的类别数。",
       "recipe": "逐步降低采样量，从模拟丰度表计算期望物种数，或者显式呈现重抽样摘要。",
@@ -1625,6 +1788,9 @@ window.ATLAS = {
       "paletteIds": [
         "rarefaction-default",
         "rarefaction-alt"
+      ],
+      "domains": [
+        "生态与演化"
       ]
     },
     {
@@ -1657,6 +1823,9 @@ window.ATLAS = {
       "paletteIds": [
         "ecology-ordination-default",
         "ecology-ordination-alt"
+      ],
+      "domains": [
+        "生态与演化"
       ]
     },
     {
@@ -1688,6 +1857,9 @@ window.ATLAS = {
       "paletteIds": [
         "isoform-alluvial-default",
         "isoform-alluvial-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
       ]
     },
     {
@@ -1701,7 +1873,9 @@ window.ATLAS = {
         "read lengths",
         "累计碱基",
         "测序质控",
-        "length distribution"
+        "length distribution",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "比较不同样本的长读段对总碱基产量的贡献。",
       "recipe": "读段按长度降序排列，累计其碱基数；Nx 是达到总碱基数 x% 时对应的读长。",
@@ -1719,6 +1893,9 @@ window.ATLAS = {
       "paletteIds": [
         "read-nx-default",
         "read-nx-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -1753,7 +1930,10 @@ window.ATLAS = {
         "venn-two-alt"
       ],
       "familyTitle": "集合交集：Venn 与 UpSet",
-      "familyPrimary": true
+      "familyPrimary": true,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "venn-three",
@@ -1787,7 +1967,10 @@ window.ATLAS = {
         "venn-three-alt"
       ],
       "familyTitle": "集合交集：Venn 与 UpSet",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "pie-composition",
@@ -1822,7 +2005,10 @@ window.ATLAS = {
       ],
       "familyTitle": "单组构成的三种画法",
       "familyPrimary": true,
-      "compareDataset": "single-sample-composition-demo"
+      "compareDataset": "single-sample-composition-demo",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "donut-composition",
@@ -1857,7 +2043,10 @@ window.ATLAS = {
       ],
       "familyTitle": "单组构成的三种画法",
       "familyPrimary": false,
-      "compareDataset": "single-sample-composition-demo"
+      "compareDataset": "single-sample-composition-demo",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "composition-bar",
@@ -1891,7 +2080,10 @@ window.ATLAS = {
       ],
       "familyTitle": "单组构成的三种画法",
       "familyPrimary": false,
-      "compareDataset": "single-sample-composition-demo"
+      "compareDataset": "single-sample-composition-demo",
+      "domains": [
+        "通用统计与表达"
+      ]
     },
     {
       "id": "lollipop-variants",
@@ -1922,6 +2114,9 @@ window.ATLAS = {
       "paletteIds": [
         "lollipop-variants-default",
         "lollipop-variants-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -1935,7 +2130,9 @@ window.ATLAS = {
         "Aalen Johansen",
         "竞争风险",
         "累积发生率",
-        "生存"
+        "生存",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "随时间比较特定事件的出现概率，同时考虑会阻止其发生的其他事件。",
       "recipe": "使用 Aalen–Johansen 估计目标事件的累积发生；每个时点同时考虑全部事件类型和在险人数。",
@@ -1953,7 +2150,11 @@ window.ATLAS = {
       "paletteIds": [
         "cumulative-incidence-default",
         "cumulative-incidence-alt"
-      ]
+      ],
+      "domains": [
+        "临床与生存"
+      ],
+      "familyTitle": "随访累计事件与风险"
     },
     {
       "id": "waterfall-mutations",
@@ -1984,6 +2185,9 @@ window.ATLAS = {
       "paletteIds": [
         "waterfall-mutations-default",
         "waterfall-mutations-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2015,6 +2219,9 @@ window.ATLAS = {
       "paletteIds": [
         "paired-before-after-default",
         "paired-before-after-alt"
+      ],
+      "domains": [
+        "通用统计与表达"
       ]
     },
     {
@@ -2046,6 +2253,10 @@ window.ATLAS = {
       "paletteIds": [
         "abundance-rank-default",
         "abundance-rank-alt"
+      ],
+      "domains": [
+        "生态与演化",
+        "微生物与培养"
       ]
     },
     {
@@ -2081,7 +2292,10 @@ window.ATLAS = {
         "radial-phylogeny-alt"
       ],
       "familyTitle": "层次关系树",
-      "familyPrimary": false
+      "familyPrimary": false,
+      "domains": [
+        "生态与演化"
+      ]
     },
     {
       "id": "regional-gwas",
@@ -2112,7 +2326,10 @@ window.ATLAS = {
         "regional-gwas-default",
         "regional-gwas-alt"
       ],
-      "familyTitle": "全基因组与局部关联"
+      "familyTitle": "全基因组与局部关联",
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "chromosome-ideogram",
@@ -2142,6 +2359,9 @@ window.ATLAS = {
       "paletteIds": [
         "chromosome-ideogram-default",
         "chromosome-ideogram-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2174,6 +2394,11 @@ window.ATLAS = {
       "paletteIds": [
         "motif-pcc-facets-default",
         "motif-pcc-facets-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "测序与基因组",
+        "算法与基准"
       ]
     },
     {
@@ -2203,6 +2428,9 @@ window.ATLAS = {
       "paletteIds": [
         "splice-psi-default",
         "splice-psi-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2233,6 +2461,9 @@ window.ATLAS = {
       "paletteIds": [
         "read-quality-length-default",
         "read-quality-length-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2245,7 +2476,9 @@ window.ATLAS = {
         "cumulative bases",
         "产量",
         "测序时长",
-        "throughput"
+        "throughput",
+        "累计曲线",
+        "累积曲线"
       ],
       "summary": "查看各次测序运行的碱基产量增长。",
       "recipe": "按时间排序，累计已产出的碱基量。",
@@ -2263,6 +2496,9 @@ window.ATLAS = {
       "paletteIds": [
         "cumulative-yield-default",
         "cumulative-yield-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2294,6 +2530,9 @@ window.ATLAS = {
       "paletteIds": [
         "pore-occupancy-default",
         "pore-occupancy-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2324,6 +2563,9 @@ window.ATLAS = {
       "paletteIds": [
         "perbase-quality-default",
         "perbase-quality-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2354,6 +2596,10 @@ window.ATLAS = {
       "paletteIds": [
         "gene-body-profile-default",
         "gene-body-profile-alt"
+      ],
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
       ]
     },
     {
@@ -2384,6 +2630,9 @@ window.ATLAS = {
       "paletteIds": [
         "regional-ld-default",
         "regional-ld-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2415,6 +2664,9 @@ window.ATLAS = {
       "paletteIds": [
         "bedmethyl-track-default",
         "bedmethyl-track-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -2447,7 +2699,10 @@ window.ATLAS = {
         "titration-dose-default",
         "titration-dose-alt"
       ],
-      "familyTitle": "RNA 修饰比例校准"
+      "familyTitle": "RNA 修饰比例校准",
+      "domains": [
+        "测序与基因组"
+      ]
     },
     {
       "id": "cell-dot-matrix",
@@ -2477,6 +2732,9 @@ window.ATLAS = {
       "paletteIds": [
         "cell-dot-matrix-default",
         "cell-dot-matrix-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
       ]
     },
     {
@@ -2507,7 +2765,11 @@ window.ATLAS = {
         "spatial-expression-default",
         "spatial-expression-alt"
       ],
-      "familyTitle": "空间表达与空间域"
+      "familyTitle": "空间表达与空间域",
+      "domains": [
+        "单细胞与空间组学",
+        "成像与定量"
+      ]
     },
     {
       "id": "spatial-domains",
@@ -2537,7 +2799,11 @@ window.ATLAS = {
         "spatial-domains-default",
         "spatial-domains-alt"
       ],
-      "familyTitle": "空间表达与空间域"
+      "familyTitle": "空间表达与空间域",
+      "domains": [
+        "单细胞与空间组学",
+        "成像与定量"
+      ]
     },
     {
       "id": "pseudotime-trajectory",
@@ -2568,7 +2834,10 @@ window.ATLAS = {
         "pseudotime-trajectory-default",
         "pseudotime-trajectory-alt"
       ],
-      "familyTitle": "伪时间轨迹与表达"
+      "familyTitle": "伪时间轨迹与表达",
+      "domains": [
+        "单细胞与空间组学"
+      ]
     },
     {
       "id": "pseudotime-heatmap",
@@ -2598,7 +2867,10 @@ window.ATLAS = {
         "pseudotime-heatmap-default",
         "pseudotime-heatmap-alt"
       ],
-      "familyTitle": "伪时间轨迹与表达"
+      "familyTitle": "伪时间轨迹与表达",
+      "domains": [
+        "单细胞与空间组学"
+      ]
     },
     {
       "id": "velocity-field",
@@ -2628,6 +2900,9 @@ window.ATLAS = {
       "paletteIds": [
         "velocity-field-default",
         "velocity-field-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
       ]
     },
     {
@@ -2658,6 +2933,9 @@ window.ATLAS = {
       "paletteIds": [
         "barcode-knee-default",
         "barcode-knee-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
       ]
     },
     {
@@ -2688,6 +2966,10 @@ window.ATLAS = {
       "paletteIds": [
         "composition-ternary-default",
         "composition-ternary-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "生态与演化"
       ]
     },
     {
@@ -2719,7 +3001,11 @@ window.ATLAS = {
         "pca-biplot-default",
         "pca-biplot-alt"
       ],
-      "familyTitle": "PCA 分布与载荷"
+      "familyTitle": "PCA 分布与载荷",
+      "domains": [
+        "通用统计与表达",
+        "生态与演化"
+      ]
     },
     {
       "id": "taxa-treemap",
@@ -2749,6 +3035,9 @@ window.ATLAS = {
       "paletteIds": [
         "taxa-treemap-default",
         "taxa-treemap-alt"
+      ],
+      "domains": [
+        "生态与演化"
       ]
     },
     {
@@ -2779,6 +3068,9 @@ window.ATLAS = {
       "paletteIds": [
         "interaction-network-default",
         "interaction-network-alt"
+      ],
+      "domains": [
+        "生态与演化"
       ]
     },
     {
@@ -2809,6 +3101,10 @@ window.ATLAS = {
       "paletteIds": [
         "expression-beeswarm-default",
         "expression-beeswarm-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
       ]
     },
     {
@@ -2839,6 +3135,9 @@ window.ATLAS = {
       "paletteIds": [
         "response-waterfall-default",
         "response-waterfall-alt"
+      ],
+      "domains": [
+        "临床与生存"
       ]
     },
     {
@@ -2869,6 +3168,9 @@ window.ATLAS = {
       "paletteIds": [
         "clinical-swimmer-default",
         "clinical-swimmer-alt"
+      ],
+      "domains": [
+        "临床与生存"
       ]
     },
     {
@@ -2898,6 +3200,9 @@ window.ATLAS = {
       "paletteIds": [
         "response-spider-default",
         "response-spider-alt"
+      ],
+      "domains": [
+        "临床与生存"
       ]
     },
     {
@@ -2928,6 +3233,10 @@ window.ATLAS = {
       "paletteIds": [
         "ligand-dose-response-default",
         "ligand-dose-response-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "分子与生化实验"
       ]
     },
     {
@@ -2958,6 +3267,9 @@ window.ATLAS = {
       "paletteIds": [
         "plate-qc-default",
         "plate-qc-alt"
+      ],
+      "domains": [
+        "分子与生化实验"
       ]
     },
     {
@@ -2990,7 +3302,11 @@ window.ATLAS = {
         "pr-by-coverage-default",
         "pr-by-coverage-alt"
       ],
-      "familyTitle": "PR 曲线及分层评估"
+      "familyTitle": "PR 曲线及分层评估",
+      "domains": [
+        "算法与基准",
+        "测序与基因组"
+      ]
     },
     {
       "id": "decision-curve",
@@ -3020,6 +3336,10 @@ window.ATLAS = {
       "paletteIds": [
         "decision-curve-default",
         "decision-curve-alt"
+      ],
+      "domains": [
+        "算法与基准",
+        "临床与生存"
       ]
     },
     {
@@ -3050,6 +3370,9 @@ window.ATLAS = {
       "paletteIds": [
         "residual-diagnostic-default",
         "residual-diagnostic-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -3080,6 +3403,9 @@ window.ATLAS = {
       "paletteIds": [
         "split-diagram-default",
         "split-diagram-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -3110,6 +3436,9 @@ window.ATLAS = {
       "paletteIds": [
         "feature-coefficients-default",
         "feature-coefficients-alt"
+      ],
+      "domains": [
+        "算法与基准"
       ]
     },
     {
@@ -3140,6 +3469,9 @@ window.ATLAS = {
       "paletteIds": [
         "variant-circos-default",
         "variant-circos-alt"
+      ],
+      "domains": [
+        "测序与基因组"
       ]
     },
     {
@@ -3171,6 +3503,1270 @@ window.ATLAS = {
       "paletteIds": [
         "kmer-position-bubble-default",
         "kmer-position-bubble-alt"
+      ],
+      "domains": [
+        "测序与基因组"
+      ]
+    },
+    {
+      "id": "discoveries-cumulative",
+      "title": "修饰位点发现累积曲线",
+      "en": "Cumulative modification-site discovery",
+      "category": "基因组",
+      "aliases": [
+        "site saturation",
+        "发现饱和",
+        "read 下采样",
+        "m6A",
+        "累计位点",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "看追加 reads 还能发现多少新位点。",
+      "recipe": "取各批首先发现的位点，按累计 reads 统计并集。",
+      "design": "同图标读数与累计独立位点，斜率表示追加读数的边际发现量。",
+      "caution": "与每个深度独立调用不同，累计并集只增不减；不要把位点数当作准确性。",
+      "source": {
+        "journal": "Briefings in Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 6a",
+        "title": "Benchmarking of computational methods for m6A profiling with Nanopore direct RNA sequencing",
+        "url": "https://academic.oup.com/bib/article/25/2/bbae001/7590315",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "测序与基因组"
+      ],
+      "family": "discoveries-cumulative",
+      "paletteIds": [
+        "discoveries-cumulative-default",
+        "discoveries-cumulative-alt"
+      ]
+    },
+    {
+      "id": "nelson-aalen",
+      "title": "Nelson–Aalen 累计风险",
+      "en": "Nelson–Aalen cumulative hazard",
+      "category": "临床",
+      "aliases": [
+        "Nelson Aalen",
+        "累积风险",
+        "hazard",
+        "删失",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "观察发生速率怎样随随访累积。",
+      "recipe": "在每个事件时刻用事件数除以风险集大小，再按时间求和。",
+      "design": "保留阶梯形，与累计发生概率的图分开。",
+      "caution": "累计 hazard 不是概率，可以大于 1；删失个体从后续风险集移除。",
+      "source": {
+        "journal": "BMJ Open Gastroenterology",
+        "year": 2025,
+        "panel": "Supplementary Fig. S3",
+        "title": "Monitoring for 5-aminosalicylate nephrotoxicity in adults with inflammatory bowel disease: prognostic model development and validation using data from the Clinical Practice Research Datalink",
+        "url": "https://bmjopengastro.bmj.com/content/bmjgast/12/1/e001627/DC1/embed/inline-supplementary-material-1.pdf#page=5"
+      },
+      "paletteType": "categorical",
+      "family": "cumulative-incidence",
+      "domains": [
+        "临床与生存"
+      ],
+      "paletteIds": [
+        "nelson-aalen-default",
+        "nelson-aalen-alt"
+      ],
+      "familyTitle": "随访累计事件与风险"
+    },
+    {
+      "id": "competing-stacked-cif",
+      "title": "竞争风险堆叠累计发生率",
+      "en": "Stacked competing-risk cumulative incidence",
+      "category": "临床",
+      "aliases": [
+        "competing risk",
+        "stacked CIF",
+        "累计发生率",
+        "竞争风险",
+        "Aalen Johansen",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "同时表示多种互斥的首次事件与无事件状态。",
+      "recipe": "用 Aalen–Johansen 递推估计两类事件的累计发生量，剩余为无事件概率。",
+      "design": "各色带厚度代表一种结局的概率，始终加总为一。",
+      "caution": "不能把竞争事件直接按普通删失处理，再分别用 1−KM 相加。",
+      "source": {
+        "journal": "Statistics in Medicine",
+        "year": 2019,
+        "panel": "Fig. 5",
+        "title": "Investigating hospital heterogeneity with a competing risks frailty model",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6587741/pdf/#page=11"
+      },
+      "paletteType": "categorical",
+      "family": "cumulative-incidence",
+      "domains": [
+        "临床与生存"
+      ],
+      "paletteIds": [
+        "competing-stacked-cif-default",
+        "competing-stacked-cif-alt"
+      ],
+      "familyTitle": "随访累计事件与风险"
+    },
+    {
+      "id": "cumulative-coverage",
+      "title": "覆盖均匀度累积份额图",
+      "en": "Cumulative coverage evenness",
+      "category": "基因组",
+      "aliases": [
+        "Lorenz",
+        "coverage uniformity",
+        "累积分布",
+        "覆盖均匀度",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "比较 reads 是否集中在少数基因组窗口。",
+      "recipe": "对等长窗口的覆盖量降序排序，累加并除以各库总量。",
+      "design": "使用均匀覆盖对角线；越向左上弯越集中。",
+      "caution": "未覆盖窗口也要保留；这不是按 reads 逐步增加的物种稀释曲线。",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2016,
+        "panel": "Fig. 2b",
+        "title": "Simul-seq: combined DNA and RNA sequencing for whole-genome and transcriptome profiling",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5734913/#F2"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "测序与基因组"
+      ],
+      "family": "cumulative-coverage",
+      "paletteIds": [
+        "cumulative-coverage-default",
+        "cumulative-coverage-alt"
+      ]
+    },
+    {
+      "id": "det-curve",
+      "title": "检测误差权衡曲线（DET）",
+      "en": "Detection error trade-off",
+      "category": "算法评估",
+      "aliases": [
+        "DET",
+        "FNR",
+        "FPR",
+        "漏检",
+        "误报",
+        "detection error"
+      ],
+      "summary": "直观看降低漏检会付出多少额外误报。",
+      "recipe": "从同一组预测分数扫阈值，计算假阳性率和假阴性率。",
+      "design": "双轴都是错误率，左下为优；这个示例用线性坐标。",
+      "caution": "注明坐标变换与范围；阈值从验证集选，不用测试集反复调参。",
+      "source": {
+        "journal": "Frontiers in Genetics",
+        "year": 2013,
+        "panel": "Fig. 2d",
+        "title": "On protocols and measures for the validation of supervised methods for the inference of biological networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3848415/#F2"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "det-curve",
+      "paletteIds": [
+        "det-curve-default",
+        "det-curve-alt"
+      ]
+    },
+    {
+      "id": "runtime-memory",
+      "title": "运行时间–峰值内存",
+      "en": "Runtime versus peak memory",
+      "category": "算法评估",
+      "aliases": [
+        "runtime",
+        "RAM",
+        "scalability",
+        "内存",
+        "运行时间",
+        "资源曲线"
+      ],
+      "summary": "选择资源受限的分析工具时同时考虑耗时和峰值内存。",
+      "recipe": "固定输入和硬件配置，对多次运行取中位数。",
+      "design": "横轴耗时使用对数尺度；左下表示资源消耗更低。",
+      "caution": "注明机器、线程、加速设备、输入和计时边界；不可混合失败运行。",
+      "source": {
+        "journal": "Computational and Structural Biotechnology Journal",
+        "year": 2025,
+        "panel": "Fig. 2g",
+        "title": "macpie: Scalable workflow for high-throughput transcriptomic profiling",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12664655/pdf/#page=3"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "runtime-memory",
+      "paletteIds": [
+        "runtime-memory-default",
+        "runtime-memory-alt"
+      ]
+    },
+    {
+      "id": "ablation-effect",
+      "title": "消融实验配对差值",
+      "en": "Paired ablation effects",
+      "category": "算法评估",
+      "aliases": [
+        "ablation",
+        "消融",
+        "paired AP",
+        "差值区间",
+        "置信区间"
+      ],
+      "summary": "对比移除模块后性能变化，而不只看几根高低接近的柱。",
+      "recipe": "按同一随机种子/数据划分配对，绘制去掉模块减去完整模型的平均 AP 差和区间。",
+      "design": "零线是性能无差；明确显示差值方向。",
+      "caution": "如果重复共享测试集，只能描述这些重复下的变化，不能替代独立数据集不确定性。",
+      "source": {
+        "journal": "PLOS Computational Biology",
+        "year": 2026,
+        "panel": "Fig. 2b–c",
+        "title": "Structure-aware deep learning enhances m6A prediction and reveals cell type-associated RNA structural signatures",
+        "url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371%2Fjournal.pcbi.1014649&type=printable#page=8",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "ablation-effect",
+      "paletteIds": [
+        "ablation-effect-default",
+        "ablation-effect-alt"
+      ]
+    },
+    {
+      "id": "threshold-metrics",
+      "title": "阈值–性能与保留率",
+      "en": "Performance and coverage versus threshold",
+      "category": "算法评估",
+      "aliases": [
+        "threshold scan",
+        "cutoff",
+        "召回率",
+        "保留率",
+        "F1",
+        "Precision"
+      ],
+      "summary": "同一阈值同时改变精确率、召回率以及高置信调用量。",
+      "recipe": "从模拟分数扫阈值，记录 precision、recall、F1 与高置信两端保留比例。",
+      "design": "共用横轴，分两面板，留出阈值线只为示意。",
+      "caution": "模型比较要明确正类定义和分母；先冻结阈值再看测试集。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 2c",
+        "title": "Comprehensive benchmarking of tools for nanopore-based detection of DNA methylation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13490465/pdf/#page=5",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "threshold-sweep",
+      "paletteIds": [
+        "threshold-metrics-default",
+        "threshold-metrics-alt"
+      ],
+      "familyTitle": "阈值扫描与调用保留率"
+    },
+    {
+      "id": "learning-epoch",
+      "title": "训练–验证学习曲线",
+      "en": "Training and validation learning curve",
+      "category": "算法评估",
+      "aliases": [
+        "learning curve",
+        "epoch",
+        "validation loss",
+        "训练曲线",
+        "过拟合"
+      ],
+      "summary": "诊断训练损失下降但验证损失回升的阶段。",
+      "recipe": "用同一评估损失绘训练与验证，标出验证最小点。",
+      "design": "两条曲线使用同一纵轴；最优轮次标在验证曲线上。",
+      "caution": "用于选轮次的是验证集；测试集仅在冻结设置后报告。",
+      "source": {
+        "journal": "Bioinformatics Advances",
+        "year": 2026,
+        "panel": "Fig. 5a–c",
+        "title": "DeepBCTPred: deep learning-based prediction of bladder cancer tissues from endoscopic images",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13140682/pdf/#page=13"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "learning-epoch",
+      "paletteIds": [
+        "learning-epoch-default",
+        "learning-epoch-alt"
+      ]
+    },
+    {
+      "id": "depth-concordance",
+      "title": "降采样一致性与可调用位点",
+      "en": "Downsampling concordance and callability",
+      "category": "基因组",
+      "aliases": [
+        "downsampling",
+        "depth",
+        "coverage",
+        "callability",
+        "相关",
+        "降采样"
+      ],
+      "summary": "揭示低深度下相关仍高，但可以比较的位点变少。",
+      "recipe": "根据模拟位点深度和下采样比例获得读数；PCC 仅使用该深度与全量的共有位点。",
+      "design": "两个上下共享回读比例的面板分别报告 Pearson r 与共有位点数。",
+      "caution": "深度改变样本集合，不能仅凭 r 推断相同可调用面或精度。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2024,
+        "panel": "Fig. 7a",
+        "title": "Best practices for differential accessibility analysis in single-cell epigenomics",
+        "url": "https://www.nature.com/articles/s41467-024-53089-5#Fig7",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "测序与基因组"
+      ],
+      "family": "depth-concordance",
+      "paletteIds": [
+        "depth-concordance-default",
+        "depth-concordance-alt"
+      ]
+    },
+    {
+      "id": "error-rate-ecdf",
+      "title": "每条读段错误率 ECDF",
+      "en": "Read error-rate empirical CDF",
+      "category": "分布",
+      "aliases": [
+        "ECDF",
+        "cumulative distribution",
+        "测序错误率",
+        "累计分布",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "读出错误率不超过任一给定阈值的读段占比。",
+      "recipe": "以每条读段的合成错误率为统计单位，计算经验累计分布。",
+      "design": "用阶梯曲线强调经验分布；同图明确两组数据的单位。",
+      "caution": "这里分母是读段数，不是碱基数；两种加权方式不可混用。",
+      "source": {
+        "journal": "PLOS ONE",
+        "year": 2011,
+        "panel": "Fig. 2",
+        "title": "Error and Error Mitigation in Low-Coverage Genome Assemblies",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0017034#pone-0017034-g002",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "测序与基因组"
+      ],
+      "family": "ecdf",
+      "paletteIds": [
+        "error-rate-ecdf-default",
+        "error-rate-ecdf-alt"
+      ],
+      "familyTitle": "经验累积分布（ECDF）"
+    },
+    {
+      "id": "batch-robustness",
+      "title": "按留出批次比较性能",
+      "en": "Held-out batch robustness",
+      "category": "算法评估",
+      "aliases": [
+        "batch effect",
+        "leave one batch out",
+        "held-out",
+        "domain shift",
+        "批次泛化"
+      ],
+      "summary": "显示总体均值可能掩盖的跨批次性能差别。",
+      "recipe": "每批用未参与该折训练的数据评估两个模型；按批次连接同测试样本的点。",
+      "design": "报告批次与评估指标，并突出同批可配对的对照。",
+      "caution": "AP 受正类占比影响；不要把不同批次的 AP 差直接归因于批次漂移。",
+      "source": {
+        "journal": "Genome Biology",
+        "year": 2019,
+        "panel": "Fig. 8a",
+        "title": "CellFishing.jl: an ultrafast and scalable cell search method for single-cell RNA sequencing",
+        "url": "https://link.springer.com/article/10.1186/s13059-019-1639-x/figures/8",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准"
+      ],
+      "family": "batch-robustness",
+      "paletteIds": [
+        "batch-robustness-default",
+        "batch-robustness-alt"
+      ]
+    },
+    {
+      "id": "species-area",
+      "title": "物种–面积关系图",
+      "en": "Species–area relationship",
+      "category": "生态",
+      "aliases": [
+        "SAR",
+        "species area",
+        "物种丰富度",
+        "面积",
+        "log log"
+      ],
+      "summary": "比较不同区域的物种丰富度如何随调查面积变化。",
+      "recipe": "模拟独立区域面积与物种计数，在对数空间拟合共同斜率。",
+      "design": "轴单位和对数变换写清；点与线型都区分区域。",
+      "caution": "不把嵌套样地当独立重复；不要把幂律外推到远超观测面积。",
+      "paletteType": "categorical",
+      "family": "species-area",
+      "source": {
+        "journal": "PNAS",
+        "year": 2014,
+        "panel": "Fig. 1, upper panels",
+        "title": "Functional biogeography of oceanic islands and the scaling of functional diversity in the Azores",
+        "url": "https://www.pnas.org/content/pnas/111/38/13709.full.pdf#page=3",
+        "kind": "exact"
+      },
+      "domains": [
+        "生态与演化"
+      ],
+      "paletteIds": [
+        "species-area-default",
+        "species-area-alt"
+      ]
+    },
+    {
+      "id": "growth-curves",
+      "title": "重复生长曲线",
+      "en": "Growth curves with replicates",
+      "category": "实验",
+      "aliases": [
+        "growth kinetics",
+        "OD",
+        "growth curves",
+        "生长",
+        "生物重复",
+        "光密度"
+      ],
+      "summary": "同时看各独立重复与平均生长轨迹。",
+      "recipe": "两组各六条合成 OD 曲线；在同一时间网格求均值。",
+      "design": "用透明细线保留个体变异，加粗均值线；组间线型不同。",
+      "caution": "各时间点不是独立重复；光密度也不是活细胞计数。",
+      "paletteType": "categorical",
+      "family": "growth-curves",
+      "source": {
+        "journal": "PLOS ONE",
+        "year": 2015,
+        "panel": "Fig. 1",
+        "title": "Protocols and Programs for High-Throughput Growth and Aging Phenotyping in Yeast",
+        "url": "https://doi.org/10.1371/journal.pone.0119807.g001",
+        "kind": "analogous"
+      },
+      "domains": [
+        "微生物与培养"
+      ],
+      "paletteIds": [
+        "growth-curves-default",
+        "growth-curves-alt"
+      ]
+    },
+    {
+      "id": "frap-recovery",
+      "title": "FRAP 荧光恢复曲线",
+      "en": "FRAP recovery curve",
+      "category": "成像",
+      "aliases": [
+        "FRAP",
+        "photobleaching",
+        "fluorescence recovery",
+        "光漂白",
+        "归一荧光"
+      ],
+      "summary": "比较漂白后局部荧光恢复的速度与幅度。",
+      "recipe": "独立重复用各自预漂白均值归一，按时刻求均值与 t CI。",
+      "design": "标出漂白时刻，漂白前后不强连线；区间注明为点态。",
+      "caution": "本图不估计真实扩散系数或移动组分，也不把带当预测范围。",
+      "paletteType": "categorical",
+      "family": "frap-recovery",
+      "source": {
+        "journal": "Current Protocols",
+        "year": 2026,
+        "panel": "Fig. 2C",
+        "title": "Analysis of Protein and Lipid Dynamics Using Confocal Fluorescence Recovery After Photobleaching",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12801101/pdf/#page=9",
+        "kind": "exact"
+      },
+      "domains": [
+        "成像与定量"
+      ],
+      "paletteIds": [
+        "frap-recovery-default",
+        "frap-recovery-alt"
+      ]
+    },
+    {
+      "id": "qpcr-amplification",
+      "title": "qPCR 扩增曲线",
+      "en": "qPCR amplification with Cq",
+      "category": "实验",
+      "aliases": [
+        "qPCR",
+        "PCR",
+        "Cq",
+        "Ct",
+        "amplification",
+        "无模板对照"
+      ],
+      "summary": "看信号是否越阈，并显示示意 Cq。",
+      "recipe": "模拟两条扩增曲线与不跨阈对照；用相邻点插值求 Cq。",
+      "design": "共同阈值下标过线点，未过线保留无 Cq 而非硬填。",
+      "caution": "演示值不是诊断、模板浓度或实际测序试验数据。",
+      "paletteType": "categorical",
+      "family": "qpcr-amplification",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2020,
+        "panel": "Fig. 1",
+        "title": "Autoregressive modeling and diagnostics for qPCR amplification",
+        "url": "https://academic.oup.com/bioinformatics/article/36/22-23/5386/6007255",
+        "kind": "exact"
+      },
+      "domains": [
+        "分子与生化实验"
+      ],
+      "paletteIds": [
+        "qpcr-amplification-default",
+        "qpcr-amplification-alt"
+      ]
+    },
+    {
+      "id": "fluorescence-aligned",
+      "title": "事件对齐荧光轨迹",
+      "en": "Event-aligned fluorescence traces",
+      "category": "成像",
+      "aliases": [
+        "photometry",
+        "GCaMP",
+        "peri-event",
+        "fluorescence",
+        "事件对齐",
+        "轨迹"
+      ],
+      "summary": "对齐重复荧光轨迹，分辨响应方向与持续时间。",
+      "recipe": "生成 15 条独立轨迹，各减自身事件前均值，再求时刻均值。",
+      "design": "事件零点用细虚线；保留低透明个体轨迹与加粗平均线。",
+      "caution": "同一轨迹内各时间点不是独立样本。",
+      "paletteType": "categorical",
+      "family": "fluorescence-aligned",
+      "source": {
+        "journal": "Nature Neuroscience",
+        "year": 2023,
+        "panel": "Fig. 2c,d",
+        "title": "Pyramidal cell types drive functionally distinct cortical activity patterns during decision-making",
+        "url": "https://www.nature.com/articles/s41593-022-01245-9#Fig2",
+        "kind": "analogous"
+      },
+      "domains": [
+        "成像与定量"
+      ],
+      "paletteIds": [
+        "fluorescence-aligned-default",
+        "fluorescence-aligned-alt"
+      ]
+    },
+    {
+      "id": "enzyme-kinetics",
+      "title": "米氏酶动力学",
+      "en": "Michaelis–Menten kinetics",
+      "category": "实验",
+      "aliases": [
+        "Michaelis Menten",
+        "Km",
+        "Vmax",
+        "enzyme",
+        "初始速率",
+        "底物"
+      ],
+      "summary": "从初始速率与底物水平的关系显示饱和趋势。",
+      "recipe": "拟合模拟初始速率的米氏方程，并显示 Km、Vmax。",
+      "design": "区分测量点、拟合曲线、半最大与渐近参考。",
+      "caution": "Km 是当前模型参数，不直接等同于结合常数；示例非实验建议。",
+      "paletteType": "categorical",
+      "family": "enzyme-kinetics",
+      "source": {
+        "journal": "Analytical Chemistry",
+        "year": 2013,
+        "panel": "Fig. 5C",
+        "title": "A Fully Unsupervised Compartment-on-Demand Platform for Precise Nanoliter Assays of Time-Dependent Steady-State Enzyme Kinetics and Inhibition",
+        "url": "https://doi.org/10.1021/ac400480z",
+        "kind": "exact"
+      },
+      "domains": [
+        "分子与生化实验"
+      ],
+      "paletteIds": [
+        "enzyme-kinetics-default",
+        "enzyme-kinetics-alt"
+      ]
+    },
+    {
+      "id": "flow-quadrant",
+      "title": "流式四象限门控",
+      "en": "Flow cytometry quadrants",
+      "category": "实验",
+      "aliases": [
+        "flow cytometry",
+        "quadrant",
+        "gating",
+        "FACS",
+        "流式",
+        "门控",
+        "双阳性"
+      ],
+      "summary": "读双标记事件及其各象限占比。",
+      "recipe": "模拟事件用两条固定阈值分区；共同分母下计算四个百分比。",
+      "design": "保持方形边框、相同轴空间和醒目但不遮点的门线。",
+      "caution": "真实门控应由相应对照支持，不能直接套演示阈值。",
+      "paletteType": "categorical",
+      "family": "flow-quadrant",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2026,
+        "panel": "Fig. 7",
+        "title": "Fabrication of hybrid PCL-Chitosan/PVA nanofibers by hybrid electrospinning for Local melanoma skin cancer therapy",
+        "url": "https://www.nature.com/articles/s41598-026-60308-0_reference.pdf#page=40",
+        "kind": "exact"
+      },
+      "domains": [
+        "流式细胞术"
+      ],
+      "paletteIds": [
+        "flow-quadrant-default",
+        "flow-quadrant-alt"
+      ]
+    },
+    {
+      "id": "flow-overlays",
+      "title": "流式荧光分布叠图",
+      "en": "Flow fluorescence overlays",
+      "category": "实验",
+      "aliases": [
+        "flow histogram",
+        "FACS",
+        "density overlay",
+        "流式",
+        "荧光强度",
+        "未染对照"
+      ],
+      "summary": "比较未染色对照和各样本在单标记上的荧光分布。",
+      "recipe": "采用共同带宽作三个密度曲线，每条面积相同。",
+      "design": "低透明填色保留重叠，线型显示不同样本。",
+      "caution": "密度峰高不代表绝对细胞数；同一变换下比较。",
+      "paletteType": "categorical",
+      "family": "flow-overlays",
+      "source": {
+        "journal": "Microorganisms",
+        "year": 2020,
+        "panel": "Fig. 1–2",
+        "title": "Monitoring the Functionality and Stress Response of Yeast Cells Using Flow Cytometry",
+        "url": "https://www.mdpi.com/2076-2607/8/4/619#fig_body_display_microorganisms-08-00619-f001",
+        "kind": "analogous"
+      },
+      "domains": [
+        "流式细胞术"
+      ],
+      "paletteIds": [
+        "flow-overlays-default",
+        "flow-overlays-alt"
+      ]
+    },
+    {
+      "id": "emsa-densitometry",
+      "title": "凝胶泳道峰面积图",
+      "en": "EMSA lane densitometry",
+      "category": "实验",
+      "aliases": [
+        "EMSA",
+        "densitometry",
+        "gel band",
+        "泳道",
+        "灰度分析",
+        "峰面积"
+      ],
+      "summary": "把泳道灰度峰值与待积分区域分开。",
+      "recipe": "合成三条迁移强度剖面；按共同窗口积分，报告慢带面积占比。",
+      "design": "分面共享纵轴；只在积分窗口内上色。",
+      "caution": "真实定量须说明背景、饱和和拖尾处理；本图不是凝胶照片。",
+      "paletteType": "categorical",
+      "family": "emsa-densitometry",
+      "source": {
+        "journal": "PLOS ONE",
+        "year": 2014,
+        "panel": "Fig. 5",
+        "title": "The ‘Densitometric Image Analysis Software’ and Its Application to Determine Stepwise Equilibrium Constants from Electrophoretic Mobility Shift Assays",
+        "url": "https://doi.org/10.1371/journal.pone.0085146.g005",
+        "kind": "analogous"
+      },
+      "domains": [
+        "分子与生化实验"
+      ],
+      "paletteIds": [
+        "emsa-densitometry-default",
+        "emsa-densitometry-alt"
+      ]
+    },
+    {
+      "id": "colony-count",
+      "title": "菌落空间计数图",
+      "en": "Spatial colony counts",
+      "category": "实验",
+      "aliases": [
+        "colony counts",
+        "plate counts",
+        "colony detection",
+        "菌落",
+        "计数",
+        "培养皿"
+      ],
+      "summary": "在等面积观察区里核对对象数量及空间分布。",
+      "recipe": "四个盘在相同坐标范围内显示模拟检测对象和总数。",
+      "design": "点面积用共同尺度；不要因画布大小变化而误读密度。",
+      "caution": "模拟点不作活菌浓度估算，也不演示遮盖目标的识别算法。",
+      "paletteType": "categorical",
+      "family": "colony-count",
+      "source": {
+        "journal": "PLOS ONE",
+        "year": 2025,
+        "panel": "Fig. 1",
+        "title": "MCount: An automated colony counting tool for high-throughput microbiology",
+        "url": "https://doi.org/10.1371/journal.pone.0311242.g001",
+        "kind": "analogous"
+      },
+      "domains": [
+        "微生物与培养"
+      ],
+      "paletteIds": [
+        "colony-count-default",
+        "colony-count-alt"
+      ]
+    },
+    {
+      "id": "inhibition-zone",
+      "title": "区域直径测量示意",
+      "en": "Inhibition-zone diameter schematic",
+      "category": "实验",
+      "aliases": [
+        "zone diameter",
+        "disk diffusion",
+        "抑菌圈",
+        "直径",
+        "径向测量"
+      ],
+      "summary": "显示圆形测量区域的边界与边到边直径。",
+      "recipe": "同尺度绘制两个纯模拟圆盘，以双箭头标模拟直径。",
+      "design": "两个示意图用相同的空间尺度，标明单位。",
+      "caution": "不包含试剂、菌种、试验条件或判读阈值。",
+      "paletteType": "categorical",
+      "family": "inhibition-zone",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2021,
+        "panel": "Fig. 2a",
+        "title": "AI-based mobile application to fight antibiotic resistance",
+        "url": "https://www.nature.com/articles/s41467-021-21187-3#Fig2",
+        "kind": "analogous"
+      },
+      "domains": [
+        "微生物与培养"
+      ],
+      "paletteIds": [
+        "inhibition-zone-default",
+        "inhibition-zone-alt"
+      ]
+    },
+    {
+      "id": "microscopy-line-profile",
+      "title": "显微双通道线剖面",
+      "en": "Two-channel microscopy line profile",
+      "category": "成像",
+      "aliases": [
+        "line scan",
+        "intensity profile",
+        "fluorescence",
+        "显微",
+        "线剖面",
+        "双通道"
+      ],
+      "summary": "比较同一空间扫描线上的双通道强度。",
+      "recipe": "模拟两个通道沿同一条路径的强度变化。",
+      "design": "轴和单位统一，两线采用可区分颜色和线型。",
+      "caution": "共峰不自动证明共定位、相互作用或分子结合。",
+      "paletteType": "categorical",
+      "family": "microscopy-line-profile",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2025,
+        "panel": "Panel f (PDF p.27)",
+        "title": "Evaluation and experimental monitoring of calcium in plasma membrane inner nanoscale cytoplasm regions",
+        "url": "https://www.nature.com/articles/s42003-025-09381-1_reference.pdf#page=27",
+        "kind": "analogous"
+      },
+      "domains": [
+        "成像与定量"
+      ],
+      "paletteIds": [
+        "microscopy-line-profile-default",
+        "microscopy-line-profile-alt"
+      ]
+    },
+    {
+      "id": "spike-raster",
+      "family": "spike-raster",
+      "title": "神经放电栅格图",
+      "en": "Spike raster across trials",
+      "category": "神经与成像",
+      "paletteType": "categorical",
+      "familyTitle": "重复试次的放电与时变速率",
+      "familyPrimary": true,
+      "compareDataset": "simulated-spike-trials-v1",
+      "aliases": [
+        "spike raster",
+        "raster plot",
+        "神经脉冲",
+        "放电栅格",
+        "事件栅格",
+        "spiking",
+        "神经活动"
+      ],
+      "summary": "逐试次看刺激前后 spike 的时间位置和变异。",
+      "recipe": "每条竖记号对应同一模拟神经元在某试次的 spike；全部试次相对刺激开始对齐。",
+      "design": "对上幅摘要图保留同一时间窗。用虚线表示刺激 0 ms，与事件短线区分。",
+      "caution": "这是模拟点过程；一个行不是一个不同神经元。没有 spike 的时段不表示失去记录。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2020,
+        "panel": "Fig. 1c (top)",
+        "title": "Superior colliculus modulates cortical coding of somatosensory information",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7125203/#Fig1"
+      },
+      "domains": [
+        "神经科学"
+      ],
+      "paletteIds": [
+        "spike-raster-default",
+        "spike-raster-alt"
+      ]
+    },
+    {
+      "id": "peri-stimulus-hist",
+      "family": "spike-raster",
+      "title": "刺激对齐放电直方图（PSTH）",
+      "en": "Peristimulus time histogram (PSTH)",
+      "category": "神经与成像",
+      "paletteType": "categorical",
+      "familyTitle": "重复试次的放电与时变速率",
+      "compareDataset": "simulated-spike-trials-v1",
+      "aliases": [
+        "PSTH",
+        "peri stimulus",
+        "peri-stimulus",
+        "放电速率",
+        "刺激对齐",
+        "神经直方图",
+        "事件直方图"
+      ],
+      "summary": "把栅格中同一批模拟事件汇总为随刺激时间变化的平均放电率。",
+      "recipe": "用共同 25 ms 箱，对同一批试次的每箱事件数除以试次数及箱宽（秒）。",
+      "design": "Y 轴写 spikes/s/trial，准确注明箱宽、试次数和刺激开始。",
+      "caution": "箱宽影响峰形。平均速率不是单试次活跃率，也不能替代神经元重复间的不确定度。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2020,
+        "panel": "Fig. 1c (bottom)",
+        "title": "Superior colliculus modulates cortical coding of somatosensory information",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7125203/#Fig1"
+      },
+      "domains": [
+        "神经科学"
+      ],
+      "paletteIds": [
+        "peri-stimulus-hist-default",
+        "peri-stimulus-hist-alt"
+      ]
+    },
+    {
+      "id": "segmentation-overlay",
+      "family": "segmentation-overlay",
+      "title": "成像分割轮廓叠图",
+      "en": "Image segmentation contour overlay",
+      "category": "神经与成像",
+      "paletteType": "categorical",
+      "aliases": [
+        "mask overlay",
+        "segmentation mask",
+        "Cellpose",
+        "分割掩膜",
+        "细胞轮廓",
+        "成像",
+        "强度网格"
+      ],
+      "summary": "把已知分割轮廓叠到同一张模拟强度网格，检查边缘与弱信号处。",
+      "recipe": "用可编辑灰度单元显示模拟像素强度，同时叠加解析对象轮廓及标签；不运行自动分割。",
+      "design": "保留等轴比例；轮廓与底图有明度对比；不要用不透明填充盖住原始信号。",
+      "caution": "这是已知模拟轮廓，而非算法准确度。真实图需正确处理像素大小、图像配准与饱和。",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2021,
+        "panel": "Fig. 3",
+        "title": "Cellpose: a generalist algorithm for cellular segmentation",
+        "url": "https://www.nature.com/articles/s41592-020-01018-x#Fig3"
+      },
+      "domains": [
+        "成像与定量"
+      ],
+      "paletteIds": [
+        "segmentation-overlay-default",
+        "segmentation-overlay-alt"
+      ]
+    },
+    {
+      "id": "pedigree",
+      "family": "pedigree",
+      "title": "家系关系图",
+      "en": "Illustrative three-generation pedigree",
+      "category": "遗传学",
+      "paletteType": "categorical",
+      "aliases": [
+        "pedigree",
+        "家系图",
+        "遗传谱系",
+        "familial segregation",
+        "谱系",
+        "世代",
+        "affected"
+      ],
+      "summary": "记录三代模拟家系的亲缘结构和已知状态，不在图上判断遗传方式。",
+      "recipe": "从明确的父母和个体 ID 建相伴线、子代竖线和同胞横线；形状区分示例记录的性别，填色标状态。",
+      "design": "从上到下展示世代；保留独立的形状与状态图例。在研究数据中按期刊规定处理未测、未知及隐私。",
+      "caution": "示例为虚构关系。小家系外观不证明显性、隐性或致病变异；非测量的性状不能标为阴性。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 1a",
+        "title": "Variants in the proteasome regulator PSMF1 cause a phenotypic spectrum from parkinsonism to perinatal lethality",
+        "url": "https://www.nature.com/articles/s41467-026-71351-w#Fig1"
+      },
+      "domains": [
+        "遗传与基因表达"
+      ],
+      "paletteIds": [
+        "pedigree-default",
+        "pedigree-alt"
+      ]
+    },
+    {
+      "id": "segregation-ratio",
+      "family": "segregation-ratio",
+      "title": "孟德尔分离比对照图",
+      "en": "Observed and expected segregation counts",
+      "category": "遗传学",
+      "paletteType": "categorical",
+      "aliases": [
+        "segregation ratio",
+        "Mendelian ratio",
+        "1:2:1",
+        "基因型计数",
+        "遗传分离",
+        "孟德尔",
+        "expected counts"
+      ],
+      "summary": "把模拟子代的观察基因型数量与预设孟德尔比例的期望值并排比较。",
+      "recipe": "在 Aa × Aa 示例中用同一子代总数乘 1:2:1 基因型概率，按基因型分开画观察与期望计数。",
+      "design": "Y 轴从 0 开始并显示计数；期望标成理论值而不是第二批测量。图注明总 N。",
+      "caution": "条高差不是显著性；真实实验需要确定模型、计分阶段及是否缺失。一个基因型未经检测不能当作零。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2020,
+        "panel": "Fig. 2a",
+        "title": "Non-Mendelian inheritance during inbreeding of Cav3.2 and Cav2.3 deficient mice",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7532468/pdf/#page=5"
+      },
+      "domains": [
+        "遗传与基因表达"
+      ],
+      "paletteIds": [
+        "segregation-ratio-default",
+        "segregation-ratio-alt"
+      ]
+    },
+    {
+      "id": "segregation-distortion",
+      "family": "segregation-distortion",
+      "title": "标记传递比例偏离图",
+      "en": "Marker transmission distortion",
+      "category": "遗传学",
+      "paletteType": "categorical",
+      "aliases": [
+        "segregation distortion",
+        "transmission ratio distortion",
+        "遗传偏分离",
+        "标记频率",
+        "testcross",
+        "孟德尔传递"
+      ],
+      "summary": "沿两个模拟染色体查看子代标记传递比例何处偏离理论 0.5。",
+      "recipe": "模拟一倍杂合测交的成对子代标记计数；每点用观察的 B 等位基因传递比例，误差线为逐点 Wilson 区间。",
+      "design": "并排染色体共用 Y 轴；虚线标先验 0.5，区间与点代表不同统计量。",
+      "caution": "逐点区间未做连锁或多重检验调整，不能据此认定选择、驱动或因果位点。",
+      "source": {
+        "journal": "Heredity",
+        "year": 2019,
+        "panel": "Fig. 2a",
+        "title": "Transmission ratio distortion is frequent in Arabidopsis thaliana controlled crosses",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6169738/#Fig2"
+      },
+      "domains": [
+        "遗传与基因表达"
+      ],
+      "paletteIds": [
+        "segregation-distortion-default",
+        "segregation-distortion-alt"
+      ]
+    },
+    {
+      "id": "site-species-accumulation",
+      "family": "site-species-accumulation",
+      "title": "按样点的物种累积曲线",
+      "en": "Site-based species accumulation",
+      "category": "生态演化",
+      "paletteType": "categorical",
+      "aliases": [
+        "species accumulation",
+        "样点累积",
+        "site accumulation",
+        "物种累积曲线",
+        "样本数",
+        "richness by site",
+        "累计曲线",
+        "累积曲线"
+      ],
+      "summary": "检查增加独立调查样点时，累积检出的物种数有没有趋于饱和。",
+      "recipe": "每个样点保留完整的出现/缺失行，随机重排样点后累积并集；对 240 个排列求均值和逐点分位带。",
+      "design": "横轴用调查样点数而不是 reads 或个体数。标明色带是排列间差异。",
+      "caution": "不与同库按 reads 抽取的稀释曲线混称，不外推最终总物种数，也不把置换带当作总体置信区间。",
+      "source": {
+        "journal": "Journal of Animal Ecology",
+        "year": 2003,
+        "panel": "Fig. 1a,b",
+        "title": "The species-accumulation curve and estimation of species richness",
+        "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1046/j.1365-2656.2003.00748.x"
+      },
+      "domains": [
+        "生态与演化"
+      ],
+      "paletteIds": [
+        "site-species-accumulation-default",
+        "site-species-accumulation-alt"
+      ]
+    },
+    {
+      "id": "isotopic-niche",
+      "family": "isotopic-niche",
+      "title": "稳定同位素生态位图",
+      "en": "Stable isotope niche ellipses",
+      "category": "生态演化",
+      "paletteType": "categorical",
+      "aliases": [
+        "isotopic niche",
+        "稳定同位素",
+        "生态位",
+        "delta 13C",
+        "delta 15N",
+        "standard ellipse",
+        "SIBER",
+        "营养关系"
+      ],
+      "summary": "在碳、氮同位素空间对照不同组的中心和分布形态。",
+      "recipe": "点用模拟个体值；用每组协方差的 Mahalanobis 半径 1 标准椭圆显示分布范围。",
+      "design": "使用明示的原始同位素单位，而不是将距离投影成 PCoA。点形和轮廓色区分组。",
+      "caution": "标准椭圆不是均值置信区间，且示例没有小样本校正或贝叶斯模型。重叠不证明竞争。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2017,
+        "panel": "Fig. 3b",
+        "title": "Ocean acidification as a driver of community simplification via the collapse of higher-order and rise of lower-order consumers",
+        "url": "https://www.nature.com/articles/s41598-017-03802-w.pdf#page=4"
+      },
+      "domains": [
+        "生态与演化"
+      ],
+      "paletteIds": [
+        "isotopic-niche-default",
+        "isotopic-niche-alt"
+      ]
+    },
+    {
+      "id": "phylo-tip-trait",
+      "family": "phylo-tip-trait",
+      "title": "系统树与末端性状并排图",
+      "en": "Tree with aligned tip traits",
+      "category": "生态演化",
+      "paletteType": "categorical",
+      "aliases": [
+        "phylogenetic trait",
+        "tip trait",
+        "phylo trait",
+        "树旁性状",
+        "系统树联合图",
+        "末端属性",
+        "comparative biology"
+      ],
+      "summary": "在同一顺序中把模拟分类单元的亲缘结构与测量性状并排对照。",
+      "recipe": "用模拟性状距离作平均链接树，按树末端顺序对齐独立给定的另一性状条形。条形共用零基线和单位。",
+      "design": "把树和性状测量轴分开；末端名称只写一遍，横向顺序明确。",
+      "caution": "树由模拟距离得到。性状与树的聚集外观不能替代系统发育比较统计，也不能推断演化时间。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2025,
+        "panel": "Fig. 1",
+        "title": "Maximum lifespan and brain size in mammals are associated with gene family size expansion related to immune system functions",
+        "url": "https://www.nature.com/articles/s41598-025-98786-3.pdf#page=3"
+      },
+      "domains": [
+        "生态与演化"
+      ],
+      "paletteIds": [
+        "phylo-tip-trait-default",
+        "phylo-tip-trait-alt"
+      ]
+    },
+    {
+      "id": "haplotype-network",
+      "family": "haplotype-network",
+      "title": "单倍型差异网络",
+      "en": "Haplotype minimum-spanning network",
+      "category": "生态演化",
+      "paletteType": "categorical",
+      "aliases": [
+        "haplotype network",
+        "单倍型网",
+        "haplotype",
+        "Hamming",
+        "minimum spanning",
+        "突变步数",
+        "谱系网络"
+      ],
+      "summary": "比较模拟单倍型之间的最小连接关系和样本计数。",
+      "recipe": "用 0/1 模拟位点差异计算 Hamming 距离，以 Prim 算法选择一棵最小生成树。连线数字为差异位点数，节点点面积按样本数。",
+      "design": "从二维布局中读连接与标签数字，不按图上几何距离计算突变步骤。用大小图例给样本数。",
+      "caution": "最小树遇到相同权重可有多个解；连边不证明祖先方向、历史重组或实际传播。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 2a",
+        "title": "The biogeographic patterns of the olive fly and its primary symbiont Candidatus Erwinia dacicola across the distribution area of the olive tree",
+        "url": "https://www.nature.com/articles/s41598-024-73055-x.pdf#page=5"
+      },
+      "domains": [
+        "生态与演化"
+      ],
+      "paletteIds": [
+        "haplotype-network-default",
+        "haplotype-network-alt"
+      ]
+    },
+    {
+      "id": "pressure-volume-loop",
+      "family": "pressure-volume-loop",
+      "title": "心室压力–容积环",
+      "en": "Ventricular pressure–volume loop",
+      "category": "生理节律",
+      "paletteType": "categorical",
+      "aliases": [
+        "pressure volume loop",
+        "PV loop",
+        "压力容积环",
+        "压力-容积",
+        "心室",
+        "hemodynamics",
+        "循环环"
+      ],
+      "summary": "把同一个示意心动周期中的容积和压力一起查看，而不是混成时间曲线。",
+      "recipe": "用四段连续示意路径表示充盈、等容收缩、射血和等容舒张；箭头沿构造顺序。",
+      "design": "横轴 mL、纵轴 mmHg，条件采用同一坐标范围和可分辨线型。",
+      "caution": "示意数据不能用于诊断、估算射血分数或代表治疗效应。实际 PV 需已校准的同步测量。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2021,
+        "panel": "Fig. 1a",
+        "title": "Right versus left ventricular remodeling in heart failure due to chronic volume overload",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8384875/#Fig1"
+      },
+      "domains": [
+        "行为与生理"
+      ],
+      "paletteIds": [
+        "pressure-volume-loop-default",
+        "pressure-volume-loop-alt"
+      ]
+    },
+    {
+      "id": "circadian-actogram",
+      "family": "circadian-actogram",
+      "title": "双日昼夜活动图",
+      "en": "Double-plotted circadian actogram",
+      "category": "生理节律",
+      "paletteType": "categorical",
+      "aliases": [
+        "actogram",
+        "double plotted",
+        "双日活动图",
+        "昼夜节律",
+        "circadian",
+        "locomotor activity",
+        "行为时相"
+      ],
+      "summary": "在每行连续展示两个日周期，用来读活动相位的跨日漂移。",
+      "recipe": "以 30 min 产生模拟活动计数，每一行把第 d 日放在左侧、d+1 日重复显示在右侧；同一计数缩放。",
+      "design": "标清 24 小时连接处，每日用同样的单位和幅度比例。强度以竖线高度表示。",
+      "caution": "重复的右半图不是新观测，绘图的漂移来自模拟，不能凭图假定周期统计成立。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2025,
+        "panel": "Fig. 2 (left)",
+        "title": "Evidence for endogenous rhythmicity in cirral activity of the intertidal barnacle Fistulobalanus albicostatus",
+        "url": "https://www.nature.com/articles/s41598-025-27889-8.pdf#page=4"
+      },
+      "domains": [
+        "行为与生理"
+      ],
+      "paletteIds": [
+        "circadian-actogram-default",
+        "circadian-actogram-alt"
       ]
     }
   ],
@@ -5598,6 +7194,901 @@ window.ATLAS = {
       ],
       "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
       "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "discoveries-cumulative-default",
+      "name": "修饰位点发现累积曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "discoveries-cumulative-alt",
+      "name": "修饰位点发现累积曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nelson-aalen-default",
+      "name": "Nelson–Aalen 累计风险 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nelson-aalen-alt",
+      "name": "Nelson–Aalen 累计风险 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "competing-stacked-cif-default",
+      "name": "竞争风险堆叠累计发生率 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "competing-stacked-cif-alt",
+      "name": "竞争风险堆叠累计发生率 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cumulative-coverage-default",
+      "name": "覆盖均匀度累积份额图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "cumulative-coverage-alt",
+      "name": "覆盖均匀度累积份额图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "det-curve-default",
+      "name": "检测误差权衡曲线（DET） · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "det-curve-alt",
+      "name": "检测误差权衡曲线（DET） · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "runtime-memory-default",
+      "name": "运行时间–峰值内存 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "runtime-memory-alt",
+      "name": "运行时间–峰值内存 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ablation-effect-default",
+      "name": "消融实验配对差值 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ablation-effect-alt",
+      "name": "消融实验配对差值 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "threshold-metrics-default",
+      "name": "阈值–性能与保留率 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "threshold-metrics-alt",
+      "name": "阈值–性能与保留率 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "learning-epoch-default",
+      "name": "训练–验证学习曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "learning-epoch-alt",
+      "name": "训练–验证学习曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "depth-concordance-default",
+      "name": "降采样一致性与可调用位点 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "depth-concordance-alt",
+      "name": "降采样一致性与可调用位点 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "error-rate-ecdf-default",
+      "name": "每条读段错误率 ECDF · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "error-rate-ecdf-alt",
+      "name": "每条读段错误率 ECDF · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "batch-robustness-default",
+      "name": "按留出批次比较性能 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#315D96",
+        "#B24935",
+        "#167D74",
+        "#815595"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "batch-robustness-alt",
+      "name": "按留出批次比较性能 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#684498",
+        "#AA5F15",
+        "#137C73",
+        "#536D31"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "species-area-default",
+      "name": "物种–面积关系图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "species-area-alt",
+      "name": "物种–面积关系图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "growth-curves-default",
+      "name": "重复生长曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#435FA8",
+        "#B94962"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "growth-curves-alt",
+      "name": "重复生长曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#238578",
+        "#8A579E"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "frap-recovery-default",
+      "name": "FRAP 荧光恢复曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#513584",
+        "#7B8897"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "frap-recovery-alt",
+      "name": "FRAP 荧光恢复曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#23776E",
+        "#7F899C"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "qpcr-amplification-default",
+      "name": "qPCR 扩增曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#168579",
+        "#A05F71"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "qpcr-amplification-alt",
+      "name": "qPCR 扩增曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#788786"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "fluorescence-aligned-default",
+      "name": "事件对齐荧光轨迹 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#513584",
+        "#A897C3",
+        "#74849A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "fluorescence-aligned-alt",
+      "name": "事件对齐荧光轨迹 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#23776E",
+        "#99BDB3",
+        "#7D8E9C"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "enzyme-kinetics-default",
+      "name": "米氏酶动力学 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#9CB5D8",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "enzyme-kinetics-alt",
+      "name": "米氏酶动力学 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#A3CABB",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "flow-quadrant-default",
+      "name": "流式四象限门控 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#98A7B7",
+        "#4167B1",
+        "#168579",
+        "#AA4C66"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "flow-quadrant-alt",
+      "name": "流式四象限门控 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#9BA9AA",
+        "#7254A7",
+        "#C27F4B",
+        "#247A86"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "flow-overlays-default",
+      "name": "流式荧光分布叠图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "flow-overlays-alt",
+      "name": "流式荧光分布叠图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "emsa-densitometry-default",
+      "name": "凝胶泳道峰面积图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#513584",
+        "#C9BDDE",
+        "#6C7990"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "emsa-densitometry-alt",
+      "name": "凝胶泳道峰面积图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#23776E",
+        "#B1D3C9",
+        "#7D8A93"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "colony-count-default",
+      "name": "菌落空间计数图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "colony-count-alt",
+      "name": "菌落空间计数图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "inhibition-zone-default",
+      "name": "区域直径测量示意 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#A5BECE",
+        "#425C77",
+        "#98586D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "inhibition-zone-alt",
+      "name": "区域直径测量示意 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#ACCEC0",
+        "#2F6D61",
+        "#855D90"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "microscopy-line-profile-default",
+      "name": "显微双通道线剖面 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "microscopy-line-profile-alt",
+      "name": "显微双通道线剖面 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "spike-raster-default",
+      "name": "神经放电栅格图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#28446d",
+        "#ba574a"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "spike-raster-alt",
+      "name": "神经放电栅格图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#2c675e",
+        "#974a80"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "peri-stimulus-hist-default",
+      "name": "刺激对齐放电直方图（PSTH） · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#ba574a"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "peri-stimulus-hist-alt",
+      "name": "刺激对齐放电直方图（PSTH） · 备选",
+      "type": "categorical",
+      "colors": [
+        "#2c675e",
+        "#974a80"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segmentation-overlay-default",
+      "name": "成像分割轮廓叠图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246969",
+        "#9c4251",
+        "#694c98",
+        "#95701e"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segmentation-overlay-alt",
+      "name": "成像分割轮廓叠图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#315793",
+        "#b35929",
+        "#317546",
+        "#984378"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pedigree-default",
+      "name": "家系关系图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#3866a1",
+        "#ffffff"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pedigree-alt",
+      "name": "家系关系图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#8e477d",
+        "#ffffff"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segregation-ratio-default",
+      "name": "孟德尔分离比对照图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4672A8",
+        "#ABB9C7"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segregation-ratio-alt",
+      "name": "孟德尔分离比对照图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#1C7D72",
+        "#C2B2CF"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segregation-distortion-default",
+      "name": "标记传递比例偏离图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#426BAD",
+        "#AD6259"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "segregation-distortion-alt",
+      "name": "标记传递比例偏离图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#267A6D",
+        "#935075"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "site-species-accumulation-default",
+      "name": "按样点的物种累积曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "site-species-accumulation-alt",
+      "name": "按样点的物种累积曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "isotopic-niche-default",
+      "name": "稳定同位素生态位图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "isotopic-niche-alt",
+      "name": "稳定同位素生态位图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "phylo-tip-trait-default",
+      "name": "系统树与末端性状并排图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4671AB",
+        "#C15D4D"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "phylo-tip-trait-alt",
+      "name": "系统树与末端性状并排图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#257A6C",
+        "#97507B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "haplotype-network-default",
+      "name": "单倍型差异网络 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4775B2",
+        "#C16B52"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "haplotype-network-alt",
+      "name": "单倍型差异网络 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#398879",
+        "#A95F91"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pressure-volume-loop-default",
+      "name": "心室压力–容积环 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pressure-volume-loop-alt",
+      "name": "心室压力–容积环 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "circadian-actogram-default",
+      "name": "双日昼夜活动图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#3e65a1",
+        "#8090a2"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "circadian-actogram-alt",
+      "name": "双日昼夜活动图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#276e60",
+        "#9c8398"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
     }
+  ],
+  "domainGroups": [
+    [
+      "分子与组学",
+      [
+        "测序与基因组",
+        "单细胞与空间组学",
+        "遗传与基因表达"
+      ]
+    ],
+    [
+      "细胞与实验",
+      [
+        "成像与定量",
+        "分子与生化实验",
+        "微生物与培养",
+        "流式细胞术"
+      ]
+    ],
+    [
+      "个体、群体与临床",
+      [
+        "神经科学",
+        "行为与生理",
+        "生态与演化",
+        "临床与生存"
+      ]
+    ],
+    [
+      "通用分析",
+      [
+        "算法与基准",
+        "通用统计与表达"
+      ]
+    ]
   ]
 };

@@ -24,7 +24,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 ## 图形样式
 
-图库共 100 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
+图库共 136 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
 
 「算法评估」类包括 PR/ROC、校准、阈值扫描、配对基准、混淆矩阵和速度–性能权衡。图例数据全部模拟，不是论文的实际模型成绩。参见 [科研绘图 Skill](https://zzss110.github.io/research-figure-atlas/#skill)。
 
@@ -32,6 +32,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 生信分析扩展：GWAS、浏览器轨道、剪接、通路、单细胞、生态、原始电信号及测序质控。相近示例可在详情互跳。所有数据均为教学模拟。
 
-默认显示 74 组图例，可展开全部示例。在多画法详情内可并排比较原始布局，切换配色、下载脚本及收藏仍按示例独立保留。
+默认显示 105 组图例，可展开全部示例。在多画法详情内可并排比较原始布局，切换配色、下载脚本及收藏仍按示例独立保留。
 
-扩至 100 个有独立结构或统计任务的示例；同一例的备选配色不计入数量。
+
+新增「研究领域」筛选，可与图型、关键词、收藏叠加。搜索「累计曲线」可对比各领域的累积量；同一示例的备选配色不计入总数。

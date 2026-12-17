@@ -16,11 +16,14 @@
     if (!families.has(group)) families.set(group, []);
     families.get(group).push(e);
   }
-  const state = {category:"全部", family:"all", viewMode:"grouped", paletteFilter:"all", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
+  const state = {category:"全部", domain:"all", family:"all", viewMode:"grouped", paletteFilter:"all", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
   const codeCache = new Map();
   const dialog = $("detail");
   const search = $("search");
   const familySelect = $("family");
+  const domainSelect = $("domain");
+  const domainGroups = data.domainGroups || [];
+  const domainPresent = new Set(entries.flatMap(e => e.domains || []));
   const results = $("results");
   const icon = (saved) => saved ? "★" : "☆";
   let favorites = readFavorites();
@@ -40,13 +43,14 @@
       const saved = JSON.parse(sessionStorage.getItem(viewKey) || "{}");
       if (typeof saved.query === "string") search.value = saved.query;
       if (saved.category === "全部" || entries.some((e) => e.category === saved.category)) state.category = saved.category;
+      if (domainPresent.has(saved.domain)) state.domain = saved.domain;
       if (saved.family === "all" || families.has(saved.family)) state.family = saved.family;
       if (saved.viewMode === "grouped" || saved.viewMode === "expanded") state.viewMode = saved.viewMode;
     } catch {}
   }
   function persistView() {
     try {
-      sessionStorage.setItem(viewKey, JSON.stringify({query:search.value, category:state.category, family:state.family, viewMode:state.viewMode}));
+      sessionStorage.setItem(viewKey, JSON.stringify({query:search.value, category:state.category, domain:state.domain, family:state.family, viewMode:state.viewMode}));
     } catch {}
   }
   function familyLead(group) {
@@ -76,6 +80,24 @@
     familySelect.replaceChildren(first,...groups.values());
     familySelect.value = state.family;
     updateFamilyLabel();
+  }
+  function paintDomains() {
+    const first = el("option","","全部研究领域");
+    first.value = "all";
+    const options = [first];
+    for (const [label, values] of domainGroups) {
+      const group = el("optgroup");
+      group.label = label;
+      for (const name of values) if (domainPresent.has(name)) {
+        const n = entries.filter(e => e.domains?.includes(name)).length;
+        const opt = el("option","",name + " (" + n + ")");
+        opt.value = name;
+        group.append(opt);
+      }
+      if (group.childElementCount) options.push(group);
+    }
+    domainSelect.replaceChildren(...options);
+    domainSelect.value = state.domain;
   }
   function updateFamilyLabel() {
     $("family-display").textContent = familySelect.selectedOptions[0]?.textContent || "全部图型";
@@ -214,12 +236,13 @@
     const namedFamily = members.find((other) => typeof other.familyTitle === "string" && other.familyTitle.trim())?.familyTitle;
     const names = [entry.id,entry.title,entry.en].map(normalize);
     const aliases = (Array.isArray(entry.aliases) ? entry.aliases : [entry.aliases]).map(normalize).filter(Boolean);
-    const haystack = normalize([...names,...aliases,namedFamily,entry.category,entry.summary,source.journal,source.title,source.panel].join(" "));
+    const haystack = normalize([...names,...aliases,namedFamily,entry.category,...(entry.domains || []),entry.summary,source.journal,source.title,source.panel].join(" "));
     return {names,aliases,haystack};
   }
   const indexes = new Map(entries.map((e) => [e.id,searchIndex(e)]));
   function matched(e, terms) {
     return (state.category === "全部" || e.category === state.category)
+      && (state.domain === "all" || e.domains?.includes(state.domain))
       && (state.family === "all" || familyOf(e) === state.family)
       && (!state.favoritesOnly || favorites.has(e.id))
       && terms.every((q) => indexes.get(e.id).haystack.includes(q));
@@ -269,7 +292,8 @@
   }
   function reset() {
     search.value = "";
-    state.category = "全部"; state.family = "all"; state.favoritesOnly = false;
+    state.category = "全部"; state.domain = "all"; state.family = "all"; state.favoritesOnly = false;
+    domainSelect.value = state.domain;
     familySelect.value = state.family;
     updateFamilyLabel(); persistView(); paintFilters(); paintGallery(); route();
   }
@@ -278,6 +302,7 @@
     $("library-title").textContent = state.favoritesOnly ? "已收藏的图例" : "图例";
     $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
     $("clear-search").hidden = search.value.length === 0;
+    $("quick-cumulative").setAttribute("aria-pressed",String(normalize(search.value) === "累计曲线"));
     $("view-grouped").setAttribute("aria-pressed",String(grouped));
     $("view-expanded").setAttribute("aria-pressed",String(!grouped));
     $("view-expanded").textContent = "展开全部 " + found.length + " 个示例";
@@ -652,6 +677,18 @@
       state.viewMode = mode; persistView(); paintGallery();
     });
   }
+  domainSelect.addEventListener("change",() => {
+    state.domain = domainSelect.value;
+    persistView(); paintGallery();
+  });
+  $("quick-cumulative").addEventListener("click",() => {
+    const clear = normalize(search.value) === "累计曲线";
+    if (clear) {search.value = ""; persistView(); paintGallery(); return;}
+    search.value = "累计曲线";
+    state.category = "全部"; state.domain = "all"; state.family = "all"; state.favoritesOnly = false;
+    familySelect.value = state.family; domainSelect.value = state.domain;
+    updateFamilyLabel(); persistView(); paintFilters(); paintGallery();
+  });
   familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});
   $("clear-search").addEventListener("click",() => {search.value = ""; persistView(); paintGallery(); search.focus();});
   $("reset").addEventListener("click",() => {reset(); search.focus();});
@@ -678,5 +715,5 @@
     $("main").focus();
   });
   window.addEventListener("hashchange",route);
-  restoreView(); paintFamilySelect(); paintFilters(); paintGallery(); paintPaletteFilters(); paintPalettes(); paintSkill(); route();
+  restoreView(); paintDomains(); paintFamilySelect(); paintFilters(); paintGallery(); paintPaletteFilters(); paintPalettes(); paintSkill(); route();
 })();

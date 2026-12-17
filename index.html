@@ -8,10 +8,10 @@
   <title>科研图谱 · Figure Atlas</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <script src="./theme.js"></script>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./data.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=breadth1">
+  <script src="./data.js?v=breadth1" defer></script>
   <script src="./skill-content.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=breadth1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -51,6 +51,7 @@
         <h2 id="library-title">图例</h2>
         <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
       </div>
+      <div class="domain-toolbar"><label class="domain-picker" for="domain"><span>研究领域</span><select id="domain"><option value="all">全部研究领域</option></select></label><button type="button" id="quick-cumulative" class="filter">累计曲线</button></div>
       <div class="library-controls">
         <div class="filter-bar" id="filters" aria-label="按用途筛选"></div>
         <label class="family-picker" for="family"><span>图型</span><span class="family-control"><span class="family-display" id="family-display" aria-hidden="true">全部图型</span><select id="family"><option value="all">全部图型</option></select></span></label>
