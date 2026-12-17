@@ -91,7 +91,9 @@ window.ATLAS = {
         "density-scatter-default",
         "density-scatter-alt"
       ],
-      "family": "density-scatter"
+      "family": "density-scatter",
+      "familyTitle": "重叠散点与二维密度",
+      "familyPrimary": true
     },
     {
       "id": "histogram",
@@ -151,7 +153,9 @@ window.ATLAS = {
         "density-default",
         "density-alt"
       ],
-      "family": "density"
+      "family": "density",
+      "familyTitle": "核密度分布",
+      "familyPrimary": true
     },
     {
       "id": "radar",
@@ -244,7 +248,9 @@ window.ATLAS = {
         "boxplot-default",
         "boxplot-alt"
       ],
-      "family": "boxplot"
+      "family": "boxplot",
+      "familyTitle": "分组分布与统计摘要",
+      "familyPrimary": true
     },
     {
       "id": "violin",
@@ -274,7 +280,9 @@ window.ATLAS = {
         "violin-default",
         "violin-alt"
       ],
-      "family": "violin"
+      "family": "boxplot",
+      "familyTitle": "分组分布与统计摘要",
+      "familyPrimary": false
     },
     {
       "id": "dotplot",
@@ -368,7 +376,9 @@ window.ATLAS = {
       "paletteIds": [
         "umap-default",
         "umap-alt"
-      ]
+      ],
+      "familyTitle": "UMAP 坐标与特征",
+      "familyPrimary": true
     },
     {
       "id": "ecdf",
@@ -424,11 +434,13 @@ window.ATLAS = {
         "url": "https://www.nature.com/articles/s41467-023-38714-z.pdf#page=7"
       },
       "paletteType": "categorical",
-      "family": "ridgeline",
+      "family": "density",
       "paletteIds": [
         "ridgeline-default",
         "ridgeline-alt"
-      ]
+      ],
+      "familyTitle": "核密度分布",
+      "familyPrimary": false
     },
     {
       "id": "raincloud",
@@ -454,11 +466,13 @@ window.ATLAS = {
         "url": "https://www.nature.com/articles/s41597-025-04993-y.pdf#page=18"
       },
       "paletteType": "categorical",
-      "family": "raincloud",
+      "family": "boxplot",
       "paletteIds": [
         "raincloud-default",
         "raincloud-alt"
-      ]
+      ],
+      "familyTitle": "分组分布与统计摘要",
+      "familyPrimary": false
     },
     {
       "id": "hexbin",
@@ -484,11 +498,13 @@ window.ATLAS = {
         "url": "https://www.nature.com/articles/s41467-024-50174-7.pdf#page=9"
       },
       "paletteType": "sequential",
-      "family": "hexbin",
+      "family": "density-scatter",
       "paletteIds": [
         "hexbin-default",
         "hexbin-alt"
-      ]
+      ],
+      "familyTitle": "重叠散点与二维密度",
+      "familyPrimary": false
     },
     {
       "id": "correlation",
@@ -795,7 +811,9 @@ window.ATLAS = {
       "paletteIds": [
         "density-facet-default",
         "density-facet-alt"
-      ]
+      ],
+      "familyTitle": "核密度分布",
+      "familyPrimary": false
     },
     {
       "id": "density-contours",
@@ -825,7 +843,9 @@ window.ATLAS = {
       "paletteIds": [
         "density-contours-default",
         "density-contours-alt"
-      ]
+      ],
+      "familyTitle": "重叠散点与二维密度",
+      "familyPrimary": false
     },
     {
       "id": "precision-recall",
@@ -1090,7 +1110,9 @@ window.ATLAS = {
       "paletteIds": [
         "ci-ribbon-default",
         "ci-ribbon-alt"
-      ]
+      ],
+      "familyTitle": "趋势与置信带",
+      "familyPrimary": true
     },
     {
       "id": "smooth-ci",
@@ -1123,7 +1145,9 @@ window.ATLAS = {
       "paletteIds": [
         "smooth-ci-default",
         "smooth-ci-alt"
-      ]
+      ],
+      "familyTitle": "趋势与置信带",
+      "familyPrimary": false
     },
     {
       "id": "pcc-scatter",
@@ -1158,7 +1182,9 @@ window.ATLAS = {
       "paletteIds": [
         "pcc-scatter-default",
         "pcc-scatter-alt"
-      ]
+      ],
+      "familyTitle": "方形 PCC 关系图",
+      "familyPrimary": true
     },
     {
       "id": "pcc-hexbin",
@@ -1191,7 +1217,9 @@ window.ATLAS = {
       "paletteIds": [
         "pcc-hexbin-default",
         "pcc-hexbin-alt"
-      ]
+      ],
+      "familyTitle": "方形 PCC 关系图",
+      "familyPrimary": false
     },
     {
       "id": "bland-altman",
@@ -1319,7 +1347,9 @@ window.ATLAS = {
       "paletteIds": [
         "coverage-track-default",
         "coverage-track-alt"
-      ]
+      ],
+      "familyTitle": "基因座轨道与剪接",
+      "familyPrimary": true
     },
     {
       "id": "sashimi",
@@ -1351,7 +1381,9 @@ window.ATLAS = {
       "paletteIds": [
         "sashimi-default",
         "sashimi-alt"
-      ]
+      ],
+      "familyTitle": "基因座轨道与剪接",
+      "familyPrimary": false
     },
     {
       "id": "gsea",
@@ -1509,7 +1541,9 @@ window.ATLAS = {
       "paletteIds": [
         "feature-umap-default",
         "feature-umap-alt"
-      ]
+      ],
+      "familyTitle": "UMAP 坐标与特征",
+      "familyPrimary": false
     },
     {
       "id": "stacked-composition",

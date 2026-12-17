@@ -36,41 +36,31 @@
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
-    <section class="hero" id="gallery" aria-labelledby="hero-title">
-      <div class="hero-body">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PAPER → PLOT → R</p>
-        <h1 id="hero-title">科研绘图，<br class="mobile-break">从一张好图开始。</h1>
-        <p class="hero-desc">找论文里的图例，试一组配色，再用 R 画成自己的图。</p>
-        <form role="search" id="search-form" class="search-form">
+    <section class="gallery-tools" id="gallery" aria-labelledby="hero-title">
+      <h1 id="hero-title">科研绘图图谱</h1>
+      <form role="search" id="search-form" class="search-form">
           <label for="search" class="sr-only">搜索图型、相关术语、论文</label>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.75" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 4.3 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <input type="search" id="search" placeholder="搜索图型、关键词或论文，如「热图」「火山图」「DEG」" autocomplete="off" spellcheck="false">
           <button type="button" id="clear-search" aria-label="清除搜索" hidden>×</button>
           <kbd aria-hidden="true">/</kbd>
         </form>
-      </div>
-      <figure class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 420 268" fill="none" focusable="false">
-          <defs><pattern id="hero-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#63836f" stroke-opacity=".2"/></pattern></defs>
-          <rect x="0" y="0" width="420" height="268" fill="url(#hero-grid)"/>
-          <path d="M30 214H395M30 36V214" stroke="#5a7663" stroke-opacity=".5"/>
-          <path d="M31 211C73 207 102 193 126 169C135 160 141 145 152 129C172 97 192 83 213 88C237 93 253 119 266 149C278 177 298 199 343 207C357 209 380 212 395 212V214H31Z" fill="#5e9575" fill-opacity=".21"/>
-          <path d="M31 211C73 207 102 193 126 169C135 160 141 145 152 129C172 97 192 83 213 88C237 93 253 119 266 149C278 177 298 199 343 207C357 209 380 212 395 212" stroke="#387358" stroke-width="2.7"/>
-          <path d="M31 212C80 213 142 209 179 183C207 164 218 145 233 126C248 107 265 104 281 113C305 126 314 148 329 171C345 196 368 208 395 210" stroke="#ae694e" stroke-width="2.3" stroke-dasharray="6 5"/>
-          <path d="M208 88V214M275 110V214" stroke="#416957" stroke-opacity=".6" stroke-dasharray="3 5"/>
-          <circle cx="208" cy="87.5" r="5" fill="#387358" stroke="#e7efe3" stroke-width="2"/><circle cx="275" cy="110" r="5" fill="#ae694e" stroke="#e7efe3" stroke-width="2"/>
-          <text x="31" y="27">FIG 01 / KDE</text><text x="396" y="243" text-anchor="end">FIGURE ATLAS</text>
-        </svg>
-      </figure>
     </section>
     <section class="library" id="library" aria-labelledby="library-title">
       <div class="section-head">
-        <div><p class="eyebrow">THE COLLECTION</p><h2 id="library-title">图型图鉴</h2></div>
+        <h2 id="library-title">图例</h2>
         <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
       </div>
       <div class="library-controls">
         <div class="filter-bar" id="filters" aria-label="按用途筛选"></div>
         <label class="family-picker" for="family"><span>图型</span><span class="family-control"><span class="family-display" id="family-display" aria-hidden="true">全部图型</span><select id="family"><option value="all">全部图型</option></select></span></label>
+      </div>
+      <div class="library-view-bar">
+        <div class="gallery-view-switch" role="group" aria-label="图卡显示方式">
+          <button type="button" id="view-grouped" class="gallery-view-button" aria-pressed="true" aria-controls="results">按画法分组</button>
+          <button type="button" id="view-expanded" class="gallery-view-button" aria-pressed="false" aria-controls="results">展开全部示例</button>
+        </div>
+        <p class="gallery-view-note" id="view-note">每组显示一张入口图；点开比较同组画法。</p>
       </div>
       <div class="grid" id="results"></div>
       <div id="empty" class="empty" hidden>
@@ -82,8 +72,7 @@
     </section>
     <section class="palettes" id="palettes" aria-labelledby="palette-title">
       <div class="section-head">
-        <div><p class="eyebrow">COLOR FIELD GUIDE</p><h2 id="palette-title">配色指南</h2></div>
-        <p class="result-count">先匹配数据，再选颜色。</p>
+        <h2 id="palette-title">配色</h2>
       </div>
       <div class="palette-filters" id="palette-filters" aria-label="按色板用途筛选"></div>
       <div class="palette-grid" id="palette-list"></div>
@@ -94,9 +83,7 @@
     </section>
     <section class="skill-page" id="skill" aria-labelledby="skill-title" hidden>
       <header class="skill-intro">
-        <div class="skill-filemark" aria-hidden="true"><span>{ }</span><small>R / SVG</small></div>
         <div>
-          <p class="eyebrow">REUSABLE WORKFLOW / SKILL.MD</p>
           <h1 id="skill-title" tabindex="-1">科研绘图 Skill</h1>
           <p id="skill-description">一份可复制、可下载的科研绘图指南。</p>
           <div class="skill-actions">

@@ -16,7 +16,7 @@
     if (!families.has(group)) families.set(group, []);
     families.get(group).push(e);
   }
-  const state = {category:"全部", family:"all", paletteFilter:"all", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
+  const state = {category:"全部", family:"all", viewMode:"grouped", paletteFilter:"all", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
   const codeCache = new Map();
   const dialog = $("detail");
   const search = $("search");
@@ -41,16 +41,22 @@
       if (typeof saved.query === "string") search.value = saved.query;
       if (saved.category === "全部" || entries.some((e) => e.category === saved.category)) state.category = saved.category;
       if (saved.family === "all" || families.has(saved.family)) state.family = saved.family;
+      if (saved.viewMode === "grouped" || saved.viewMode === "expanded") state.viewMode = saved.viewMode;
     } catch {}
   }
   function persistView() {
     try {
-      sessionStorage.setItem(viewKey, JSON.stringify({query:search.value, category:state.category, family:state.family}));
+      sessionStorage.setItem(viewKey, JSON.stringify({query:search.value, category:state.category, family:state.family, viewMode:state.viewMode}));
     } catch {}
   }
   function familyLead(group) {
     const members = families.get(group) || [];
-    return members.find((entry) => entry.id === group) || members[0];
+    return members.find((entry) => entry.familyPrimary === true) || members.find((entry) => entry.id === group) || members[0];
+  }
+  function familyLabel(group) {
+    const members = families.get(group) || [];
+    const explicit = members.find((entry) => typeof entry.familyTitle === "string" && entry.familyTitle.trim());
+    return explicit?.familyTitle || familyLead(group)?.title || group;
   }
   function paintFamilySelect() {
     const first = el("option","","全部图型");
@@ -63,7 +69,7 @@
         optionGroup.label = lead.category;
         groups.set(lead.category,optionGroup);
       }
-      const option = el("option","",lead.title + (members.length > 1 ? " · " + members.length + " 种画法" : ""));
+      const option = el("option","",familyLabel(family) + (members.length > 1 ? " · " + members.length + " 个示例" : ""));
       option.value = family;
       groups.get(lead.category).append(option);
     }
@@ -202,18 +208,51 @@
   function normalize(value) {
     return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\p{Pd}_]/gu," ").replace(/\s+/g," ").trim();
   }
-  function searchable(entry) {
+  function searchIndex(entry) {
     const source = entry.source || {};
-    const lead = familyLead(familyOf(entry));
-    return normalize([entry.id,entry.title,entry.en,entry.category,entry.summary,lead?.title,lead?.en,...(Array.isArray(entry.aliases) ? entry.aliases : [entry.aliases]),source.journal,source.title,source.panel].join(" "));
+    const members = families.get(familyOf(entry)) || [];
+    const namedFamily = members.find((other) => typeof other.familyTitle === "string" && other.familyTitle.trim())?.familyTitle;
+    const names = [entry.id,entry.title,entry.en].map(normalize);
+    const aliases = (Array.isArray(entry.aliases) ? entry.aliases : [entry.aliases]).map(normalize).filter(Boolean);
+    const haystack = normalize([...names,...aliases,namedFamily,entry.category,entry.summary,source.journal,source.title,source.panel].join(" "));
+    return {names,aliases,haystack};
   }
-  const indexes = new Map(entries.map((e) => [e.id,searchable(e)]));
-  function matched(e) {
-    const terms = normalize(search.value).split(" ").filter(Boolean);
+  const indexes = new Map(entries.map((e) => [e.id,searchIndex(e)]));
+  function matched(e, terms) {
     return (state.category === "全部" || e.category === state.category)
       && (state.family === "all" || familyOf(e) === state.family)
       && (!state.favoritesOnly || favorites.has(e.id))
-      && terms.every((q) => indexes.get(e.id).includes(q));
+      && terms.every((q) => indexes.get(e.id).haystack.includes(q));
+  }
+  function searchRank(e,query,terms) {
+    if (!query) return 0;
+    const {names,aliases} = indexes.get(e.id);
+    if (names.includes(query)) return 100;
+    if (aliases.includes(query)) return 85;
+    if (names.some((name) => name.includes(query))) return 70;
+    if (terms.every((term) => names.some((name) => name.includes(term)))) return 60;
+    if (aliases.some((alias) => alias.includes(query))) return 50;
+    return 0;
+  }
+  function selectGalleryCards() {
+    const query = normalize(search.value);
+    const terms = query.split(" ").filter(Boolean);
+    const found = entries.filter((e) => matched(e,terms));
+    if (query) found.sort((a,b) => searchRank(b,query,terms) - searchRank(a,query,terms));
+    const present = new Map();
+    for (const e of found) {
+      const key = familyOf(e);
+      if (!present.has(key)) present.set(key,[]);
+      present.get(key).push(e);
+    }
+    const grouped = state.viewMode === "grouped";
+    const visible = grouped ? Array.from(present,([key, items]) => {
+      const lead = familyLead(key);
+      const stableLead = items.find((item) => item.id === lead?.id);
+      if (stableLead && searchRank(stableLead,query,terms) === searchRank(items[0],query,terms)) return stableLead;
+      return items[0];
+    }) : found;
+    return {found,present,grouped,visible};
   }
   function paintFilters() {
     const categories = categoryOrder.filter((category) => category === "全部" || entries.some((e) => e.category === category));
@@ -235,16 +274,26 @@
     updateFamilyLabel(); persistView(); paintFilters(); paintGallery(); route();
   }
   function paintGallery() {
-    const matches = entries.filter(matched);
-    $("library-title").textContent = state.favoritesOnly ? "已收藏的图例" : "图型图鉴";
+    const {found,present,grouped,visible} = selectGalleryCards();
+    $("library-title").textContent = state.favoritesOnly ? "已收藏的图例" : "图例";
     $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
     $("clear-search").hidden = search.value.length === 0;
-    $("result-count").textContent = "显示 " + matches.length + " / " + entries.length + " 张图";
-    $("empty").hidden = matches.length > 0;
+    $("view-grouped").setAttribute("aria-pressed",String(grouped));
+    $("view-expanded").setAttribute("aria-pressed",String(!grouped));
+    $("view-expanded").textContent = "展开全部 " + found.length + " 个示例";
+    $("view-note").textContent = grouped ?
+      "每组显示一张匹配的入口图；打开可比较同组画法。" :
+      "每个匹配示例独立显示。";
+    $("result-count").textContent = grouped ?
+      "显示 " + visible.length + " 组 · " + found.length + " 个匹配示例" :
+      "显示 " + found.length + " / " + entries.length + " 个示例";
+    $("empty").hidden = found.length > 0;
     const noFavorites = state.favoritesOnly && favorites.size === 0;
     $("empty-title").textContent = entries.length === 0 ? "图谱数据未能加载。" : noFavorites ? "还没有收藏的图。" : "没找到匹配的图。";
     $("empty-text").textContent = entries.length === 0 ? "请尝试重新加载页面。" : noFavorites ? "点图卡右上角的星标，下次可以在这里找到。收藏仅保存在当前浏览器。" : "试试「火山图」「density」或重置筛选。";
-    results.replaceChildren(...matches.map(makeCard));
+    results.replaceChildren(...visible.map((entry,index) => makeCard(entry,index,{
+      grouped, matches:present.get(familyOf(entry))?.length || 1
+    })));
   }
   function imageWidget(entry,variant,alt) {
     const img = el("img");
@@ -263,8 +312,9 @@
     node.setAttribute("aria-label",(saved ? "取消收藏 " : "收藏 ") + entry.title);
     node.title = saved ? "取消收藏" : "收藏";
   }
-  function makeCard(entry,index) {
+  function makeCard(entry,index,group) {
     const card = el("article","plot-card");
+    card.dataset.family = familyOf(entry);
     const link = el("a","card-link");
     link.href = "#plot/" + encodeURIComponent(entry.id);
     link.dataset.plot = entry.id;
@@ -282,12 +332,15 @@
     const english = el("p","en-name",entry.en);
     const nWays = families.get(familyOf(entry))?.length || 0;
     if (nWays > 1) {
-      english.append(el("span","family-count",nWays + " 种画法"));
+      const label = group.grouped && group.matches !== nWays ? "组内 " + group.matches + " / " + nWays + " 个匹配" : nWays + " 个同组示例";
+      const badge = el("span","family-count",label);
+      badge.title = familyLabel(familyOf(entry));
+      english.append(badge);
     }
     copy.append(el("h3","",entry.title),english,el("p","card-desc",entry.summary));
     const foot = el("div","card-end");
     const source = entry.source || {};
-    foot.append(el("span","",source.journal ? source.journal + " · " + source.panel : "R 模拟示例"),el("b","","看图例 →"));
+    foot.append(el("span","",source.journal ? source.journal + " · " + source.panel : "R 模拟示例"),el("b","",group.grouped && group.matches > 1 ? "比较画法 →" : "看图例 →"));
     link.append(thumb,copy,foot);
     const save = button(icon(favorites.has(entry.id)),"favorite",() => {
       if (favorites.has(entry.id)) favorites.delete(entry.id);
@@ -418,7 +471,12 @@
     actions.append(svgLink,copyLink);
     artColumn.append(plot,actions);
     const relatives = relatedExamples(entry);
-    if (relatives) artColumn.append(relatives);
+    if (relatives) {
+      actions.append(button("比较同组画法","button secondary",() => {
+        relatives.scrollIntoView({block:"start"});
+        relatives.focus({preventScroll:true});
+      }));
+    }
     const side = el("div","plot-notes");
     const variants = variantPalettes(entry);
     const variantPanel = el("section","variant-panel");
@@ -473,7 +531,7 @@
     const pre = el("pre"); pre.tabIndex = 0; pre.setAttribute("aria-label","R 源代码"); pre.append(code);
     bar.append(heading,codeButtons);
     codePanel.append(bar,pre);
-    $("detail-content").replaceChildren(main,codePanel);
+    $("detail-content").replaceChildren(...[main,relatives,codePanel].filter(Boolean));
     setVariant(0);
 
     function setVariant(i) {
@@ -491,22 +549,31 @@
     }
   }
   function relatedExamples(entry) {
-    const options = (families.get(familyOf(entry)) || []).filter((candidate) => candidate.id !== entry.id);
-    if (options.length === 0) return null;
-    const section = el("section","related-examples");
-    section.append(el("h3","","同图型其他画法"));
-    const list = el("div","related-grid");
-    for (const peer of options) {
-      const a = el("a","related-card");
-      a.href = "#plot/" + encodeURIComponent(peer.id);
-      const box = el("span","related-preview");
-      const picture = imageWidget(peer,0,"");
+    const members = families.get(familyOf(entry)) || [];
+    if (members.length < 2) return null;
+    const section = el("section","related-examples comparison-panel");
+    section.tabIndex = -1;
+    section.setAttribute("aria-labelledby","comparison-title");
+    const heading = el("h3","","同组其他画法");
+    heading.id = "comparison-title";
+    const sameData = members.every((member) => member.compareDataset && member.compareDataset === members[0].compareDataset);
+    section.append(heading,el("p","related-context",
+      familyLabel(familyOf(entry)) + (sameData ? " · 同一组模拟数据，显示默认配色。"
+        : " · 显示默认配色。不同示例的模拟数据和统计定义可能不同。")));
+    const list = el("div","comparison-grid");
+    for (const peer of members) {
+      const chosen = peer.id === entry.id;
+      const card = el(chosen ? "article" : "a","comparison-card");
+      if (!chosen) card.href = "#plot/" + encodeURIComponent(peer.id);
+      if (chosen) card.dataset.current = "true";
+      const box = el("span","comparison-preview");
+      const picture = imageWidget(peer,0,peer.title + " · 默认配色");
       picture.img.decoding = "async";
       box.append(picture.img,picture.placeholder);
-      const title = el("span","related-name");
-      title.append(el("strong","",peer.title),el("small","",peer.en));
-      a.append(box,title,el("span","related-arrow","→"));
-      list.append(a);
+      const title = el("span","comparison-name");
+      title.append(el("strong","",peer.title),el("small","",chosen ? "当前示例" : peer.en));
+      card.append(box,title);
+      list.append(card);
     }
     section.append(list);
     return section;
@@ -578,6 +645,12 @@
   });
   $("search-form").addEventListener("submit",(e) => {e.preventDefault(); $("library").scrollIntoView({block:"start"});});
   search.addEventListener("input",() => {persistView(); paintGallery();});
+  for (const mode of ["grouped","expanded"]) {
+    $("view-" + mode).addEventListener("click",() => {
+      if (state.viewMode === mode) return;
+      state.viewMode = mode; persistView(); paintGallery();
+    });
+  }
   familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});
   $("clear-search").addEventListener("click",() => {search.value = ""; persistView(); paintGallery(); search.focus();});
   $("reset").addEventListener("click",() => {reset(); search.focus();});
