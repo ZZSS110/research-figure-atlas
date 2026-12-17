@@ -7,8 +7,10 @@
   <meta name="theme-color" content="#f6f7f2">
   <title>科研图谱 · Figure Atlas</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./data.js" defer></script>
+  <script src="./skill-content.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -20,11 +22,20 @@
         <a href="#gallery" id="nav-gallery" aria-current="page">图例</a>
         <a href="#palettes" id="nav-palettes">配色</a>
         <button type="button" id="nav-favorites" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+        <a href="#skill" id="nav-skill">Skill</a>
       </nav>
-      <span class="edition">BIOLOGY / BIOINFORMATICS</span>
+      <label class="theme-control" for="theme-choice" title="网站主题">
+        <svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M20.8 15.5a8.3 8.3 0 0 1-12.3-12A8.8 8.8 0 1 0 20.8 15.5Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sr-only">网站主题</span><span id="theme-display" class="theme-display" aria-hidden="true">跟随系统</span>
+        <select id="theme-choice">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">暗色</option>
+        </select>
+      </label>
     </div>
   </header>
-  <main class="shell" id="main">
+  <main class="shell" id="main" tabindex="-1">
     <section class="hero" id="gallery" aria-labelledby="hero-title">
       <div class="hero-body">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PAPER → PLOT → R</p>
@@ -59,7 +70,7 @@
       </div>
       <div class="library-controls">
         <div class="filter-bar" id="filters" aria-label="按用途筛选"></div>
-        <label class="family-picker" for="family"><span>图型</span><select id="family"><option value="all">全部图型</option></select></label>
+        <label class="family-picker" for="family"><span>图型</span><span class="family-control"><span class="family-display" id="family-display" aria-hidden="true">全部图型</span><select id="family"><option value="all">全部图型</option></select></span></label>
       </div>
       <div class="grid" id="results"></div>
       <div id="empty" class="empty" hidden>
@@ -80,6 +91,25 @@
         <div><strong>导出与投稿</strong><p>轴应注明量和单位。用点形、线型和标签补足颜色编码，避免只靠颜色区分类别。本图鉴的 SVG 保留可编辑文字；投稿时查看目标期刊的尺寸与格式要求。</p></div>
         <a href="https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/" target="_blank" rel="noopener noreferrer">Nature 制图规范 ↗</a>
       </aside>
+    </section>
+    <section class="skill-page" id="skill" aria-labelledby="skill-title" hidden>
+      <header class="skill-intro">
+        <div class="skill-filemark" aria-hidden="true"><span>{ }</span><small>R / SVG</small></div>
+        <div>
+          <p class="eyebrow">REUSABLE WORKFLOW / SKILL.MD</p>
+          <h1 id="skill-title" tabindex="-1">科研绘图 Skill</h1>
+          <p id="skill-description">一份可复制、可下载的科研绘图指南。</p>
+          <div class="skill-actions">
+            <button type="button" id="skill-copy" class="button" disabled>复制完整 Skill</button>
+            <a href="./SKILL.md" download="SKILL.md" class="button secondary">下载 SKILL.md</a>
+          </div>
+        </div>
+      </header>
+      <div class="skill-content" id="skill-content"></div>
+      <details class="skill-raw" id="skill-raw" hidden>
+        <summary>查看 Markdown 原文</summary>
+        <pre tabindex="0" aria-label="Skill Markdown 原文"><code id="skill-markdown"></code></pre>
+      </details>
     </section>
   </main>
   <footer class="site-footer">

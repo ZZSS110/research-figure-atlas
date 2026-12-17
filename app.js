@@ -26,6 +26,8 @@
   let favorites = readFavorites();
   let toastTimer;
   let navFromDialog = false;
+  let activeView = null;
+  let galleryScroll = 0;
 
   function readFavorites() {
     try {
@@ -67,6 +69,10 @@
     }
     familySelect.replaceChildren(first,...groups.values());
     familySelect.value = state.family;
+    updateFamilyLabel();
+  }
+  function updateFamilyLabel() {
+    $("family-display").textContent = familySelect.selectedOptions[0]?.textContent || "全部图型";
   }
   function el(tag, className, content) {
     const x = document.createElement(tag);
@@ -110,11 +116,87 @@
       navFromDialog = true;
       dialog.close();
     }
-    const group = hash === "palettes" ? "palettes" : "gallery";
-    for (const nav of ["gallery","palettes"]) {
+    const group = hash === "skill" ? "skill" : hash === "palettes" ? "palettes" : "gallery";
+    const leavingSkill = activeView === "skill" && group !== "skill";
+    if (group === "skill" && activeView !== "skill") galleryScroll = window.scrollY;
+    for (const id of ["gallery","library","palettes"]) $(id).hidden = group === "skill";
+    $("skill").hidden = group !== "skill";
+    if (activeView !== group && group === "skill") {
+      requestAnimationFrame(() => {
+        if (location.hash !== "#skill") return;
+        window.scrollTo({top:0, behavior:"instant"});
+        $("skill-title").focus({preventScroll:true});
+      });
+    } else if (leavingSkill) {
+      requestAnimationFrame(() => {
+        if (location.hash === "#palettes" || location.hash === "#library") {
+          const target = location.hash === "#palettes" ? "palettes" : "library";
+          $(target).scrollIntoView({block:"start",behavior:"instant"});
+        } else if (!location.hash.startsWith("#plot/")) {
+          window.scrollTo({top:galleryScroll,behavior:"instant"});
+        }
+      });
+    }
+    activeView = group;
+    for (const nav of ["gallery","palettes","skill"]) {
       const link = $("nav-" + nav);
-      if (nav === group && !state.favoritesOnly) link.setAttribute("aria-current","page");
+      if (nav === group && (group !== "gallery" || !state.favoritesOnly)) link.setAttribute("aria-current","page");
       else link.removeAttribute("aria-current");
+    }
+    if (group === "skill") $("nav-favorites").setAttribute("aria-pressed","false");
+    else $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
+  }
+  function paintSkill() {
+    const skill = window.ATLAS_SKILL;
+    if (!skill || typeof skill !== "object") {
+      $("skill-content").append(el("p","skill-empty","暂时无法预览内容，请下载 SKILL.md。"));
+      return;
+    }
+    if (typeof skill.title === "string" && skill.title.trim()) $("skill-title").textContent = skill.title;
+    if (typeof skill.description === "string") $("skill-description").textContent = skill.description;
+    if (Array.isArray(skill.items)) {
+      for (const [index,item] of skill.items.entries()) {
+        if (!item || typeof item.heading !== "string") continue;
+        const section = el("section","skill-card");
+        section.append(el("p","eyebrow","STEP " + String(index + 1).padStart(2,"0")));
+        section.append(el("h2","",item.heading));
+        if (typeof item.body === "string" && item.body.trim()) section.append(el("p","skill-body",item.body));
+        if (Array.isArray(item.bullets) && item.bullets.length) {
+          const bullets = el("ul");
+          for (const point of item.bullets) if (typeof point === "string") bullets.append(el("li","",point));
+          if (bullets.childElementCount) section.append(bullets);
+        }
+        $("skill-content").append(section);
+      }
+    }
+    if (typeof skill.example === "string" && skill.example.trim()) {
+      const example = el("section","skill-card skill-example");
+      example.append(el("p","eyebrow","QUICK START"),el("h2","","可直接复制的启动提示"));
+      const snippet = el("pre","skill-example-code",skill.example);
+      snippet.tabIndex = 0;
+      example.append(snippet,button("复制启动提示","button secondary",() => copyText(skill.example,"已复制启动提示")));
+      $("skill-content").append(example);
+    }
+    if (Array.isArray(skill.refs)) {
+      const links = el("ul","skill-links");
+      for (const ref of skill.refs) {
+        if (!ref || typeof ref.label !== "string" || typeof ref.url !== "string" || !ref.url.startsWith("https://")) continue;
+        const li = el("li");
+        li.append(external(ref.label + " ↗",ref.url));
+        links.append(li);
+      }
+      if (links.childElementCount) {
+        const sources = el("section","skill-card");
+        sources.append(el("p","eyebrow","REFERENCES"),el("h2","","规范与工具参考"),links);
+        $("skill-content").append(sources);
+      }
+    }
+    if (typeof skill.markdown === "string" && skill.markdown.trim()) {
+      $("skill-markdown").textContent = skill.markdown;
+      $("skill-raw").hidden = false;
+      const copy = $("skill-copy");
+      copy.disabled = false;
+      copy.addEventListener("click",() => copyText(skill.markdown,"已复制完整 Skill"));
     }
   }
   function normalize(value) {
@@ -150,7 +232,7 @@
     search.value = "";
     state.category = "全部"; state.family = "all"; state.favoritesOnly = false;
     familySelect.value = state.family;
-    persistView(); paintFilters(); paintGallery(); route();
+    updateFamilyLabel(); persistView(); paintFilters(); paintGallery(); route();
   }
   function paintGallery() {
     const matches = entries.filter(matched);
@@ -496,12 +578,14 @@
   });
   $("search-form").addEventListener("submit",(e) => {e.preventDefault(); $("library").scrollIntoView({block:"start"});});
   search.addEventListener("input",() => {persistView(); paintGallery();});
-  familySelect.addEventListener("change",() => {state.family = familySelect.value; persistView(); paintGallery();});
+  familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});
   $("clear-search").addEventListener("click",() => {search.value = ""; persistView(); paintGallery(); search.focus();});
   $("reset").addEventListener("click",() => {reset(); search.focus();});
   $("nav-favorites").addEventListener("click",() => {
-    state.favoritesOnly = !state.favoritesOnly;
-    paintGallery(); route();
+    state.favoritesOnly = activeView === "skill" || !state.favoritesOnly;
+    paintGallery();
+    if (activeView === "skill") {location.hash = "#library"; return;}
+    route();
     $("library").scrollIntoView({block:"start"});
   });
   for (const id of ["brand","nav-gallery","nav-palettes"]) $(id).addEventListener("click",() => {
@@ -510,11 +594,15 @@
   document.addEventListener("keydown",(ev) => {
     const focused = document.activeElement;
     const typing = focused?.matches?.("input,textarea,select,[contenteditable=true]");
-    if (dialog.open || ev.defaultPrevented || ev.isComposing) return;
+    if (dialog.open || activeView === "skill" || ev.defaultPrevented || ev.isComposing) return;
     if ((ev.key === "/" && !typing) || ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k")) {
       ev.preventDefault();search.focus();search.select();
     }
   });
+  document.querySelector(".skip").addEventListener("click",(ev) => {
+    ev.preventDefault();
+    $("main").focus();
+  });
   window.addEventListener("hashchange",route);
-  restoreView(); paintFamilySelect(); paintFilters(); paintGallery(); paintPaletteFilters(); paintPalettes(); route();
+  restoreView(); paintFamilySelect(); paintFilters(); paintGallery(); paintPaletteFilters(); paintPalettes(); paintSkill(); route();
 })();
