@@ -4770,6 +4770,595 @@ window.ATLAS = {
         "circadian-actogram-default",
         "circadian-actogram-alt"
       ]
+    },
+    {
+      "id": "caller-tp-fp",
+      "title": "变异检测真阳性–假阳性",
+      "en": "Variant calls: true versus false positives",
+      "aliases": [
+        "variant caller",
+        "SNV",
+        "indel",
+        "TP",
+        "FP",
+        "阈值",
+        "算法比较"
+      ],
+      "summary": "比较变异检测器在误报预算相同的条件下能找到多少真变异。",
+      "recipe": "对模拟真值扫置信阈值，将 SNV 与 indel 分开。",
+      "design": "用原始计数做横纵轴，同一面板共享真值和评估范围。",
+      "caution": "横轴 FP 是计数，不是 FPR；跨数据集要先统一可评估范围。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "bioRxiv（预印本）",
+        "year": 2026,
+        "panel": "Supplementary Fig. S1a–b",
+        "title": "Open-source, Hardware-Independent GPU Acceleration for Scalable Nanopore Basecalling with Slorado and Openfish",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.03.25.714356v2.full.pdf#page=20"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "测序与基因组"
+      ],
+      "paletteIds": [
+        "caller-tp-fp-default",
+        "caller-tp-fp-alt"
+      ],
+      "family": "caller-tp-fp"
+    },
+    {
+      "id": "mapper-identity-recall",
+      "title": "比对一致性与定位召回",
+      "en": "Mapping identity versus recall",
+      "aliases": [
+        "MAPQ",
+        "aligner",
+        "mapping recall",
+        "identity",
+        "定位召回",
+        "算法比较"
+      ],
+      "summary": "统计提高 MAPQ 时比对结果更纯但召回可能降低。",
+      "recipe": "原始模拟读段不变，依据 MAPQ 逐级保留，分别计算正确定位比例与保留者序列一致性。",
+      "design": "召回分母固定；平均一致性只在选中比对上计算。",
+      "caution": "身份一致性不是位置是否正确，也不是 mapping precision。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "Nucleic Acids Research",
+        "year": 2020,
+        "panel": "Fig. 2a,b",
+        "title": "Sensitive alignment using paralogous sequence variants improves long-read mapping and variant calling in segmental duplications",
+        "url": "https://academic.oup.com/nar/article/48/19/e114/5920427",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "测序与基因组"
+      ],
+      "paletteIds": [
+        "mapper-identity-recall-default",
+        "mapper-identity-recall-alt"
+      ],
+      "family": "mapper-identity-recall"
+    },
+    {
+      "id": "alignment-identity-coverage",
+      "title": "比对一致性–查询覆盖率",
+      "en": "Alignment identity versus query coverage",
+      "aliases": [
+        "alignment",
+        "coverage",
+        "query",
+        "identity",
+        "局部比对",
+        "比对覆盖",
+        "算法比较"
+      ],
+      "summary": "区分全长高一致性的比对与仅在一小段高度相似的读段。",
+      "recipe": "横轴记录比对区段的匹配比例，纵轴记录已经比对的查询比例。",
+      "design": "不把短局部匹配和全长匹配压成一个分数。",
+      "caution": "比对 identity 的分母及 gap 计法会随工具变化。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "eLife",
+        "year": 2025,
+        "panel": "Fig. 3b",
+        "title": "OpenSpliceAI provides an efficient modular implementation of SpliceAI enabling easy retraining across nonhuman species",
+        "url": "https://cdn.elifesciences.org/articles/107454/elife-107454-v1.pdf#page=7",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "测序与基因组"
+      ],
+      "paletteIds": [
+        "alignment-identity-coverage-default",
+        "alignment-identity-coverage-alt"
+      ],
+      "family": "alignment-identity-coverage"
+    },
+    {
+      "id": "variant-errors-context",
+      "title": "按基因组区域拆分变异误差",
+      "en": "Variant errors by genomic context",
+      "aliases": [
+        "context",
+        "homopolymer",
+        "repeat",
+        "FPR",
+        "FNR",
+        "分层错误",
+        "算法比较"
+      ],
+      "summary": "比较不同基因组背景下漏报与误报，避免只看全局均值。",
+      "recipe": "按各层真阳性和真阴性定义分别计算错判比例。",
+      "design": "分开画 FPR 和 FNR，分母不要写反。",
+      "caution": "1−Precision 是 FDR 不是 FPR；高度重叠的区域层不会组成可相加总量。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2024,
+        "panel": "Fig. 4c",
+        "title": "The GIAB genomic stratifications resource for human reference genomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11489684/pdf/#page=7",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "测序与基因组"
+      ],
+      "paletteIds": [
+        "variant-errors-context-default",
+        "variant-errors-context-alt"
+      ],
+      "family": "variant-errors-context"
+    },
+    {
+      "id": "benchmark-metric-tile",
+      "title": "多指标工具对比矩阵",
+      "en": "Multi-metric benchmark tiles",
+      "aliases": [
+        "heatmap",
+        "benchmark table",
+        "metric matrix",
+        "多指标",
+        "算法矩阵",
+        "算法比较"
+      ],
+      "summary": "一图对照性能、耗时、内存等不同单位的指标。",
+      "recipe": "色阶在每一列内归一化，单元格保留带单位的原始数值。",
+      "design": "色强表示本列相对好坏，不代表不同指标可直接相减。",
+      "caution": "提前注明最低更优的指标及缺失结果，不要拿色值做总分。",
+      "paletteType": "sequential",
+      "source": {
+        "journal": "Genome Biology",
+        "year": 2026,
+        "panel": "Fig. 3a",
+        "title": "scArchon: a scalable benchmarking framework for assessing single-cell perturbation models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13162514/pdf/#page=7",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较"
+      ],
+      "paletteIds": [
+        "benchmark-metric-tile-default",
+        "benchmark-metric-tile-alt"
+      ],
+      "family": "benchmark-metric-tile"
+    },
+    {
+      "id": "de-power-size",
+      "title": "差异分析检出率与样本量",
+      "en": "Differential expression power versus replication",
+      "aliases": [
+        "DE",
+        "power",
+        "replicates",
+        "DESeq",
+        "统计功效",
+        "差异表达",
+        "算法比较"
+      ],
+      "summary": "展示增加生物学重复对差异分析检出率的影响。",
+      "recipe": "模拟计数和差异真值，按生物学重复数重复评估与校正。",
+      "design": "展示检测率随样本数的改变；横轴明确每组重复数。",
+      "caution": "模拟功效随效应、离散度与样本质量变化，不是固定的样本量处方。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "RNA",
+        "year": 2016,
+        "panel": "Fig. 1b",
+        "title": "How many biological replicates are needed in an RNA-seq experiment and which differential expression tool should you use?",
+        "url": "https://rnajournal.cshlp.org/content/22/6/839/F1",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "遗传与基因表达"
+      ],
+      "paletteIds": [
+        "de-power-size-default",
+        "de-power-size-alt"
+      ],
+      "family": "de-power-size"
+    },
+    {
+      "id": "tool-failures-stratum",
+      "title": "按覆盖层拆分工具失败",
+      "en": "Tool failures by coverage stratum",
+      "aliases": [
+        "coverage",
+        "failure rate",
+        "timeout",
+        "missing",
+        "失败率",
+        "分层",
+        "算法比较"
+      ],
+      "summary": "拆开无调用、比对不足等失败原因，显示其随覆盖度变化。",
+      "recipe": "每层用相同数量输入作为分母，给每个对象分配一个结局。",
+      "design": "固定类别定义，比例相加可回到每层全部输入。",
+      "caution": "失败不是预测阴性；没有共同分母就不要直接并排比较百分比。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2019,
+        "panel": "Fig. 2a–c",
+        "title": "Sequencing of human genomes with nanopore technology",
+        "url": "https://www.nature.com/articles/s41467-019-09637-5.pdf#page=4",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较"
+      ],
+      "paletteIds": [
+        "tool-failures-stratum-default",
+        "tool-failures-stratum-alt"
+      ],
+      "family": "tool-failures-stratum"
+    },
+    {
+      "id": "motif-ap-benchmark",
+      "title": "按基序比较 AP 与阳性基线",
+      "en": "Motif-stratified AP with prevalence baselines",
+      "aliases": [
+        "motif",
+        "DRACH",
+        "m6A",
+        "AP",
+        "阳性占比",
+        "共同可调用",
+        "算法比较"
+      ],
+      "summary": "检查总体 AP 的差异是否集中在特定的 RNA 修饰基序。",
+      "recipe": "只在同一基序的共同可评分对象上分别重算 AP 与阳性占比。",
+      "design": "两模型得分配对连线，同图保留阳性比例和样本数。",
+      "caution": "基序之间的 AP 受阳性比例影响；未调用不是阴性。",
+      "paletteType": "categorical",
+      "source": {
+        "journal": "Nature Methods",
+        "year": 2025,
+        "panel": "Fig. 4a",
+        "title": "Uncalled4 improves nanopore DNA and RNA modification detection via fast and accurate signal alignment",
+        "url": "https://www.nature.com/articles/s41592-025-02631-4#Fig4",
+        "kind": "analogous"
+      },
+      "category": "算法评估",
+      "domains": [
+        "算法与基准",
+        "生信工具比较",
+        "测序与基因组"
+      ],
+      "paletteIds": [
+        "motif-ap-benchmark-default",
+        "motif-ap-benchmark-alt"
+      ],
+      "family": "motif-ap-benchmark"
+    },
+    {
+      "id": "nn-data-efficiency",
+      "title": "神经网络样本效率",
+      "en": "Neural network data efficiency",
+      "category": "算法评估",
+      "aliases": [
+        "sample efficiency",
+        "data efficiency",
+        "label budget",
+        "训练样本量",
+        "数据效率",
+        "算法比较"
+      ],
+      "summary": "比较达到目标性能要用多少训练样本。",
+      "recipe": "在同一固定测试集中，比较不同训练样本量的模拟测量；画重复均值与标准差。",
+      "design": "使用实际样本数作横轴，并标明对数尺度与误差棒口径。",
+      "caution": "不同训练量应共享相同测试集；±SD 是重复波动，不是置信区间。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 5a",
+        "title": "scPRAM accurately predicts single-cell gene expression perturbation response based on attention mechanism",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11076148/pdf/#page=9"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-data-efficiency-default",
+        "nn-data-efficiency-alt"
+      ],
+      "family": "nn-data-efficiency"
+    },
+    {
+      "id": "nn-seed-stability",
+      "title": "随机种子波动与配对排名",
+      "en": "Neural model stability across seeds",
+      "category": "算法评估",
+      "aliases": [
+        "seed",
+        "random initialization",
+        "reproducibility",
+        "随机种子",
+        "稳定性",
+        "算法比较"
+      ],
+      "summary": "快速发现平均改进是否被少数随机种子支撑。",
+      "recipe": "不同模型使用相同的采样划分；按成对种子连接模型得分。",
+      "design": "用半透明细线表示每对种子，空心大点单独标模型均值。",
+      "caution": "同一编号的不同初始化不是天然配对；配对来自共享实验划分/重采样。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2026,
+        "panel": "Fig. 2c",
+        "title": "Robust and interpretable prediction of gene markers and cell types from spatial transcriptomics data",
+        "url": "https://www.nature.com/articles/s41467-026-68487-0.pdf#page=6",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-seed-stability-default",
+        "nn-seed-stability-alt"
+      ],
+      "family": "nn-seed-stability"
+    },
+    {
+      "id": "nn-paired-bootstrap",
+      "title": "同一测试集的配对自举差值",
+      "en": "Paired bootstrap model differences",
+      "category": "算法评估",
+      "aliases": [
+        "bootstrap",
+        "paired",
+        "delta AP",
+        "模型配对",
+        "cluster bootstrap",
+        "算法比较"
+      ],
+      "summary": "在同一测试样本上估算模型差异的不确定性。",
+      "recipe": "按测试样本有放回重采样，始终一起取两个模型预测；重算成对 AP 差。",
+      "design": "横轴是候选减基线；以零线和区间比较三类模拟评估任务。",
+      "caution": "同一受试者有多条记录时，应按独立受试者或适当分组重采样，不能把记录视为独立。",
+      "source": {
+        "journal": "Frontiers in Oncology",
+        "year": 2026,
+        "panel": "Fig. 6",
+        "title": "Prediction of pathological complete response after neoadjuvant therapy in breast cancer using pretreatment core biopsy pathology reports: a pathology-report-driven model with exploratory clinical-laboratory fusion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649482/pdf/#page=11"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-paired-bootstrap-default",
+        "nn-paired-bootstrap-alt"
+      ],
+      "family": "nn-paired-bootstrap"
+    },
+    {
+      "id": "nn-cross-domain-matrix",
+      "title": "跨域迁移性能矩阵",
+      "en": "Cross-domain transfer matrix",
+      "category": "算法评估",
+      "aliases": [
+        "OOD",
+        "out of domain",
+        "domain transfer",
+        "external validation",
+        "跨域",
+        "外部验证",
+        "算法比较"
+      ],
+      "summary": "一眼比较跨数据来源泛化以及迁移方向不对称。",
+      "recipe": "只用对应训练域的模型，分别在三个来源的固定独立测试集上估分。",
+      "design": "行是训练域，列是评估域；实线边框强调同域。",
+      "caution": "不同测试域的难度、阳性占比与标注质量可能不同；不要把所有差异都归因于领域漂移。",
+      "source": {
+        "journal": "Nature Medicine",
+        "year": 2024,
+        "panel": "Extended Data Fig. 1a,b",
+        "title": "Generative models improve fairness of medical classifiers under distribution shifts",
+        "url": "https://www.nature.com/articles/s41591-024-02838-6.pdf#page=18",
+        "kind": "analogous"
+      },
+      "paletteType": "sequential",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-cross-domain-matrix-default",
+        "nn-cross-domain-matrix-alt"
+      ],
+      "family": "nn-cross-domain-matrix"
+    },
+    {
+      "id": "nn-noise-robustness",
+      "title": "神经网络的输入扰动鲁棒性",
+      "en": "Robustness across input corruptions",
+      "category": "算法评估",
+      "aliases": [
+        "corruption",
+        "noise",
+        "robustness",
+        "压力测试",
+        "dropout",
+        "扰动",
+        "算法比较"
+      ],
+      "summary": "区分模型对不同输入破坏模式的敏感性。",
+      "recipe": "给同一固定合成测试集施加有序扰动；两类扰动分别分面。",
+      "design": "零强度保留干净对照，共用两面板纵轴。",
+      "caution": "人工扰动不是外部验证；不同 perturbation 的强度单位不要合并。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 5b",
+        "title": "scPRAM accurately predicts single-cell gene expression perturbation response based on attention mechanism",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11076148/pdf/#page=9",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-noise-robustness-default",
+        "nn-noise-robustness-alt"
+      ],
+      "family": "nn-noise-robustness"
+    },
+    {
+      "id": "nn-compute-frontier",
+      "title": "算力–准确度与帕累托前沿",
+      "en": "Compute–accuracy Pareto frontier",
+      "category": "算法评估",
+      "aliases": [
+        "FLOPs",
+        "parameters",
+        "compute",
+        "pareto",
+        "准确度",
+        "参数量",
+        "算法比较"
+      ],
+      "summary": "在准确度接近时帮助选择计算量更少的模型。",
+      "recipe": "横轴是同输入下的理论 FLOPs，纵轴是同测试集 AUROC；参数量另用点大小表达。",
+      "design": "突出非支配解，不连接被支配配置；清楚区分测量量和模型属性。",
+      "caution": "FLOPs 不能当延迟；注明输入尺寸、精度、是否将 MAC 按 2 FLOPs 计。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2026,
+        "panel": "Fig. 2",
+        "title": "GUANinE v1.1 reveals complementarity of supervised and genomic language models",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13501288/#Fig2",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-compute-frontier-default",
+        "nn-compute-frontier-alt"
+      ],
+      "family": "nn-compute-frontier"
+    },
+    {
+      "id": "nn-architecture-factorial",
+      "title": "神经网络模块交互对比",
+      "en": "Architecture module interaction plot",
+      "category": "算法评估",
+      "aliases": [
+        "architecture",
+        "architecture comparison",
+        "encoder",
+        "backbone",
+        "decoder",
+        "factorial",
+        "模块交互",
+        "算法比较"
+      ],
+      "summary": "比较同一种解码头在不同编码器中是否保持收益。",
+      "recipe": "用三类合成编码器分别搭配两种解码头，显示相同训练划分下的重复均值与 SD。",
+      "design": "同一解码头以线连接；线条不平行提示交互，但不等于统计显著。",
+      "caution": "输入、训练预算、模型规模和评估样本应匹配；模块结果不能外推到未测试数据。",
+      "source": {
+        "journal": "Genome Biology",
+        "year": 2023,
+        "panel": "Fig. 3a–e",
+        "title": "Comprehensive benchmark and architectural analysis of deep learning models for nanopore sequencing basecalling",
+        "url": "https://link.springer.com/article/10.1186/s13059-023-02903-2/figures/3",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-architecture-factorial-default",
+        "nn-architecture-factorial-alt"
+      ],
+      "family": "nn-architecture-factorial"
+    },
+    {
+      "id": "nn-loss-scaling",
+      "title": "神经网络规模扩展曲线",
+      "en": "Neural scaling with training compute",
+      "category": "算法评估",
+      "aliases": [
+        "scaling law",
+        "compute scaling",
+        "loss scaling",
+        "算力扩展",
+        "训练损失尺度",
+        "算法比较"
+      ],
+      "summary": "观察增加训练算力时，验证损失是否出现收益递减。",
+      "recipe": "用合成训练算力和次幂关系演示两类模型随预算扩展。",
+      "design": "保留每个训练预算的评估点；画对数横轴及可判断趋势的纵轴，不外推。",
+      "caution": "小范围视觉线性不能保证尺度律；训练预算与单次推理 FLOPs 是不同量。",
+      "source": {
+        "journal": "arXiv（预印本）",
+        "year": 2020,
+        "panel": "Fig. 1 (left)",
+        "title": "Scaling Laws for Neural Language Models",
+        "url": "https://arxiv.org/pdf/2001.08361#page=2"
+      },
+      "paletteType": "categorical",
+      "domains": [
+        "算法与基准",
+        "神经网络比较"
+      ],
+      "paletteIds": [
+        "nn-loss-scaling-default",
+        "nn-loss-scaling-alt"
+      ],
+      "family": "nn-loss-scaling"
     }
   ],
   "palettes": [
@@ -8053,6 +8642,398 @@ window.ATLAS = {
       "colors": [
         "#276e60",
         "#9c8398"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "caller-tp-fp-default",
+      "name": "变异检测真阳性–假阳性 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "caller-tp-fp-alt",
+      "name": "变异检测真阳性–假阳性 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "mapper-identity-recall-default",
+      "name": "比对一致性与定位召回 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "mapper-identity-recall-alt",
+      "name": "比对一致性与定位召回 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "alignment-identity-coverage-default",
+      "name": "比对一致性–查询覆盖率 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#CF705E"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "alignment-identity-coverage-alt",
+      "name": "比对一致性–查询覆盖率 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#9E5B9E"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "variant-errors-context-default",
+      "name": "按基因组区域拆分变异误差 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "variant-errors-context-alt",
+      "name": "按基因组区域拆分变异误差 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "benchmark-metric-tile-default",
+      "name": "多指标工具对比矩阵 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#EDF2F8",
+        "#8CA8C8",
+        "#304E80"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "benchmark-metric-tile-alt",
+      "name": "多指标工具对比矩阵 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#ECF4EF",
+        "#8BBBAF",
+        "#245C57"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "de-power-size-default",
+      "name": "差异分析检出率与样本量 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "de-power-size-alt",
+      "name": "差异分析检出率与样本量 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#CE7530",
+        "#2F86B3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "tool-failures-stratum-default",
+      "name": "按覆盖层拆分工具失败 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#8FB4CC",
+        "#D49C7F",
+        "#9D80BC",
+        "#ECF0F5"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "tool-failures-stratum-alt",
+      "name": "按覆盖层拆分工具失败 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#6BAF9D",
+        "#CE97AD",
+        "#BA9F72",
+        "#EBF0F0"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "motif-ap-benchmark-default",
+      "name": "按基序比较 AP 与阳性基线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#596C84"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "motif-ap-benchmark-alt",
+      "name": "按基序比较 AP 与阳性基线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#8944A6",
+        "#5A6F69"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-data-efficiency-default",
+      "name": "神经网络样本效率 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-data-efficiency-alt",
+      "name": "神经网络样本效率 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-seed-stability-default",
+      "name": "随机种子波动与配对排名 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-seed-stability-alt",
+      "name": "随机种子波动与配对排名 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-paired-bootstrap-default",
+      "name": "同一测试集的配对自举差值 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-paired-bootstrap-alt",
+      "name": "同一测试集的配对自举差值 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-cross-domain-matrix-default",
+      "name": "跨域迁移性能矩阵 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#E9EFF7",
+        "#7CABC8",
+        "#234F7A"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "nn-cross-domain-matrix-alt",
+      "name": "跨域迁移性能矩阵 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#F5EDD9",
+        "#D59B4F",
+        "#874F24"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "nn-noise-robustness-default",
+      "name": "神经网络的输入扰动鲁棒性 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-noise-robustness-alt",
+      "name": "神经网络的输入扰动鲁棒性 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-compute-frontier-default",
+      "name": "算力–准确度与帕累托前沿 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-compute-frontier-alt",
+      "name": "算力–准确度与帕累托前沿 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-architecture-factorial-default",
+      "name": "神经网络模块交互对比 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-architecture-factorial-alt",
+      "name": "神经网络模块交互对比 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-loss-scaling-default",
+      "name": "神经网络规模扩展曲线 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D61A2",
+        "#AB4939",
+        "#16756E",
+        "#83579F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "nn-loss-scaling-alt",
+      "name": "神经网络规模扩展曲线 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#664A91",
+        "#9A5B18",
+        "#136A91",
+        "#59703A"
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
