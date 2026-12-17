@@ -24,7 +24,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 ## 图形样式
 
-图库共 152 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
+图库共 155 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
 
 「算法评估」类包括 PR/ROC、校准、阈值扫描、配对基准、混淆矩阵和速度–性能权衡。图例数据全部模拟，不是论文的实际模型成绩。参见 [科研绘图 Skill](https://zzss110.github.io/research-figure-atlas/#skill)。
 
@@ -32,9 +32,13 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 生信分析扩展：GWAS、浏览器轨道、剪接、通路、单细胞、生态、原始电信号及测序质控。相近示例可在详情互跳。所有数据均为教学模拟。
 
-默认显示 121 组图例，可展开全部示例。在多画法详情内可并排比较原始布局，切换配色、下载脚本及收藏仍按示例独立保留。
+默认显示 122 组图例，可展开全部示例。在多画法详情内可并排比较原始布局，切换配色、下载脚本及收藏仍按示例独立保留。
 
 
 新增「研究领域」筛选，可与图型、关键词、收藏叠加。搜索「累积曲线」可对比各领域的累积量；同一示例的备选配色不计入总数。
 
 [配色](https://zzss110.github.io/research-figure-atlas/palettes.html) 已单独成页。图例页的「算法比较」入口以及「生信工具比较」「神经网络比较」领域可用于检索本次新增的基准图。
+
+### 转录本结构图
+
+[真实坐标](https://zzss110.github.io/research-figure-atlas/#plot/transcript-genomic) · [压缩内含子](https://zzss110.github.io/research-figure-atlas/#plot/transcript-compressed) · [叠加修饰位点](https://zzss110.github.io/research-figure-atlas/#plot/transcript-modification-overlay)。推荐 [ggtranscript](https://github.com/dzhang32/ggtranscript) 画结构，[Gviz](https://bioconductor.org/packages/Gviz) 对齐多轨道；若已做了 isoform switch 分析，可用 [IsoformSwitchAnalyzeR](https://bioconductor.org/packages/IsoformSwitchAnalyzeR) 同图展示结构、注释和使用比例。

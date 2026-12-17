@@ -5359,6 +5359,129 @@ window.ATLAS = {
         "nn-loss-scaling-alt"
       ],
       "family": "nn-loss-scaling"
+    },
+    {
+      "id": "transcript-genomic",
+      "title": "转录本结构图：真实坐标",
+      "en": "Transcript models on a true genomic scale",
+      "summary": "把同一基因的异构体放在同一基因组坐标轴上，比较外显子跳跃、不同起止和 CDS。",
+      "recipe": "正式画图优先用 rtracklayer 读 GTF/GFF，ggtranscript 的 geom_range() 与 geom_intron() 画外显子及内含子。下载示例用 ggplot2 + svglite 直接画模拟数据。",
+      "design": "外显子对齐；CDS 画深色粗框，非 CDS 外显子画浅色细框，内含子用细灰线和方向箭头。少量异构体按生物问题排序。",
+      "caution": "真实坐标图用同版本的基因组及注释，保留 transcript ID 的版本和链方向。GTF 与 BED 的坐标起点不同；留意反链转录方向。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2022,
+        "panel": "Fig. 1",
+        "title": "ggtranscript: an R package for the visualization and interpretation of transcript isoforms using ggplot2",
+        "url": "https://doi.org/10.1093/bioinformatics/btac409",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "isoform",
+        "transcript structure",
+        "exon",
+        "GTF",
+        "ggtranscript",
+        "转录本",
+        "异构体",
+        "外显子",
+        "基因结构"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "transcript-genomic-default",
+        "transcript-genomic-alt"
+      ],
+      "family": "transcript-genomic",
+      "familyTitle": "转录本结构与位点标注",
+      "compareDataset": "simulated-transcript-models-v1",
+      "familyPrimary": true
+    },
+    {
+      "id": "transcript-compressed",
+      "title": "转录本结构图：压缩内含子",
+      "en": "Transcript models with shared intron compression",
+      "summary": "内含子远长于外显子时，保留同一基因的版式、放大外显子差异。",
+      "recipe": "可用 ggtranscript::shorten_gaps()。示例脚本用统一分段变换，仅压缩所有异构体均为非外显子的间隙，外显子宽度不变。",
+      "design": "全图只用一套压缩映射；图下注明压缩、不按真实距离，图中标出被压缩处。",
+      "caution": "压缩图适合解释结构，不适合读真实基因组距离；如果叠加修饰、峰或覆盖，必须先让它们经过同一坐标变换。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2022,
+        "panel": "Fig. 1",
+        "title": "ggtranscript: an R package for the visualization and interpretation of transcript isoforms using ggplot2",
+        "url": "https://doi.org/10.1093/bioinformatics/btac409",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "isoform",
+        "transcript structure",
+        "exon",
+        "GTF",
+        "ggtranscript",
+        "转录本",
+        "异构体",
+        "外显子",
+        "基因结构"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "transcript-compressed-default",
+        "transcript-compressed-alt"
+      ],
+      "family": "transcript-genomic",
+      "familyTitle": "转录本结构与位点标注",
+      "compareDataset": "simulated-transcript-models-v1"
+    },
+    {
+      "id": "transcript-modification-overlay",
+      "title": "转录本结构图：叠加修饰位点",
+      "en": "Transcript models with an isoform-level site overlay",
+      "summary": "用同一个基因组位点对齐不同异构体，展示已获得的修饰比例与可调用 reads。",
+      "recipe": "用 ggtranscript 底图叠加 ggplot2 点和标签；涉及 RNA-seq 覆盖、BAM 或多个基因组区间时，也可用 Gviz 的 GeneRegionTrack 与 plotTracks。示例用 ggplot2 + svglite。",
+      "design": "所有 isoform 共用坐标；只突出目标位点，标修饰比例和可调用 n。未测量标 Not quantified，不画成 0%。",
+      "caution": "同一基因组位置在不同成熟转录本的序列上下文可不同。先核对参考版本、链和剪接后序列，再比较同口径可调用 reads；这张图使用模拟数值。",
+      "source": {
+        "journal": "Bioconductor",
+        "year": 2026,
+        "panel": "GeneRegionTrack and plotTracks",
+        "title": "Gviz: Plotting data and annotation information along genomic coordinates",
+        "url": "https://www.bioconductor.org/packages/Gviz",
+        "kind": "method"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "isoform",
+        "transcript structure",
+        "exon",
+        "GTF",
+        "ggtranscript",
+        "转录本",
+        "异构体",
+        "外显子",
+        "基因结构"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "transcript-modification-overlay-default",
+        "transcript-modification-overlay-alt"
+      ],
+      "family": "transcript-genomic",
+      "familyTitle": "转录本结构与位点标注"
     }
   ],
   "palettes": [
@@ -9037,6 +9160,78 @@ window.ATLAS = {
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "transcript-genomic-default",
+      "name": "转录本结构图：真实坐标 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D5D85",
+        "#DDE7EE",
+        "#933F28"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "transcript-genomic-alt",
+      "name": "转录本结构图：真实坐标 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#E0DEEA",
+        "#9E4F13"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "transcript-compressed-default",
+      "name": "转录本结构图：压缩内含子 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D5D85",
+        "#DDE7EE",
+        "#933F28"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "transcript-compressed-alt",
+      "name": "转录本结构图：压缩内含子 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#E0DEEA",
+        "#9E4F13"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "transcript-modification-overlay-default",
+      "name": "转录本结构图：叠加修饰位点 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#2D5D85",
+        "#DDE7EE",
+        "#933F28"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "transcript-modification-overlay-alt",
+      "name": "转录本结构图：叠加修饰位点 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#E0DEEA",
+        "#9E4F13"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
     }
   ],
   "domainGroups": [
