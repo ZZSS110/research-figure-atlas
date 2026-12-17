@@ -1,8 +1,19 @@
 # 全部数值均为模拟数据，不代表论文结果。
 # 初次运行：install.packages(c("ggplot2", "svglite"))
 library(ggplot2)
+# Prefer Arial; on systems without it, use the font manager's metric fallback.
+# svglite writes the Arial family as editable text (the font is not embedded).
+font_path <- function(weight = "normal", italic = FALSE) {
+  systemfonts::match_fonts("Arial", weight = weight, italic = italic)$path[1]
+}
+atlas_fonts <- list(Arial = list(
+  plain = font_path(), bold = font_path("bold"),
+  italic = font_path(italic = TRUE), bolditalic = font_path("bold", TRUE)
+))
+update_geom_defaults("text", list(family = "Arial"))
+update_geom_defaults("label", list(family = "Arial"))
 set.seed(420)
-theme_atlas <- theme_classic(base_size = 13, base_family = "sans") +
+theme_atlas <- theme_classic(base_size = 13, base_family = "Arial") +
   theme(axis.line = element_line(colour = "#3F4654", linewidth = 0.38),
         axis.text = element_text(colour = "#394655", size = 10),
         axis.title = element_text(colour = "#202937", size = 12),
@@ -44,13 +55,13 @@ p <- ggplot() +
            hjust = 0, size = 2.7, colour = "#566377") +
   scale_colour_manual(values = pal) + scale_fill_manual(values = pal) +
   coord_fixed(xlim = c(-1.82, 1.82), ylim = c(-1.2, 1.2), expand = FALSE) +
-  theme_void(base_size = 12) +
+  theme_void(base_size = 12, base_family = "Arial") +
   theme(legend.position = "bottom", legend.title = element_blank(),
         plot.margin = margin(8, 6, 1, 6))
 
 # SVG 保留文字，不限定 textLength，便于在 Inkscape 继续编辑。
 svglite::svglite("radar.svg", width = 6, height = 4, bg = "white",
-                 fix_text_size = FALSE)
+                 user_fonts = atlas_fonts, fix_text_size = FALSE)
 print(p)
 invisible(dev.off())
 # 可选：ggsave("radar.png", p, width = 6, height = 4, dpi = 600, bg = "white")
