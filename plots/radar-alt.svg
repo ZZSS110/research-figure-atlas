@@ -52,22 +52,22 @@
 <polygon points='216.00,233.75 220.07,240.80 211.93,240.80 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
 <polygon points='152.24,168.13 156.31,175.17 148.17,175.17 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
 <polygon points='138.38,86.50 142.45,93.55 134.31,93.55 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
-<text x='216.00' y='19.32' text-anchor='middle' style='font-size: 11.10px; font-family: "Liberation Sans";'>Precision</text>
-<text x='319.50' y='79.61' style='font-size: 11.10px; font-family: "Liberation Sans";'>Recall</text>
-<text x='319.50' y='200.18' style='font-size: 11.10px; font-family: "Liberation Sans";'>Specificity</text>
-<text x='216.00' y='260.47' text-anchor='middle' style='font-size: 11.10px; font-family: "Liberation Sans";'>Coverage</text>
-<text x='112.50' y='200.18' text-anchor='end' style='font-size: 11.10px; font-family: "Liberation Sans";'>AUPRC</text>
-<text x='112.50' y='79.61' text-anchor='end' style='font-size: 11.10px; font-family: "Liberation Sans";'>AUROC</text>
-<text x='220.80' y='138.70' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>0</text>
-<text x='220.80' y='85.35' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>0.5</text>
-<text x='220.80' y='32.00' style='font-size: 7.68px;fill: #566377; font-family: "Liberation Sans";'>1</text>
+<text x='216.00' y='19.26' text-anchor='middle' style='font-size: 11.10px; font-family: "Arial";'>Precision</text>
+<text x='319.50' y='79.54' style='font-size: 11.10px; font-family: "Arial";'>Recall</text>
+<text x='319.50' y='200.11' style='font-size: 11.10px; font-family: "Arial";'>Specificity</text>
+<text x='216.00' y='260.40' text-anchor='middle' style='font-size: 11.10px; font-family: "Arial";'>Coverage</text>
+<text x='112.50' y='200.11' text-anchor='end' style='font-size: 11.10px; font-family: "Arial";'>AUPRC</text>
+<text x='112.50' y='79.54' text-anchor='end' style='font-size: 11.10px; font-family: "Arial";'>AUROC</text>
+<text x='220.80' y='138.65' style='font-size: 7.68px;fill: #566377; font-family: "Arial";'>0</text>
+<text x='220.80' y='85.30' style='font-size: 7.68px;fill: #566377; font-family: "Arial";'>0.5</text>
+<text x='220.80' y='31.95' style='font-size: 7.68px;fill: #566377; font-family: "Arial";'>1</text>
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
-<rect x='147.73' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #168579; stroke-linecap: butt; stroke-linejoin: miter; fill: #168579; fill-opacity: 0.14;' />
-<circle cx='155.10' cy='278.36' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
-<rect x='220.42' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #8944A6; stroke-linecap: butt; stroke-linejoin: miter; fill: #8944A6; fill-opacity: 0.14;' />
-<polygon points='227.78,273.66 231.85,280.71 223.71,280.71 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
-<text x='169.71' y='281.72' style='font-size: 9.60px; font-family: "Liberation Sans";'>Method A</text>
-<text x='242.40' y='281.72' style='font-size: 9.60px; font-family: "Liberation Sans";'>Method B</text>
+<rect x='150.24' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #168579; stroke-linecap: butt; stroke-linejoin: miter; fill: #168579; fill-opacity: 0.14;' />
+<circle cx='157.61' cy='278.36' r='3.02' style='stroke-width: 0.71; stroke: none; fill: #168579;' />
+<rect x='220.00' y='271.00' width='14.73' height='14.73' style='stroke-width: 1.92; stroke: #8944A6; stroke-linecap: butt; stroke-linejoin: miter; fill: #8944A6; fill-opacity: 0.14;' />
+<polygon points='227.36,273.66 231.43,280.71 223.29,280.71 ' style='stroke-width: 0.71; stroke: none; fill: #8944A6;' />
+<text x='172.22' y='281.66' style='font-size: 9.60px; font-family: "Arial";'>Method A</text>
+<text x='241.98' y='281.66' style='font-size: 9.60px; font-family: "Arial";'>Method B</text>
 </g>
 </svg>
