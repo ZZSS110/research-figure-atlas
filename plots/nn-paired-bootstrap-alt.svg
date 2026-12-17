@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='468.00pt' height='313.20pt' viewBox='0 0 468.00 313.20'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NjguMDB8MC4wMHwzMTMuMjA='>
+    <rect x='0.00' y='0.00' width='468.00' height='313.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwzMTMuMjA=)'>
+<rect x='0.00' y='0.00' width='468.00' height='313.20' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDMuNjZ8NDUyLjA2fDIzLjAwfDI3Ni41Mw=='>
+    <rect x='43.66' y='23.00' width='408.40' height='253.53' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDMuNjZ8NDUyLjA2fDIzLjAwfDI3Ni41Mw==)'>
+<rect x='43.66' y='23.00' width='408.40' height='253.53' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<line x1='191.88' y1='276.53' x2='191.88' y2='23.00' style='stroke-width: 1.07; stroke: #76808B; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
+<line x1='249.44' y1='229.00' x2='433.50' y2='229.00' style='stroke-width: 1.71; stroke: #664A91; stroke-linecap: butt;' />
+<line x1='160.10' y1='149.77' x2='379.24' y2='149.77' style='stroke-width: 1.71; stroke: #664A91; stroke-linecap: butt;' />
+<line x1='62.22' y1='70.54' x2='345.30' y2='70.54' style='stroke-width: 1.71; stroke: #664A91; stroke-linecap: butt;' />
+<circle cx='339.55' cy='229.00' r='3.56' style='stroke-width: 0.71; stroke: #664A91; fill: #664A91;' />
+<circle cx='265.78' cy='149.77' r='3.56' style='stroke-width: 0.71; stroke: #664A91; fill: #664A91;' />
+<circle cx='194.79' cy='70.54' r='3.56' style='stroke-width: 0.71; stroke: #664A91; fill: #664A91;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwzMTMuMjA=)'>
+<polyline points='43.66,276.53 43.66,23.00 ' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<text x='38.28' y='232.29' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>Task A</text>
+<text x='38.28' y='153.06' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>Task B</text>
+<text x='38.28' y='73.84' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>Task C</text>
+<polyline points='40.67,229.00 43.66,229.00 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='40.67,149.77 43.66,149.77 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='40.67,70.54 43.66,70.54 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='43.66,276.53 452.06,276.53 ' style='stroke-width: 0.85; stroke-linecap: butt;' />
+<polyline points='90.65,279.52 90.65,276.53 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='191.88,279.52 191.88,276.53 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='293.11,279.52 293.11,276.53 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='394.33,279.52 394.33,276.53 ' style='stroke-width: 0.85; stroke: #333333; stroke-linecap: butt;' />
+<text x='90.65' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>-0.05</text>
+<text x='191.88' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>0.00</text>
+<text x='293.11' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>0.05</text>
+<text x='394.33' y='288.51' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";'>0.10</text>
+<text x='247.86' y='301.74' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";'>Average precision difference</text>
+<text x='43.66' y='15.16' style='font-size: 9.00px;fill: #394252; font-family: "Arial";'>Candidate minus baseline; paired percentile bootstrap intervals</text>
+</g>
+</svg>

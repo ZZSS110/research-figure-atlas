@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='432.00pt' height='288.00pt' viewBox='0 0 432.00 288.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='432.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+<rect x='-0.000000000000032' y='0.00' width='432.00' height='288.00' style='stroke-width: 1.26; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNTYuMTJ8NDE4LjA1fDY4LjE4fDI1MC4yNg=='>
+    <rect x='56.12' y='68.18' width='361.93' height='182.09' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTYuMTJ8NDE4LjA1fDY4LjE4fDI1MC4yNg==)'>
+<rect x='56.12' y='68.18' width='361.93' height='182.09' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<line x1='363.43' y1='94.19' x2='400.30' y2='94.19' style='stroke-width: 1.39; stroke: #9BA9B9; stroke-linecap: butt;' />
+<line x1='319.11' y1='137.54' x2='330.37' y2='137.54' style='stroke-width: 1.39; stroke: #9BA9B9; stroke-linecap: butt;' />
+<line x1='255.62' y1='180.90' x2='270.11' y2='180.90' style='stroke-width: 1.39; stroke: #9BA9B9; stroke-linecap: butt;' />
+<line x1='250.92' y1='224.25' x2='281.11' y2='224.25' style='stroke-width: 1.39; stroke: #9BA9B9; stroke-linecap: butt;' />
+<circle cx='363.43' cy='94.19' r='3.61' style='stroke-width: 0.92; stroke: none; fill: #4167B1;' />
+<circle cx='319.11' cy='137.54' r='3.61' style='stroke-width: 0.92; stroke: none; fill: #4167B1;' />
+<circle cx='255.62' cy='180.90' r='3.61' style='stroke-width: 0.92; stroke: none; fill: #4167B1;' />
+<circle cx='250.92' cy='224.25' r='3.61' style='stroke-width: 0.92; stroke: none; fill: #4167B1;' />
+<polygon points='400.30,88.58 405.16,96.99 395.44,96.99 ' style='stroke-width: 0.92; stroke: none; fill: #D95342;' />
+<polygon points='330.37,131.93 335.23,140.35 325.51,140.35 ' style='stroke-width: 0.92; stroke: none; fill: #D95342;' />
+<polygon points='270.11,175.28 274.97,183.70 265.25,183.70 ' style='stroke-width: 0.92; stroke: none; fill: #D95342;' />
+<polygon points='281.11,218.64 285.97,227.05 276.25,227.05 ' style='stroke-width: 0.92; stroke: none; fill: #D95342;' />
+<line x1='168.14' y1='97.80' x2='175.35' y2='90.58' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='168.14' y1='90.58' x2='175.35' y2='97.80' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='123.05' y1='141.15' x2='130.27' y2='133.93' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='123.05' y1='133.93' x2='130.27' y2='141.15' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='94.67' y1='184.50' x2='101.89' y2='177.29' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='94.67' y1='177.29' x2='101.89' y2='184.50' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='70.26' y1='227.86' x2='77.48' y2='220.64' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='70.26' y1='220.64' x2='77.48' y2='227.86' style='stroke-width: 0.92; stroke: #596C84;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyODguMDA=)'>
+<text x='50.29' y='222.29' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>Motif D</text>
+<text x='50.29' y='233.09' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>(n = 566)</text>
+<text x='50.29' y='178.94' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>Motif C</text>
+<text x='50.29' y='189.74' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>(n = 554)</text>
+<text x='50.29' y='135.58' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>Motif B</text>
+<text x='50.29' y='146.38' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>(n = 578)</text>
+<text x='50.29' y='92.23' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>Motif A</text>
+<text x='50.29' y='103.03' text-anchor='end' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>(n = 566)</text>
+<polyline points='56.12,250.26 418.05,250.26 ' style='stroke-width: 0.81; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='83.41,253.50 83.41,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='154.43,253.50 154.43,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='225.45,253.50 225.45,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='296.47,253.50 296.47,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<polyline points='367.49,253.50 367.49,250.26 ' style='stroke-width: 0.75; stroke: #3F4654; stroke-linecap: butt;' />
+<text x='83.41' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.1</text>
+<text x='154.43' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.2</text>
+<text x='225.45' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.3</text>
+<text x='296.47' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.4</text>
+<text x='367.49' y='262.97' text-anchor='middle' style='font-size: 10.00px;fill: #394655; font-family: "Arial";'>0.5</text>
+<text x='237.09' y='276.54' text-anchor='middle' style='font-size: 12.00px;fill: #202937; font-family: "Arial";'>Average precision or positive fraction</text>
+<rect x='114.53' y='24.99' width='245.11' height='30.23' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<rect x='121.01' y='31.47' width='17.28' height='17.28' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<circle cx='129.65' cy='40.11' r='3.61' style='stroke-width: 0.92; stroke: none; fill: #4167B1;' />
+<rect x='187.38' y='31.47' width='17.28' height='17.28' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<polygon points='196.02,34.50 200.88,42.91 191.16,42.91 ' style='stroke-width: 0.92; stroke: none; fill: #D95342;' />
+<rect x='254.31' y='31.47' width='17.28' height='17.28' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+<line x1='259.34' y1='43.72' x2='266.56' y2='36.50' style='stroke-width: 0.92; stroke: #596C84;' />
+<line x1='259.34' y1='36.50' x2='266.56' y2='43.72' style='stroke-width: 0.92; stroke: #596C84;' />
+<text x='144.76' y='43.55' style='font-size: 10.00px; font-family: "Arial";'>Model A</text>
+<text x='211.14' y='43.55' style='font-size: 10.00px; font-family: "Arial";'>Model B</text>
+<text x='278.07' y='43.55' style='font-size: 10.00px; font-family: "Arial";'>Positive baseline</text>
+<text x='56.12' y='16.15' style='font-size: 9.00px;fill: #405066; font-family: "Arial";'>Same callable objects for both models within each motif</text>
+</g>
+</svg>
