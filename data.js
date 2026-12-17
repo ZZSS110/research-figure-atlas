@@ -1057,6 +1057,173 @@ window.ATLAS = {
         "speed-accuracy-default",
         "speed-accuracy-alt"
       ]
+    },
+    {
+      "id": "ci-ribbon",
+      "title": "置信带折线图",
+      "en": "Line with confidence ribbon",
+      "category": "趋势",
+      "aliases": [
+        "折线图",
+        "阴影",
+        "置信区间",
+        "ribbon",
+        "CI",
+        "95% CI",
+        "time course",
+        "geom_ribbon",
+        "均值趋势"
+      ],
+      "summary": "用折线看组均值随时间变化，用浅色带呈现每个时间点的估计精度。",
+      "recipe": "每个时间点按独立生物学重复计算均值和逐点 95% t 置信区间；圆点对应组均值，用不同线型连接各时间点。",
+      "design": "主条件用深紫点线和低透明度紫带；对照用低饱和色。两组都在同一坐标体系里比较。",
+      "caution": "明确阴影是均值的逐点置信区间，不是 SD、单个样本的预测区间或同时置信带。重复测量的组间推断另行建模。",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2025,
+        "panel": "Fig. 1b",
+        "title": "Double and single stranded detection of 5-methylcytosine and 5-hydroxymethylcytosine with nanopore sequencing",
+        "url": "https://www.nature.com/articles/s42003-025-07681-0#Fig1"
+      },
+      "paletteType": "categorical",
+      "family": "ci-ribbon",
+      "paletteIds": [
+        "ci-ribbon-default",
+        "ci-ribbon-alt"
+      ]
+    },
+    {
+      "id": "smooth-ci",
+      "title": "平滑趋势与置信带",
+      "en": "LOESS with confidence band",
+      "category": "趋势",
+      "aliases": [
+        "LOESS",
+        "平滑线",
+        "曲线阴影",
+        "回归拟合",
+        "拟合区间",
+        "紫色",
+        "confidence band",
+        "GROVER"
+      ],
+      "summary": "实点保留原始观测，平滑线提取非线性趋势，淡紫色带表示拟合均值的不确定度。",
+      "recipe": "基于模拟连续量做 LOESS，保留深紫散点、拟合曲线和逐点 95% 拟合均值置信带。",
+      "design": "不用双纵轴或阴影纹理。参考图有尺度变化处的断开；这个示例用统一线性轴，不人为断轴。",
+      "caution": "置信带不是单点预测范围。带宽会改变趋势；数据边缘或稀疏区的不确定度通常更大，不能从平滑线读因果。",
+      "source": {
+        "journal": "Nature Machine Intelligence",
+        "year": 2024,
+        "panel": "Fig. 2a",
+        "title": "DNA language model GROVER learns sequence context in the human genome",
+        "url": "https://www.nature.com/articles/s42256-024-00872-0#Fig2"
+      },
+      "paletteType": "categorical",
+      "family": "smooth-ci",
+      "paletteIds": [
+        "smooth-ci-default",
+        "smooth-ci-alt"
+      ]
+    },
+    {
+      "id": "pcc-scatter",
+      "title": "PCC 方形散点",
+      "en": "Square Pearson scatter",
+      "category": "关系",
+      "aliases": [
+        "PCC",
+        "Pearson",
+        "Pearson r",
+        "R2",
+        "R²",
+        "相关散点",
+        "方形坐标",
+        "一致性",
+        "相关性",
+        "prediction vs observed"
+      ],
+      "summary": "比较两种方法在同一批对象上的定量结果。",
+      "recipe": "从完整的成对数值计算 Pearson r（图内记为 PCC）。等单位时让 x/y 使用相同范围和刻度，绘图区四边有细框。",
+      "design": "在左上角留白，用深色文字标 PCC 和 n；参考斜线与拟合线有不同含义，避免都用粗实线。",
+      "caution": "PCC 反映线性相关，不能替代一致性或校准。若比较同单位测量，另看 Bland–Altman 偏差和一致性限。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2025,
+        "panel": "Fig. 4a,b",
+        "title": "Comparison of imaging based single-cell resolution spatial transcriptomics profiling platforms using formalin-fixed paraffin-embedded tumor samples",
+        "url": "https://www.nature.com/articles/s41467-025-63414-1#Fig4"
+      },
+      "paletteType": "categorical",
+      "family": "pcc-scatter",
+      "paletteIds": [
+        "pcc-scatter-default",
+        "pcc-scatter-alt"
+      ]
+    },
+    {
+      "id": "pcc-hexbin",
+      "title": "PCC 方形密度散点",
+      "en": "Square Pearson hexbin",
+      "category": "关系",
+      "aliases": [
+        "PCC",
+        "Pearson",
+        "hexbin",
+        "相关密度",
+        "密度散点",
+        "方形坐标",
+        "大样本",
+        "预测比较"
+      ],
+      "summary": "数千个观测点堆叠时，用六边形计数看清中心和稀疏区。",
+      "recipe": "用原始成对数值计算 PCC 和 n；六边形仅负责显示局部计数。保留共同范围、相同刻度和四边框。",
+      "design": "在左上只放两行文字，让色带图例独立于面板。先选统一分箱，再比较不同模型。",
+      "caution": "不要用格子中心替代原始观测计算 r。色标表示箱内记录数，不是置信度或相关程度。",
+      "source": {
+        "journal": "Cell Death & Disease",
+        "year": 2026,
+        "panel": "Fig. 2a,d",
+        "title": "Vitamin D receptor isoform VDRA suppresses hepatocellular tumorigenesis",
+        "url": "https://www.nature.com/articles/s41419-026-08792-0#Fig2"
+      },
+      "paletteType": "sequential",
+      "family": "pcc-hexbin",
+      "paletteIds": [
+        "pcc-hexbin-default",
+        "pcc-hexbin-alt"
+      ]
+    },
+    {
+      "id": "bland-altman",
+      "title": "Bland–Altman 一致性图",
+      "en": "Bland–Altman plot",
+      "category": "关系",
+      "aliases": [
+        "bland altman",
+        "BA plot",
+        "一致性",
+        "bias",
+        "方法比较",
+        "limits of agreement",
+        "loa"
+      ],
+      "summary": "检验两种同单位测量是否存在系统偏差，而不止看相关性。",
+      "recipe": "横轴为配对测量的均值，纵轴为两方法之差；画平均偏差及均值 ± 1.96 SD 的一致性限。",
+      "design": "中心线与上下限用不同线型，说明差值方向。参考论文使用相对偏差，本示例展示绝对差值。",
+      "caution": "一致性限不是均值的 95% CI。差值的方差随均值变化或有重复测量时，应选择匹配数据结构的分析。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2023,
+        "panel": "Fig. 3c,g",
+        "title": "Optimized testing strategy for the diagnosis of GAA-FGF14 ataxia",
+        "url": "https://www.nature.com/articles/s41598-023-36654-8#Fig3"
+      },
+      "paletteType": "categorical",
+      "family": "bland-altman",
+      "paletteIds": [
+        "bland-altman-default",
+        "bland-altman-alt"
+      ]
     }
   ],
   "palettes": [
@@ -1924,6 +2091,120 @@ window.ATLAS = {
       "colors": [
         "#168579",
         "#8944A6"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ci-ribbon-default",
+      "name": "置信带折线图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#677E8F",
+        "#513584"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ci-ribbon-alt",
+      "name": "置信带折线图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#2A7B74",
+        "#94476F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "smooth-ci-default",
+      "name": "平滑趋势与置信带 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#513584"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "smooth-ci-alt",
+      "name": "平滑趋势与置信带 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#23776E"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pcc-scatter-default",
+      "name": "PCC 方形散点 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#3B6A9F",
+        "#8A96A4"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pcc-scatter-alt",
+      "name": "PCC 方形散点 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#327E72",
+        "#9BA6AD"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "pcc-hexbin-default",
+      "name": "PCC 方形密度散点 · 默认配色",
+      "type": "sequential",
+      "colors": [
+        "#DBE7F1",
+        "#80A7C8",
+        "#356599",
+        "#203D6E"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "pcc-hexbin-alt",
+      "name": "PCC 方形密度散点 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#DCEDE8",
+        "#93C5B4",
+        "#368778",
+        "#215655"
+      ],
+      "url": "https://ggplot2.tidyverse.org/reference/scale_viridis.html",
+      "usage": "适用于从低到高、没有特殊中点的密度与数值。色卡为参考锚点。"
+    },
+    {
+      "id": "bland-altman-default",
+      "name": "Bland–Altman 一致性图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#354B73",
+        "#A1AEBE"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "bland-altman-alt",
+      "name": "Bland–Altman 一致性图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#195852",
+        "#98A8A1"
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "分组或方法对比。多组时辅以点形或线型。"
