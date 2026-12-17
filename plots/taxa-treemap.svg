@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='504.00pt' height='320.40pt' viewBox='0 0 504.00 320.40'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MDQuMDB8MC4wMHwzMjAuNDA='>
+    <rect x='0.00' y='0.00' width='504.00' height='320.40' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzMjAuNDA=)'>
+<rect x='0.00' y='0.00' width='504.00' height='320.40' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTIuOTV8NDkwLjA1fDUxLjEzfDI5Mi4zNQ=='>
+    <rect x='12.95' y='51.13' width='477.10' height='241.23' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTIuOTV8NDkwLjA1fDUxLjEzfDI5Mi4zNQ==)'>
+<rect x='12.95' y='51.13' width='477.10' height='241.23' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='12.95' y='136.20' width='213.74' height='156.15' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #376994;' />
+<rect x='12.95' y='84.51' width='213.74' height='51.69' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #376994;' />
+<rect x='12.95' y='51.13' width='213.74' height='33.38' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #376994;' />
+<rect x='226.69' y='157.29' width='159.35' height='135.06' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #91547F;' />
+<rect x='226.69' y='91.57' width='159.35' height='65.72' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #91547F;' />
+<rect x='226.69' y='51.13' width='159.35' height='40.44' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #91547F;' />
+<rect x='386.04' y='163.99' width='104.01' height='128.36' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C7866;' />
+<rect x='386.04' y='95.39' width='104.01' height='68.61' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C7866;' />
+<rect x='386.04' y='51.13' width='104.01' height='44.26' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C7866;' />
+<text x='119.82' y='211.80' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Bacteroides</text>
+<text x='119.82' y='223.89' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>29.0%</text>
+<text x='119.82' y='107.88' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Prevotella</text>
+<text x='119.82' y='119.97' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>9.6%</text>
+<text x='119.82' y='65.34' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Others A</text>
+<text x='119.82' y='77.43' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>6.2%</text>
+<text x='306.37' y='222.34' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Faecalibacterium</text>
+<text x='306.37' y='234.44' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>18.7%</text>
+<text x='306.37' y='121.95' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Roseburia</text>
+<text x='306.37' y='134.05' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>9.1%</text>
+<text x='306.37' y='68.87' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Others B</text>
+<text x='306.37' y='80.96' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>5.6%</text>
+<text x='438.05' y='225.69' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Bifidobacterium</text>
+<text x='438.05' y='237.79' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>11.6%</text>
+<text x='438.05' y='127.21' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Collinsella</text>
+<text x='438.05' y='139.30' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>6.2%</text>
+<text x='438.05' y='70.78' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>Others C</text>
+<text x='438.05' y='82.87' text-anchor='middle' style='font-size: 10.39px;fill: #FFFFFF; font-family: "Arial";'>4.0%</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHwzMjAuNDA=)'>
+<rect x='111.76' y='9.96' width='279.48' height='29.22' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='117.73' y='15.93' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='118.63' y='16.83' width='15.49' height='15.49' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #376994;' />
+<rect x='206.93' y='15.93' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='207.82' y='16.83' width='15.49' height='15.49' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #91547F;' />
+<rect x='285.42' y='15.93' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='286.31' y='16.83' width='15.49' height='15.49' style='stroke-width: 1.34; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #3C7866;' />
+<text x='140.98' y='28.25' style='font-size: 10.69px; font-family: "Arial";'>Bacteroidota</text>
+<text x='230.18' y='28.25' style='font-size: 10.69px; font-family: "Arial";'>Firmicutes</text>
+<text x='308.67' y='28.25' style='font-size: 10.69px; font-family: "Arial";'>Actinobacteriota</text>
+<text x='12.95' y='308.32' style='font-size: 10.19px;fill: #405066; font-family: "Arial";'>Area = share of 10,000 classified reads.</text>
+</g>
+</svg>
