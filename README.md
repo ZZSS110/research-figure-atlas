@@ -24,7 +24,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 ## 图形样式
 
-图库共 171 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
+图库共 175 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
 
 「算法评估」类包括 PR/ROC、校准、阈值扫描、配对基准、混淆矩阵和速度–性能权衡。图例数据全部模拟，不是论文的实际模型成绩。参见 [科研绘图 Skill](https://zzss110.github.io/research-figure-atlas/#skill)。
 
@@ -46,3 +46,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 ### 互作与基因调控
 
 主页的「互作与调控」快捷筛选可直接访问网络图。箭头方向、调控符号、无向共享和共表达关联有各自的图例；推断边不等于物理互作。新增例图使用模拟数据，可下载独立 R 脚本和双配色可编辑 SVG。
+
+### 专用 R 绘图包
+
+主页「专用绘图包」快捷筛选集中展示实际使用专用包生成的示例。每个示例的详情标出实际依赖。圆周点线图用 igraph 固定节点顺序，和弦图用 circlize 表示有权流量，分块热图用 ComplexHeatmap 做切片和注释，随机效应森林图用 metafor 拟合并绘制区间。安装命令在对应 R 脚本顶部；依赖需要先安装，示例本身无需联网下载输入数据。

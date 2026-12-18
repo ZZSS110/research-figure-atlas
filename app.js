@@ -302,6 +302,7 @@
     $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
     $("clear-search").hidden = search.value.length === 0;
     $("quick-cumulative").setAttribute("aria-pressed",String(["累积曲线","累计曲线"].includes(normalize(search.value))));
+    $("quick-r-package").setAttribute("aria-pressed",String(normalize(search.value) === "专用绘图包"));
     $("quick-network").setAttribute("aria-pressed",String(normalize(search.value) === "互作与调控"));
     $("quick-benchmark").setAttribute("aria-pressed",String(normalize(search.value) === "算法比较"));
     $("view-grouped").setAttribute("aria-pressed",String(grouped));
@@ -498,6 +499,7 @@
     desc.append(el("h3","","怎么用这张图"));
     note(desc,"适用",entry.summary);
     note(desc,"做法",entry.recipe);
+    if (Array.isArray(entry.rPackages) && entry.rPackages.length) note(desc,"脚本实际使用的 R 包",entry.rPackages.join(" · "));
     note(desc,"样式",entry.design);
     note(desc,"注意",entry.caution,"caution");
     side.append(desc);
@@ -658,6 +660,7 @@
     updateFamilyLabel(); persistView(); paintFilters(); paintGallery();
   }
   $("quick-cumulative").addEventListener("click",() => quickFilter(["累积曲线","累计曲线"]));
+  $("quick-r-package").addEventListener("click",() => quickFilter(["专用绘图包"]));
   $("quick-network").addEventListener("click",() => quickFilter(["互作与调控"]));
   $("quick-benchmark").addEventListener("click",() => quickFilter(["算法比较"]));
   familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});

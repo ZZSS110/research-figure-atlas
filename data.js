@@ -6123,6 +6123,204 @@ window.ATLAS = {
         "生信工具比较",
         "神经网络比较"
       ]
+    },
+    {
+      "id": "circular-node-interaction",
+      "title": "圆周点线互作网络",
+      "en": "Circular node-link interaction network",
+      "summary": "圆点是蛋白，颜色表示功能组，大小保持一致。",
+      "recipe": "igraph::graph_from_data_frame() 把边表变成无向图，layout_in_circle() 按功能组固定圆周顺序；plot.igraph() 直接画出图对象。",
+      "design": "圆点是蛋白，颜色表示功能组，大小保持一致；圆内细线表示互作，灰线和组内同色线分开。",
+      "caution": "顺序仅为了避免交叉，不代表基因组或物理距离；模拟边表示无向关系，不是激活或抑制。正经 PPI 数据需注明证据来源和阈值。",
+      "source": {
+        "journal": "Molecular Cancer",
+        "year": 2014,
+        "panel": "Fig. 5A",
+        "title": "Aberrant gene expression in mucosa adjacent to tumor reveals a molecular crosstalk in colon cancer",
+        "url": "https://molecular-cancer.biomedcentral.com/counter/pdf/10.1186/1476-4598-13-46#page=10",
+        "kind": "analogous"
+      },
+      "category": "关系",
+      "domains": [
+        "互作与基因调控",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "圆周排点",
+        "圆上点连线",
+        "圆图",
+        "PPI",
+        "圆形互作网络",
+        "circular network",
+        "点线互作",
+        "蛋白互作",
+        "igraph",
+        "互作与调控",
+        "svglite",
+        "专用绘图包",
+        "互作与调控"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "circular-node-interaction-default",
+        "circular-node-interaction-alt"
+      ],
+      "family": "circular-node-interaction",
+      "familyTitle": "圆周点线互作网络",
+      "familyPrimary": true,
+      "packages": [
+        "igraph",
+        "svglite"
+      ],
+      "rPackages": [
+        "igraph",
+        "svglite"
+      ]
+    },
+    {
+      "id": "weighted-interaction-chord",
+      "title": "加权互作和弦图",
+      "en": "Weighted interaction chord diagram",
+      "summary": "色带按发送组着色，接收组用中性色。",
+      "recipe": "把发送者 × 接收者的非负贡献写成矩阵，用 circlize::chordDiagram() 将权重映射为带宽；按行、列总和计算两侧扇区。",
+      "design": "色带按发送组着色，接收组用中性色；同一套权重比例绘制每条带。不同于圆周点线图，外圈扇区不是等大节点。",
+      "caution": "示例是模拟的通信权重，不是实测分子数。每条带在两端都占空间，不要把两侧扇区总和当作独立证据量。",
+      "source": {
+        "journal": "npj Systems Biology and Applications",
+        "year": 2025,
+        "panel": "Fig. 4A–C",
+        "title": "Mapping fusion-driven cell reprogramming through integrative single-cell computational frameworks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824289/pdf/#page=5",
+        "kind": "analogous"
+      },
+      "category": "关系",
+      "domains": [
+        "互作与基因调控",
+        "单细胞与空间组学"
+      ],
+      "aliases": [
+        "和弦图",
+        "弦图",
+        "circos",
+        "配体受体",
+        "weighted chord",
+        "细胞通讯",
+        "扇区",
+        "宽带",
+        "circlize",
+        "互作与调控",
+        "svglite",
+        "专用绘图包",
+        "互作与调控"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "weighted-interaction-chord-default",
+        "weighted-interaction-chord-alt"
+      ],
+      "family": "weighted-interaction-chord",
+      "familyTitle": "加权互作和弦图",
+      "familyPrimary": true,
+      "packages": [
+        "circlize",
+        "svglite"
+      ],
+      "rPackages": [
+        "circlize",
+        "svglite"
+      ]
+    },
+    {
+      "id": "heatmap-complex-split",
+      "title": "双向分块聚类热图",
+      "en": "Dual-split annotated heatmap",
+      "category": "矩阵",
+      "aliases": [
+        "ComplexHeatmap",
+        "circlize",
+        "分块热图",
+        "行切分",
+        "列切分",
+        "组内聚类",
+        "批次",
+        "表达矩阵",
+        "heatmap",
+        "heatmap annotation",
+        "svglite",
+        "专用绘图包"
+      ],
+      "summary": "按基因程序划分行、按样本条件划分列，分块内显示聚类树，上方标记批次。",
+      "recipe": "用 ComplexHeatmap::Heatmap 的 row_split 和 column_split 同时切分行列；HeatmapAnnotation 添加批次条，circlize::colorRamp2 将行 Z 分数映射到发散色阶。模拟数据可直接替换。",
+      "design": "行列切片明确标出归属；只在各分块内聚类，批次用单独的中性色图例，表达色阶固定为 −2 到 2。",
+      "caution": "分块是预设标签，不是聚类发现。逐行标准化不能比较基因绝对表达，低方差行也可能显得有规律。配色在 ±2 外饱和，聚类仍使用未截断的行 Z 分数。",
+      "source": {
+        "journal": "ComplexHeatmap 官方手册",
+        "year": "",
+        "panel": "章节 2.7.2",
+        "title": "Split by categorical variables",
+        "url": "https://jokergoo.github.io/ComplexHeatmap-reference/book/a-single-heatmap.html#split-by-categorical-variables",
+        "kind": "method"
+      },
+      "paletteType": "diverging",
+      "paletteIds": [
+        "heatmap-complex-split-default",
+        "heatmap-complex-split-alt"
+      ],
+      "family": "heatmap",
+      "familyTitle": "表达矩阵热图",
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ],
+      "rPackages": [
+        "ComplexHeatmap",
+        "circlize",
+        "svglite"
+      ]
+    },
+    {
+      "id": "forest-random-effects",
+      "title": "随机效应森林图：合并效应与预测区间",
+      "en": "Random-effects meta-analysis forest plot",
+      "category": "临床",
+      "aliases": [
+        "metafor",
+        "REML",
+        "Knapp-Hartung",
+        "Meta 分析",
+        "置信区间",
+        "预测区间",
+        "forest plot",
+        "svglite",
+        "专用绘图包"
+      ],
+      "summary": "区分各研究的置信区间、合并平均效应和新研究真实效应的预测区间。",
+      "recipe": "用 metafor::rma() 拟合模拟 log(HR) 与标准误，指定 REML 和 Knapp–Hartung；用 metafor::forest() 绘制各研究效应、合并菱形和预测区间。",
+      "design": "HR 在对数坐标上绘制，轴标签还原为 HR，无效线为 1；合并菱形和预测区间线分开标注。",
+      "caution": "预测区间不是合并均值的置信区间。研究数少时异质性估计和预测区间不稳定；本例为模拟数据。",
+      "source": {
+        "journal": "metafor 官方文档",
+        "panel": "forest.rma()",
+        "title": "Forest plots for rma objects",
+        "url": "https://wviechtb.github.io/metafor/reference/forest.rma.html",
+        "kind": "method"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "forest-random-effects-default",
+        "forest-random-effects-alt"
+      ],
+      "family": "forest",
+      "familyPrimary": false,
+      "domains": [
+        "临床与生存",
+        "通用统计与表达"
+      ],
+      "rPackages": [
+        "metafor",
+        "svglite"
+      ]
     }
   ],
   "palettes": [
@@ -10263,6 +10461,104 @@ window.ATLAS = {
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "circular-node-interaction-default",
+      "name": "圆周点线互作网络 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#316891",
+        "#BD6044",
+        "#5A846D"
+      ],
+      "url": "https://r.igraph.org/reference/layout_in_circle.html",
+      "usage": "彩色区分三个功能组；跨组关系用灰色。"
+    },
+    {
+      "id": "circular-node-interaction-alt",
+      "name": "圆周点线互作网络 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#715895",
+        "#16817C",
+        "#B26728"
+      ],
+      "url": "https://r.igraph.org/reference/layout_in_circle.html",
+      "usage": "彩色区分三个功能组；跨组关系用灰色。"
+    },
+    {
+      "id": "weighted-interaction-chord-default",
+      "name": "加权互作和弦图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#316891",
+        "#BD6044",
+        "#5A846D",
+        "#9BA8B6"
+      ],
+      "url": "https://jokergoo.github.io/circlize_book/book/the-chorddiagram-function.html",
+      "usage": "按发送组给色带着色；接收组的扇区用中性灰。"
+    },
+    {
+      "id": "weighted-interaction-chord-alt",
+      "name": "加权互作和弦图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#715895",
+        "#16817C",
+        "#B26728",
+        "#9BA8B6"
+      ],
+      "url": "https://jokergoo.github.io/circlize_book/book/the-chorddiagram-function.html",
+      "usage": "按发送组给色带着色；接收组的扇区用中性灰。"
+    },
+    {
+      "id": "heatmap-complex-split-default",
+      "name": "表达热图：双向分块 · 蓝红",
+      "type": "diverging",
+      "colors": [
+        "#245681",
+        "#F7F7F4",
+        "#A74232"
+      ],
+      "url": "https://jokergoo.github.io/ComplexHeatmap-reference/book/a-single-heatmap.html#colors",
+      "usage": "主色阶显示行内 Z 分数，零值用浅色，批次标签另设两种灰色。"
+    },
+    {
+      "id": "heatmap-complex-split-alt",
+      "name": "表达热图：双向分块 · 紫绿",
+      "type": "diverging",
+      "colors": [
+        "#166C66",
+        "#FAF9F3",
+        "#943C72"
+      ],
+      "url": "https://jokergoo.github.io/ComplexHeatmap-reference/book/a-single-heatmap.html#colors",
+      "usage": "主色阶显示行内 Z 分数，零值用浅色，批次标签另设两种灰色。"
+    },
+    {
+      "id": "forest-random-effects-default",
+      "name": "随机效应森林图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#215D79",
+        "#293543",
+        "#536272"
+      ],
+      "url": "https://wviechtb.github.io/metafor/reference/forest.rma.html",
+      "usage": "用形状区分研究点与合并菱形，用线型编码预测区间。"
+    },
+    {
+      "id": "forest-random-effects-alt",
+      "name": "随机效应森林图 · 备选配色",
+      "type": "categorical",
+      "colors": [
+        "#785693",
+        "#293543",
+        "#536272"
+      ],
+      "url": "https://wviechtb.github.io/metafor/reference/forest.rma.html",
+      "usage": "用形状区分研究点与合并菱形，用线型编码预测区间。"
     }
   ],
   "domainGroups": [
