@@ -15,7 +15,7 @@
     if (!families.has(group)) families.set(group, []);
     families.get(group).push(e);
   }
-  const state = {category:"全部", domain:"all", family:"all", viewMode:"grouped", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeBlob:null, codeRequest:0};
+  const state = {category:"全部", domain:"all", family:"all", viewMode:"grouped", favoritesOnly:false, selected:null, variant:0, returnFocus:null, codeRequest:0};
   const codeCache = new Map();
   const dialog = $("detail");
   const search = $("search");
@@ -585,14 +585,12 @@
   }
   async function syncCode(entry,variant,code,codeCopy,sourceDownload) {
     const request = ++state.codeRequest;
-    if (state.codeBlob) URL.revokeObjectURL(state.codeBlob);
-    state.codeBlob = null;
     codeCopy.disabled = true;
-    sourceDownload.href = pathFor(entry,variant,"r","R");
+    const url = pathFor(entry,variant,"r","R");
+    sourceDownload.href = url;
     sourceDownload.download = entry.id + (variant ? "-alt" : "") + ".R";
     code.textContent = "正在读取 R 脚本…";
     try {
-      const url = pathFor(entry,0,"r","R");
       if (!codeCache.has(url)) {
         const resp = await fetch(url);
         if (!resp.ok) throw new Error("Script not available");
@@ -601,23 +599,8 @@
         codeCache.set(url,script);
       }
       if (request !== state.codeRequest) return;
-      let src = codeCache.get(url);
-      if (variant) {
-        const variantLine = /^(\s*variant\s*<-\s*)["']default["']/m;
-        if (variantLine.test(src)) src = src.replace(variantLine,'$1"alt"');
-        else {
-          const alt = await fetch(pathFor(entry,1,"r","R"));
-          if (!alt.ok) throw new Error("Alternate script not available");
-          src = await alt.text();
-        }
-      }
-      if (request !== state.codeRequest) return;
-      code.textContent = src;
+      code.textContent = codeCache.get(url);
       codeCopy.disabled = false;
-      if (variant) {
-        state.codeBlob = URL.createObjectURL(new Blob([src],{type:"text/plain;charset=utf-8"}));
-        sourceDownload.href = state.codeBlob;
-      }
     } catch {
       if (request === state.codeRequest) code.textContent = "无法内联预览，请下载 R 脚本，或在 HTTP(S) 页面打开本站。";
     }
@@ -638,8 +621,7 @@
     restoreFocus();
     state.selected = null;
     ++state.codeRequest;
-    if (state.codeBlob) URL.revokeObjectURL(state.codeBlob);
-    state.codeBlob = null;
+
     route();
   });
   $("close-detail").addEventListener("click",() => dialog.close());
