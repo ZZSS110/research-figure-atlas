@@ -3072,8 +3072,8 @@ window.ATLAS = {
     },
     {
       "id": "expression-beeswarm",
-      "title": "表达蜂群图",
-      "en": "Expression beeswarm",
+      "title": "表达分箱点堆图",
+      "en": "Binned expression dot plot",
       "category": "分布",
       "aliases": [
         "beeswarm",
@@ -3083,9 +3083,9 @@ window.ATLAS = {
         "原始点"
       ],
       "summary": "保留分组表达的每个观测值，同时减少覆盖。",
-      "recipe": "在不改变纵向数值的前提下横向排布模拟点。",
+      "recipe": "旧版 geom_dotplot() 按表达值分箱（binwidth 0.20），再堆叠各组点；点的垂直位置是分箱坐标。",
       "design": "点数适中时使用；各组共用数值尺度。",
-      "caution": "横向偏移只用于显示，不是另一项测量。",
+      "caution": "每点对应一个观测，但 y 位置不是原始精确数值。需保留原始 y 值时使用重绘的蜂群图。",
       "paletteType": "categorical",
       "family": "boxplot",
       "source": {
@@ -6321,6 +6321,369 @@ window.ATLAS = {
         "metafor",
         "svglite"
       ]
+    },
+    {
+      "id": "volcano-repel",
+      "title": "重点基因标注火山图",
+      "en": "Volcano with repelled gene labels",
+      "category": "差异",
+      "aliases": [
+        "ggrepel",
+        "repel",
+        "排斥标签",
+        "基因标注",
+        "火山土",
+        "差异表达",
+        "DEG",
+        "RNA-seq",
+        "fold change",
+        "log2FC",
+        "FDR",
+        "ggplot2",
+        "svglite",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "在同一组火山图上读出两侧证据最强的基因，不必从点云中反查。",
+      "recipe": "在原有 1,600 个模拟基因中先做全体 BH 校正；通过双阈值后，上调和下调各按校正 P 值取最小的三个，以 ggrepel 标注。",
+      "design": "标签分别向左、向右引出，保持阈值与色标不变；减淡背景，不改变任何基因坐标。",
+      "caution": "标注是预先声明的排名规则，不表示基因具有最高生物学重要性。真实项目可改为预设关注名单。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2021,
+        "panel": "Fig. 2a",
+        "title": "Programmable human histone phosphorylation",
+        "url": "https://www.nature.com/articles/s41467-021-21188-2.pdf#page=4"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "volcano-repel-default",
+        "volcano-repel-alt"
+      ],
+      "family": "volcano",
+      "familyTitle": "差异信号：火山图",
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ],
+      "rPackages": [
+        "ggplot2",
+        "ggrepel",
+        "svglite"
+      ],
+      "redrawOf": "volcano"
+    },
+    {
+      "id": "ridgeline-quantiles",
+      "title": "带四分位标记的山脊密度图",
+      "en": "Ridgelines with quartile markers",
+      "category": "分布",
+      "aliases": [
+        "ggridges",
+        "IQR",
+        "median",
+        "四分位",
+        "山脊线",
+        "ridgeline",
+        "ridge plot",
+        "joyplot",
+        "山峦",
+        "分组密度",
+        "ggplot2",
+        "svglite",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "比较不同阶段的分布形状，同时用短横线读出每组中间一半观测值的范围。",
+      "recipe": "沿用原有 4 × 350 个观测和相同核密度（带宽 0.34、网格与高度缩放相同），用 ggridges 绘制，再添加原始观测的中位数和四分位距。",
+      "design": "在每条山脊基线放一条 Q1–Q3 线与中位点，既保留峰形，也能对齐各阶段的位置。",
+      "caution": "四分位距描述样本分布，不是中位数的置信区间。山脊高度使用共享缩放，不表示样本量。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2023,
+        "panel": "Fig. 4",
+        "title": "Independent rediploidization masks shared whole genome duplication",
+        "url": "https://www.nature.com/articles/s41467-023-38714-z.pdf#page=7"
+      },
+      "paletteType": "categorical",
+      "family": "density",
+      "paletteIds": [
+        "ridgeline-quantiles-default",
+        "ridgeline-quantiles-alt"
+      ],
+      "familyTitle": "核密度分布",
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ],
+      "rPackages": [
+        "ggplot2",
+        "ggridges",
+        "svglite"
+      ],
+      "redrawOf": "ridgeline"
+    },
+    {
+      "id": "expression-exact-swarm",
+      "title": "保留原始数值的表达蜂群图",
+      "en": "Exact-value expression beeswarm",
+      "category": "分布",
+      "aliases": [
+        "ggbeeswarm",
+        "未分箱",
+        "beeswarm scatter",
+        "精确纵坐标",
+        "beeswarm",
+        "蜂群",
+        "expression",
+        "防重叠",
+        "原始点",
+        "ggplot2",
+        "svglite",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "看清每个样本的原始表达值，尤其适合比较窄峰和离群点。",
+      "recipe": "沿用原图的三组 44、51、49 个模拟观测。用 ggbeeswarm 横向避让，不像旧版点堆图按 0.20 分箱；数值轴保持原值。",
+      "design": "在组名下方标样本数，空心轮廓把密集的点分开；深色短横线是组中位数。",
+      "caution": "蜂群横向宽度不是取样密度估计。此例为独立分组，没有受试者配对或显著性检验。",
+      "paletteType": "categorical",
+      "family": "boxplot",
+      "source": {
+        "journal": "Communications Biology",
+        "year": 2021,
+        "panel": "Fig. 5a",
+        "title": "Elevating CDCA3 levels in non-small cell lung cancer enhances sensitivity to platinum-based chemotherapy",
+        "url": "https://www.nature.com/articles/s42003-021-02136-8#Fig5"
+      },
+      "paletteIds": [
+        "expression-exact-swarm-default",
+        "expression-exact-swarm-alt"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "遗传与基因表达"
+      ],
+      "familyPrimary": false,
+      "rPackages": [
+        "ggplot2",
+        "ggbeeswarm",
+        "svglite"
+      ],
+      "familyTitle": "分组分布与统计摘要",
+      "redrawOf": "expression-beeswarm"
+    },
+    {
+      "id": "isoform-alluvial-ggalluvial",
+      "title": "转录本组成：固定顺序流带",
+      "en": "Isoform shares with labelled alluvia",
+      "category": "单细胞",
+      "aliases": [
+        "alluvial",
+        "Sankey",
+        "isoform",
+        "转录本流图",
+        "组成流图",
+        "剪接",
+        "百分比分层",
+        "异构体组成",
+        "流带对照",
+        "ggalluvial",
+        "ggplot2",
+        "scales",
+        "systemfonts",
+        "svglite",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "三种条件沿用同一组模拟计数，固定异构体的颜色和上下顺序，直接在条内读出各自占比。",
+      "recipe": "ggalluvial::geom_alluvium() 计算同一异构体的带状位置，geom_stratum() 叠上实色分层；每列先按自己的计数总和归一化。",
+      "design": "以深色块标出观测位置，柔和色带只连接相同异构体，条件下方注明分母。",
+      "caution": "连线不表示同一分子转化或迁移。结果是描述性比例，不能从这些总数推断个体间变异；显示的百分比经四舍五入。",
+      "paletteType": "categorical",
+      "family": "isoform-alluvial",
+      "source": {
+        "journal": "ggalluvial 官方文档",
+        "year": "",
+        "panel": "geom_alluvium()",
+        "title": "Alluvia across strata",
+        "url": "https://corybrunson.github.io/ggalluvial/reference/geom_alluvium.html",
+        "kind": "method"
+      },
+      "paletteIds": [
+        "isoform-alluvial-ggalluvial-default",
+        "isoform-alluvial-ggalluvial-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
+      ],
+      "familyPrimary": false,
+      "rPackages": [
+        "ggalluvial",
+        "ggplot2",
+        "scales",
+        "systemfonts",
+        "svglite"
+      ],
+      "redrawOf": "isoform-alluvial",
+      "compareDataset": "simulated-isoform-alluvial-counts-v1"
+    },
+    {
+      "id": "transcript-ggtranscript",
+      "title": "转录本结构：全长与外显子放大",
+      "en": "Transcript models with an exon detail",
+      "summary": "同一组模拟转录本，上图看全长，下图放大 3.05–3.75 kb，分清 A 与 C 的外显子左边界，以及 B 的外显子跳跃。",
+      "recipe": "ggtranscript::geom_intron() 为有方向的内含子绘线，geom_range() 用不同高度叠加外显子和 CDS；coord_cartesian() 在不重写坐标的情况下截取细节。",
+      "design": "全长图以低饱和底色框定下图窗口；两图内部都保留线性的真实间距。编码区用饱和色，其他外显子用浅色和细框。",
+      "caution": "上下两图倍率不同，不要比较跨图的物理长度。这里的坐标是模拟位点相对坐标，链为正向，不是真实基因注释。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2022,
+        "panel": "Fig. 1 / method",
+        "title": "ggtranscript: an R package for the visualization and interpretation of transcript isoforms using ggplot2",
+        "url": "https://doi.org/10.1093/bioinformatics/btac409",
+        "kind": "method"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "isoform",
+        "transcript structure",
+        "exon",
+        "GTF",
+        "ggtranscript",
+        "转录本",
+        "异构体",
+        "外显子",
+        "基因结构",
+        "转录本外显子局部放大",
+        "局部放大图",
+        "内含子",
+        "geom_range",
+        "geom_intron",
+        "ggplot2",
+        "systemfonts",
+        "svglite",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "transcript-ggtranscript-default",
+        "transcript-ggtranscript-alt"
+      ],
+      "family": "transcript-genomic",
+      "familyTitle": "转录本结构与位点标注",
+      "compareDataset": "simulated-transcript-models-v1",
+      "familyPrimary": false,
+      "rPackages": [
+        "ggtranscript",
+        "ggplot2",
+        "systemfonts",
+        "svglite"
+      ],
+      "redrawOf": "transcript-genomic"
+    },
+    {
+      "id": "paired-effect-patchwork",
+      "title": "配对前后与均差置信区间",
+      "en": "Paired observations and mean difference",
+      "category": "差异",
+      "aliases": [
+        "paired t-test",
+        "配对检验",
+        "差值CI",
+        "patchwork",
+        "paired CI",
+        "ggplot2",
+        "svglite",
+        "systemfonts",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "同时看同一个体的配对变化，以及平均差有多大、估计有多准。",
+      "recipe": "沿用旧版 18 对模拟观测。按样本 ID 合并，使用双侧配对 t 检验与成对均差 95% CI；用 patchwork 把原始配对和差值合成一图。",
+      "design": "左边是浅线连接的原始数据；右边的半透明点是个体差值，菱形和线表示均差及其 95% CI，虚线是零效应。",
+      "caution": "t 区间针对平均差、不是单个样本的变化范围；检查配对差分布和独立性，不要对技术重复当独立生物样本。",
+      "source": {
+        "journal": "Physiological Reports",
+        "year": 2020,
+        "panel": "Fig. 2a–d",
+        "title": "A pilot study assessing reliability and age-related differences in coherence during walking",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7048377/pdf/#page=8",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "paired-effect-patchwork-default",
+        "paired-effect-patchwork-alt"
+      ],
+      "family": "paired-before-after",
+      "familyPrimary": false,
+      "rPackages": [
+        "patchwork",
+        "ggplot2",
+        "svglite",
+        "systemfonts"
+      ],
+      "domains": [
+        "遗传与基因表达",
+        "通用统计与表达"
+      ],
+      "redrawOf": "paired-before-after"
+    },
+    {
+      "id": "upset-complex",
+      "title": "UpSet 交集图：独立矩阵与集合总量",
+      "en": "UpSet with distinct intersections and set sizes",
+      "category": "集合",
+      "aliases": [
+        "ComplexUpset",
+        "UpSet",
+        "交集",
+        "集合",
+        "精确交集",
+        "ggplot2",
+        "patchwork",
+        "svglite",
+        "systemfonts",
+        "重绘对照",
+        "专用绘图包"
+      ],
+      "summary": "把每组集合总量、各精确交集与成员关系放在共享对齐的三块画布里。",
+      "recipe": "沿用旧图同一组模拟集合成员表；用 ComplexUpset::upset(mode='distinct') 计算排他交集，并显示每个集合的总量。",
+      "design": "上方柱图计交集，左侧横条计集合总量，底部矩阵用相连实点标出参与集合；矩阵不借用负数计数轴。",
+      "caution": "每列只统计恰好属于这些标记集合的元素；与包含额外集合的 inclusive intersection 不同。示例显示全部 10 个非空交集。",
+      "source": {
+        "journal": "ComplexUpset 作者文档",
+        "panel": "UpSet examples",
+        "title": "ComplexUpset examples",
+        "url": "https://krassowski.github.io/complex-upset/articles/Examples_R.html",
+        "kind": "method"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "upset-complex-default",
+        "upset-complex-alt"
+      ],
+      "family": "upset",
+      "familyPrimary": false,
+      "rPackages": [
+        "ComplexUpset",
+        "ggplot2",
+        "patchwork",
+        "svglite",
+        "systemfonts"
+      ],
+      "domains": [
+        "通用统计与表达",
+        "测序与基因组"
+      ],
+      "redrawOf": "upset"
     }
   ],
   "palettes": [
@@ -10559,6 +10922,172 @@ window.ATLAS = {
       ],
       "url": "https://wviechtb.github.io/metafor/reference/forest.rma.html",
       "usage": "用形状区分研究点与合并菱形，用线型编码预测区间。"
+    },
+    {
+      "id": "volcano-repel-default",
+      "name": "重点基因标注火山图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#BAC2CD",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "区分不同组别，必要时辅以点形、线型或标签。"
+    },
+    {
+      "id": "volcano-repel-alt",
+      "name": "重点基因标注火山图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#167E79",
+        "#BDC5CE",
+        "#A2386F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "区分不同组别，必要时辅以点形、线型或标签。"
+    },
+    {
+      "id": "ridgeline-quantiles-default",
+      "name": "带四分位标记的山脊密度图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#168579",
+        "#E9A23B",
+        "#D95342"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "ridgeline-quantiles-alt",
+      "name": "带四分位标记的山脊密度图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#67489B",
+        "#2F86B3",
+        "#49A89A",
+        "#CE7530"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "expression-exact-swarm-default",
+      "name": "保留原始数值的表达蜂群图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95342",
+        "#168579"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "expression-exact-swarm-alt",
+      "name": "保留原始数值的表达蜂群图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#69509A",
+        "#CA7B31",
+        "#328FB3"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "分组或方法对比。多组时辅以点形或线型。"
+    },
+    {
+      "id": "isoform-alluvial-ggalluvial-default",
+      "name": "转录本组成：固定顺序流带 · 蓝赭绿",
+      "type": "categorical",
+      "colors": [
+        "#315B76",
+        "#A74B33",
+        "#386B61"
+      ],
+      "url": "https://corybrunson.github.io/ggalluvial/reference/geom_alluvium.html",
+      "usage": "以深色块标出观测位置，柔和色带只连接相同异构体，条件下方注明分母。"
+    },
+    {
+      "id": "isoform-alluvial-ggalluvial-alt",
+      "name": "转录本组成：固定顺序流带 · 紫棕蓝",
+      "type": "categorical",
+      "colors": [
+        "#584981",
+        "#8F5527",
+        "#286784"
+      ],
+      "url": "https://corybrunson.github.io/ggalluvial/reference/geom_alluvium.html",
+      "usage": "以深色块标出观测位置，柔和色带只连接相同异构体，条件下方注明分母。"
+    },
+    {
+      "id": "transcript-ggtranscript-default",
+      "name": "转录本结构：全长与外显子放大 · 青蓝与沙色",
+      "type": "categorical",
+      "colors": [
+        "#24677A",
+        "#CBD7DF",
+        "#F6EACE"
+      ],
+      "url": "https://dzhang32.github.io/ggtranscript/reference/geom_range.html",
+      "usage": "全长图以低饱和底色框定下图窗口；两图内部都保留线性的真实间距。编码区用饱和色，其他外显子用浅色和细框。"
+    },
+    {
+      "id": "transcript-ggtranscript-alt",
+      "name": "转录本结构：全长与外显子放大 · 紫灰与浅绿",
+      "type": "categorical",
+      "colors": [
+        "#69518B",
+        "#DCCFE0",
+        "#E7EFE5"
+      ],
+      "url": "https://dzhang32.github.io/ggtranscript/reference/geom_range.html",
+      "usage": "全长图以低饱和底色框定下图窗口；两图内部都保留线性的真实间距。编码区用饱和色，其他外显子用浅色和细框。"
+    },
+    {
+      "id": "paired-effect-patchwork-default",
+      "name": "配对差值 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#D95A45"
+      ],
+      "url": "https://patchwork.data-imaginist.com/",
+      "usage": "与旧版同一前后配色，差值复用 After 色。"
+    },
+    {
+      "id": "paired-effect-patchwork-alt",
+      "name": "配对差值 · 备选配色",
+      "type": "categorical",
+      "colors": [
+        "#18786E",
+        "#A23C70"
+      ],
+      "url": "https://patchwork.data-imaginist.com/",
+      "usage": "与旧版同一前后配色，差值复用 After 色。"
+    },
+    {
+      "id": "upset-complex-default",
+      "name": "UpSet 专用重绘 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#4167B1",
+        "#213C6C"
+      ],
+      "url": "https://krassowski.github.io/complex-upset/articles/Examples_R.html",
+      "usage": "沿用原版蓝色，用独立宽条区分集合总量。"
+    },
+    {
+      "id": "upset-complex-alt",
+      "name": "UpSet 专用重绘 · 备选配色",
+      "type": "categorical",
+      "colors": [
+        "#168579",
+        "#195852"
+      ],
+      "url": "https://krassowski.github.io/complex-upset/articles/Examples_R.html",
+      "usage": "沿用原版青色，用独立宽条区分集合总量。"
     }
   ],
   "domainGroups": [

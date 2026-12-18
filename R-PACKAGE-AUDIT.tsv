@@ -1,0 +1,176 @@
+ID	图名	类别	脚本静态依赖	审核结论	候选包	改进点	文档	重绘条目
+volcano	火山图	差异	ggplot2, svglite, systemfonts	已发布同数据重绘	ggrepel	拥挤标签避让，保留原 BH 校正与双阈值。	https://slowkow.com/ggrepel/reference/geom_text_repel.html	volcano-repel
+heatmap	聚类热图	矩阵	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+density-scatter	密度散点图	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+histogram	直方图	分布	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+density	核密度图	分布	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+radar	雷达图	多维	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pca	PCA 散点图	多维	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+boxplot	箱线叠点图	分布	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+violin	小提琴图	分布	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+dotplot	富集气泡图	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ma	MA 图	差异	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+umap	UMAP 分群图	多维	ggplot2, svglite, systemfonts, uwot	暂保留		无明确理由仅为换包而改图。		
+ecdf	经验累积分布图	分布	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ridgeline	山脊密度图	分布	ggplot2, svglite, systemfonts	已发布同数据重绘	ggridges	统一密度摆放，显式固定带宽和分位线定义。	https://wilkelab.org/ggridges/articles/introduction.html	ridgeline-quantiles
+raincloud	雨云图	分布	ggplot2, svglite, systemfonts	候选	ggdist	密度、原始点与区间分层，标注区间的统计对象。	https://mjskay.github.io/ggdist/reference/stat_halfeye.html	
+hexbin	六边形分箱	关系	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+correlation	相关矩阵	矩阵	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+dendrogram	层次聚类树	多维	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+kmer-logo	序列 Logo	序列	ggplot2, ggseqlogo, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+upset	UpSet 交集图	集合	ggplot2, svglite, systemfonts	已发布同数据重绘	ComplexUpset	独立交集柱/点阵/集合总量图；继续用精确交集。	https://krassowski.github.io/complex-upset/articles/Examples_R.html	upset-complex
+survival	Kaplan–Meier 曲线	临床	ggplot2, scales, survival, svglite, systemfonts	候选	ggsurvfit	保留删失与 CI，补齐与曲线共刻度的在险人数。	https://www.danieldsjoberg.com/ggsurvfit/reference/add_risktable.html	
+forest	森林图	临床	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+volcano-facet	分面火山图	差异	ggplot2, svglite, systemfonts	候选	ggrepel	分面保持共同轴，重点标签单独避让。	https://slowkow.com/ggrepel/reference/geom_text_repel.html	
+heatmap-block	带分组条的热图	矩阵	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+histogram-step	阶梯直方图	分布	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+density-facet	分面核密度图	分布	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+density-contours	等高线密度散点图	关系	MASS, ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+precision-recall	PR 曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+roc	ROC 曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+calibration	校准曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+threshold-sweep	阈值扫描	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+benchmark-paired	配对模型基准	算法评估	ggplot2, svglite, systemfonts	候选	patchwork	展示同一数据集的方法差，独立标注不确定性。	https://patchwork.data-imaginist.com/	
+confusion-matrix	混淆矩阵	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+speed-accuracy	速度与性能权衡	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ci-ribbon	置信带折线图	趋势	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+smooth-ci	平滑趋势与置信带	趋势	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pcc-scatter	PCC 方形散点	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pcc-hexbin	PCC 方形密度散点	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+bland-altman	Bland–Altman 一致性图	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+manhattan	曼哈顿图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+qq-plot	GWAS Q–Q 图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+coverage-track	测序覆盖度轨道	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+sashimi	Sashimi 剪接图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+gsea	GSEA 运行富集曲线	通路	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+current-trace	纳米孔电流轨迹	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+stoichiometry	修饰比例定量对照	测序	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+atactss	ATAC TSS 富集	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+feature-umap	单基因 Feature UMAP	单细胞	ggplot2, svglite, systemfonts, uwot	暂保留		无明确理由仅为换包而改图。		
+stacked-composition	细胞组成堆积图	单细胞	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+rarefaction	稀释曲线	生态	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ecology-ordination	PCoA 群落排序	生态	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+isoform-alluvial	转录本组成流图	单细胞	ggplot2, scales, svglite, systemfonts	已发布同数据重绘	ggalluvial	固定异构体顺序，标明阶段百分比；丝带非分子追踪。	https://corybrunson.github.io/ggalluvial/articles/ggalluvial.html	isoform-alluvial-ggalluvial
+read-nx	读长累积 Nx 曲线	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+venn-two	双集合 Venn 图	集合	ggplot2, svglite, systemfonts	候选	ggVennDiagram	根据成员列表计算交集；不把圆面积读成数量。	https://gaospecial.github.io/ggVennDiagram/	
+venn-three	三集合 Venn 图	集合	ggplot2, svglite, systemfonts	候选	ggVennDiagram	根据成员列表计算交集；不把圆面积读成数量。	https://gaospecial.github.io/ggVennDiagram/	
+pie-composition	饼图	组成	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+donut-composition	环形图	组成	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+composition-bar	横向比例条形图	组成	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+lollipop-variants	蛋白变异棒棒糖图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+cumulative-incidence	竞争风险累积发生曲线	临床	ggplot2, scales, svglite, systemfonts	候选	ggsurvfit	统一时间刻度并展示风险集；继续保留竞争风险估计。	https://www.danieldsjoberg.com/ggsurvfit/reference/ggcuminc.html	
+waterfall-mutations	OncoPrint 变异矩阵	基因组	ggplot2, svglite, systemfonts	候选	ComplexHeatmap	用 oncoPrint 表达复合突变，独立标注未覆盖。	https://jokergoo.github.io/ComplexHeatmap-reference/book/oncoprint.html	
+paired-before-after	配对前后图	关系	ggplot2, svglite, systemfonts	已发布同数据重绘	patchwork	原始配对和均差 CI 并列；按 ID 对齐。	https://patchwork.data-imaginist.com/	paired-effect-patchwork
+abundance-rank	秩–丰度曲线	生态	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+radial-phylogeny	径向聚类树	生态	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+regional-gwas	区域关联图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+chromosome-ideogram	染色体示意图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+motif-pcc-facets	按基序分面的 PCC	关系	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+splice-psi	外显子纳入率 PSI	基因组	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+read-quality-length	读长–读段质量图	测序	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+cumulative-yield	累积测序产量	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pore-occupancy	孔道状态堆积面积图	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+perbase-quality	逐位置质量分位带	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+gene-body-profile	标准化基因体覆盖图	测序	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+regional-ld	区域 LD 三角图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+bedmethyl-track	位点修饰比例轨道	测序	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+titration-dose	已知混合比例定量图	测序	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+cell-dot-matrix	单细胞标记基因点矩阵	单细胞	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+spatial-expression	空间表达点位图	单细胞	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+spatial-domains	空间分区图	单细胞	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pseudotime-trajectory	伪时间轨迹图	单细胞	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pseudotime-heatmap	伪时间表达热图	单细胞	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+velocity-field	细胞速度场示意	单细胞	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+barcode-knee	条形码 UMI 膝点图	单细胞	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+composition-ternary	三元组成图	组成	ggplot2, svglite, systemfonts	候选	ggtern	用三元坐标轴；检查三项总和和零分母。	https://cran.r-project.org/package=ggtern	
+pca-biplot	带变量载荷的 PCA 双标图	多维	ggplot2, svglite, systemfonts	候选	ggrepel	保留 PCA 和载荷尺度，只优化文字避让。	https://slowkow.com/ggrepel/reference/geom_text_repel.html	
+taxa-treemap	分类群组成矩形树图	生态	ggplot2, svglite, systemfonts	候选	treemapify	把相同门的属分组，面积保持丰度比例，小格不硬塞标签。	https://wilkox.org/treemapify/	
+interaction-network	共现网络图	生态	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+expression-beeswarm	表达分箱点堆图	分布	ggplot2, svglite, systemfonts	已发布同数据重绘	ggbeeswarm	保留每个观测的 y 值，横向避让而非分箱。	https://github.com/eclarke/ggbeeswarm	expression-exact-swarm
+response-waterfall	个体响应瀑布图	临床	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+clinical-swimmer	随访泳道图	临床	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+response-spider	个体随访轨迹图	临床	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ligand-dose-response	剂量–响应曲线	趋势	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+plate-qc	微孔板质控热图	实验质控	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pr-by-coverage	按覆盖分层的 PR 曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+decision-curve	决策净获益曲线	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+residual-diagnostic	残差–拟合值诊断图	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+split-diagram	分组训练–验证–测试图	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+feature-coefficients	特征系数与区间	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+variant-circos	环形区段与连线图	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+kmer-position-bubble	位置–k-mer 气泡图	测序	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+discoveries-cumulative	修饰位点发现累积曲线	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nelson-aalen	Nelson–Aalen 累积风险	临床	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+competing-stacked-cif	竞争风险堆叠累积发生率	临床	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+cumulative-coverage	覆盖均匀度累积份额图	基因组	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+det-curve	检测误差权衡曲线（DET）	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+runtime-memory	运行时间–峰值内存	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+ablation-effect	消融实验配对差值	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+threshold-metrics	阈值–性能与保留率	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+learning-epoch	训练–验证学习曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+depth-concordance	降采样一致性与可调用位点	基因组	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+error-rate-ecdf	每条读段错误率 ECDF	分布	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+batch-robustness	按留出批次比较性能	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+species-area	物种–面积关系图	生态	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+growth-curves	重复生长曲线	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+frap-recovery	FRAP 荧光恢复曲线	成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+qpcr-amplification	qPCR 扩增曲线	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+fluorescence-aligned	事件对齐荧光轨迹	成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+enzyme-kinetics	米氏酶动力学	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+flow-quadrant	流式四象限门控	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+flow-overlays	流式荧光分布叠图	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+emsa-densitometry	凝胶泳道峰面积图	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+colony-count	菌落空间计数图	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+inhibition-zone	区域直径测量示意	实验	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+microscopy-line-profile	显微双通道线剖面	成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+spike-raster	神经放电栅格图	神经与成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+peri-stimulus-hist	刺激对齐放电直方图（PSTH）	神经与成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+segmentation-overlay	成像分割轮廓叠图	神经与成像	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pedigree	家系关系图	遗传学	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+segregation-ratio	孟德尔分离比对照图	遗传学	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+segregation-distortion	标记传递比例偏离图	遗传学	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+site-species-accumulation	按样点的物种累积曲线	生态演化	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+isotopic-niche	稳定同位素生态位图	生态演化	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+phylo-tip-trait	系统树与末端性状并排图	生态演化	ggplot2, svglite, systemfonts	候选	ggtree	以 tip ID 对齐性状轨；给性状独立刻度。	https://yulab-smu.top/treedata-book/chapter7.html	
+haplotype-network	单倍型差异网络	生态演化	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+pressure-volume-loop	心室压力–容积环	生理节律	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+circadian-actogram	双日昼夜活动图	生理节律	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+caller-tp-fp	变异检测真阳性–假阳性	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+mapper-identity-recall	比对一致性与定位召回	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+alignment-identity-coverage	比对一致性–查询覆盖率	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+variant-errors-context	按基因组区域拆分变异误差	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+benchmark-metric-tile	多指标工具对比矩阵	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+de-power-size	差异分析检出率与样本量	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+tool-failures-stratum	按覆盖层拆分工具失败	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+motif-ap-benchmark	按基序比较 AP 与阳性基线	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-data-efficiency	神经网络样本效率	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-seed-stability	随机种子波动与配对排名	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-paired-bootstrap	同一测试集的配对自举差值	算法评估	ggplot2, svglite, systemfonts	候选	ggdist	用 geom_pointinterval 显示事先计算的配对区间，不二次估计。	https://mjskay.github.io/ggdist/reference/geom_pointinterval.html	
+nn-cross-domain-matrix	跨域迁移性能矩阵	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-noise-robustness	神经网络的输入扰动鲁棒性	算法评估	ggplot2, scales, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-compute-frontier	算力–准确度与帕累托前沿	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-architecture-factorial	神经网络模块交互对比	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+nn-loss-scaling	神经网络规模扩展曲线	算法评估	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+transcript-genomic	转录本结构图：真实坐标	基因组	ggplot2, svglite, systemfonts	已发布同数据重绘	ggtranscript	专用外显子、内含子与剪接标注；保留原 locus-relative bp 解释。	https://dzhang32.github.io/ggtranscript/articles/ggtranscript.html	transcript-ggtranscript
+transcript-compressed	转录本结构图：压缩内含子	基因组	ggplot2, svglite, systemfonts	候选	ggtranscript	统一压缩规则，不能将压缩后的间距解释为真实 bp。	https://dzhang32.github.io/ggtranscript/reference/shorten_gaps.html	
+transcript-modification-overlay	转录本结构图：叠加修饰位点	基因组	ggplot2, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+network-tf-signed	有符号的转录因子调控网络	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+network-cell-communication	细胞间通信网络：同尺度双条件	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+network-complex-overlap	蛋白复合体共享亚基网络	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+network-coexpression-tom	基因共表达网络：拓扑重叠矩阵	矩阵	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+transcript-half-zoom	镜像半外显子与局部放大图	基因组	base R / 手写 SVG	候选	ggtranscript / ggforce	用半轨和可解释的局部放大；不要假称真实基因组绝对坐标。	https://dzhang32.github.io/ggtranscript/articles/ggtranscript.html	
+isoform-domain-usage	异构体结构域与使用率联合图	基因组	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+cotranscriptional-shape	共转录 SHAPE 反应性三角热图	实验	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+mutate-map-matrix	突变–探测响应矩阵	实验	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+rna-evidence-arcs	RNA 配对预测与实验证据双弧图	实验	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+metatranscript-tested-sites	转录本分区修饰位点比例图	基因组	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+metajunction-tested-sites	剪接点两侧的修饰位点比例	基因组	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+rank-probability	自助重采样名次概率图	多维	base R / 手写 SVG	候选	challengeR	从同一病例×方法的真实输入重算排名 bootstrap；现有矩阵是模拟展示。	https://github.com/wiesenfa/challengeR#4-perform-bootstrapping	
+rank-sensitivity	排名规则敏感性图	关系	base R / 手写 SVG	候选	challengeR	从分数表真实计算不同规则的名次；比较时固定缺失和并列策略。	https://github.com/wiesenfa/challengeR	
+group-pooled-agreement	分组与合并预测一致性散点图	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+input-window-ablation	输入窗口长度消融图	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+ablation-interaction	两组件消融交互图	关系	base R / 手写 SVG	暂保留		无明确理由仅为换包而改图。		
+circular-node-interaction	圆周点线互作网络	关系	igraph, pkg, svglite	暂保留		无明确理由仅为换包而改图。		
+weighted-interaction-chord	加权互作和弦图	关系	circlize, pkg, svglite	暂保留		无明确理由仅为换包而改图。		
+heatmap-complex-split	双向分块聚类热图	矩阵	ComplexHeatmap, circlize, svglite, systemfonts	暂保留		无明确理由仅为换包而改图。		
+forest-random-effects	随机效应森林图：合并效应与预测区间	临床	metafor, svglite	暂保留		无明确理由仅为换包而改图。		
