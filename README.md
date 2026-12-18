@@ -24,7 +24,7 @@ install.packages(c("ggplot2", "svglite", "systemfonts"))
 
 ## 图形样式
 
-图库共 182 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
+图库共 185 个示例，原版与同图型变体可在详情互跳。图形以 [Nature 的制图指南](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/) 为风格参考；最终投稿请按目标期刊复核尺幅与字号。
 
 「算法评估」类包括 PR/ROC、校准、阈值扫描、配对基准、混淆矩阵和速度–性能权衡。图例数据全部模拟，不是论文的实际模型成绩。参见 [科研绘图 Skill](https://zzss110.github.io/research-figure-atlas/#skill)。
 

@@ -6684,6 +6684,148 @@ window.ATLAS = {
         "测序与基因组"
       ],
       "redrawOf": "upset"
+    },
+    {
+      "id": "histogram-outline",
+      "title": "细黑边直方图",
+      "en": "Black-outline histogram",
+      "category": "分布",
+      "aliases": [
+        "读长",
+        "read length",
+        "分箱",
+        "binwidth",
+        "frequency",
+        "黑边",
+        "描边",
+        "黑线边框",
+        "black outline",
+        "重绘对照"
+      ],
+      "summary": "快速检查读长或覆盖度的主体范围、偏斜和长尾。",
+      "recipe": "将连续量按等宽区间分箱，每根柱子表示该区间的记录数。 在 geom_histogram() 中用 colour 设定边线，fill 设定填充；不改变分箱。",
+      "design": "保留 160 nt 箱宽、中位数标线与计数。相邻箱仍然相接；细黑线只标出箱边界。",
+      "caution": "箱宽会改变峰形；多组必须共用分箱。比较样本量差异较大的组时注意频数与比例的区别。",
+      "source": {
+        "journal": "The Pharmacogenomics Journal",
+        "year": 2022,
+        "panel": "Fig. 1",
+        "title": "Application of long-read sequencing",
+        "url": "https://www.nature.com/articles/s41397-021-00259-z.pdf#page=2"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "histogram-default",
+        "histogram-alt"
+      ],
+      "family": "histogram",
+      "familyTitle": "分箱频数分布",
+      "familyPrimary": false,
+      "domains": [
+        "通用统计与表达"
+      ],
+      "redrawOf": "histogram",
+      "rPackages": [
+        "ggplot2",
+        "svglite",
+        "systemfonts"
+      ]
+    },
+    {
+      "id": "composition-bar-outline",
+      "title": "细黑边横向比例条形图",
+      "en": "Black-outline horizontal share bars",
+      "category": "组成",
+      "aliases": [
+        "horizontal bar",
+        "占比条形",
+        "百分比",
+        "组成比较",
+        "bar chart",
+        "构成",
+        "黑边",
+        "描边",
+        "黑线边框",
+        "black outline",
+        "重绘对照"
+      ],
+      "summary": "用共享基线和长度比较同一总体的各类占比。",
+      "recipe": "与饼图和环形图使用同一组计数，计算各类占比后按大小排序。 在 geom_col() 中分别设置 colour 和 fill。",
+      "design": "保留共享零基线和百分比。给每根横条加细黑边，浅色填充也能看清轮廓。",
+      "caution": "必须交代分母。不能拿分母不同的百分比当绝对数量比较。",
+      "paletteType": "categorical",
+      "family": "pie-composition",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2016,
+        "panel": "Fig. 3c",
+        "title": "DNA hydroxymethylation controls cardiomyocyte gene expression in development and hypertrophy",
+        "url": "https://www.nature.com/articles/ncomms12418#Fig3"
+      },
+      "paletteIds": [
+        "composition-bar-default",
+        "composition-bar-alt"
+      ],
+      "familyTitle": "单组构成的三种画法",
+      "familyPrimary": false,
+      "compareDataset": "single-sample-composition-demo",
+      "domains": [
+        "通用统计与表达"
+      ],
+      "redrawOf": "composition-bar",
+      "rPackages": [
+        "ggplot2",
+        "svglite",
+        "systemfonts",
+        "scales"
+      ]
+    },
+    {
+      "id": "stacked-composition-outline",
+      "title": "细黑边细胞组成堆积图",
+      "en": "Black-outline stacked cell composition",
+      "category": "单细胞",
+      "aliases": [
+        "stacked bar",
+        "cell composition",
+        "细胞比例",
+        "100%堆积",
+        "nuclei",
+        "组成",
+        "黑边",
+        "描边",
+        "黑线边框",
+        "black outline",
+        "重绘对照"
+      ],
+      "summary": "展示每个样本中各类细胞所占比例。",
+      "recipe": "每个柱为一个样本，按该样本总纳入细胞数归一至 100%，保留组别和分母说明。 在 geom_col() 中分别设置 colour 和 fill。",
+      "design": "保留分组、样本分母与百分比。用更细的黑线分隔堆积色块，避免压住较薄的色块。",
+      "caution": "细胞不是独立生物学重复；组成数据变化也可能来自捕获和质控偏差。",
+      "paletteType": "categorical",
+      "family": "stacked-composition",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2024,
+        "panel": "Fig. 1f",
+        "title": "Single-cell transcriptomics in MI identify Slc25a4 as a new modulator of mitochondrial malfunction and apoptosis-associated cardiomyocyte subcluster",
+        "url": "https://www.nature.com/articles/s41598-024-59975-8#Fig1"
+      },
+      "paletteIds": [
+        "stacked-composition-default",
+        "stacked-composition-alt"
+      ],
+      "domains": [
+        "单细胞与空间组学"
+      ],
+      "familyPrimary": false,
+      "redrawOf": "stacked-composition",
+      "rPackages": [
+        "ggplot2",
+        "svglite",
+        "systemfonts",
+        "scales"
+      ]
     }
   ],
   "palettes": [
