@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="394" viewBox="0 0 660 394" role="img">
+<title>Signed transcriptional regulation</title>
+<rect width="660" height="394" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="28.00" y="35.00" text-anchor="start" font-size="22" font-weight="bold" fill="#243546">Signed gene regulation</text>
+<text x="28.00" y="59.00" text-anchor="start" font-size="14" font-weight="normal" fill="#516374">Separate the transcription factor, target and direction of effect.</text>
+<text x="164.00" y="85.00" text-anchor="middle" font-size="14" font-weight="bold" fill="#516374">Regulators</text>
+<text x="452.00" y="85.00" text-anchor="middle" font-size="14" font-weight="bold" fill="#516374">Targets</text>
+<line x1="202.00" y1="120.00" x2="404.00" y2="109.00" stroke="#5065A3" stroke-width="3.03" />
+<polygon points="404.00,109.00 395.24,113.68 394.78,105.30" fill="#5065A3" stroke="none"/>
+<line x1="202.00" y1="120.00" x2="404.00" y2="160.00" stroke="#AA5724" stroke-width="2.13" />
+<line x1="402.83" y1="165.89" x2="405.17" y2="154.11" stroke="#AA5724" stroke-width="2.70" />
+<line x1="202.00" y1="192.00" x2="404.00" y2="172.00" stroke="#5065A3" stroke-width="3.32" />
+<polygon points="404.00,172.00 395.46,177.07 394.63,168.71" fill="#5065A3" stroke="none"/>
+<line x1="202.00" y1="192.00" x2="404.00" y2="217.00" stroke="#667785" stroke-width="1.94" stroke-dasharray="5 5"/>
+<line x1="202.00" y1="264.00" x2="404.00" y2="229.00" stroke="#AA5724" stroke-width="2.73" />
+<line x1="405.02" y1="234.91" x2="402.98" y2="223.09" stroke="#AA5724" stroke-width="2.70" />
+<line x1="202.00" y1="264.00" x2="404.00" y2="280.00" stroke="#5065A3" stroke-width="2.30" />
+<polygon points="404.00,280.00 394.70,283.48 395.36,275.10" fill="#5065A3" stroke="none"/>
+<polygon points="125.00,120.00 164.00,98.00 203.00,120.00 164.00,142.00" fill="#EDF1F5" stroke="#8193A1"/>
+<text x="164.00" y="124.00" text-anchor="middle" font-size="13" font-weight="bold" fill="#243546">TF-A</text>
+<polygon points="125.00,192.00 164.00,170.00 203.00,192.00 164.00,214.00" fill="#EDF1F5" stroke="#8193A1"/>
+<text x="164.00" y="196.00" text-anchor="middle" font-size="13" font-weight="bold" fill="#243546">TF-B</text>
+<polygon points="125.00,264.00 164.00,242.00 203.00,264.00 164.00,286.00" fill="#EDF1F5" stroke="#8193A1"/>
+<text x="164.00" y="268.00" text-anchor="middle" font-size="13" font-weight="bold" fill="#243546">TF-C</text>
+<rect x="409.00" y="95.00" width="86.00" height="28.00" rx="14.00" fill="white" stroke="#8797A3" stroke-width="1.00"/>
+<text x="452.00" y="114.00" text-anchor="middle" font-size="14" font-weight="normal" fill="#243546">Gene 1</text>
+<rect x="409.00" y="152.00" width="86.00" height="28.00" rx="14.00" fill="white" stroke="#8797A3" stroke-width="1.00"/>
+<text x="452.00" y="171.00" text-anchor="middle" font-size="14" font-weight="normal" fill="#243546">Gene 2</text>
+<rect x="409.00" y="209.00" width="86.00" height="28.00" rx="14.00" fill="white" stroke="#8797A3" stroke-width="1.00"/>
+<text x="452.00" y="228.00" text-anchor="middle" font-size="14" font-weight="normal" fill="#243546">Gene 3</text>
+<rect x="409.00" y="266.00" width="86.00" height="28.00" rx="14.00" fill="white" stroke="#8797A3" stroke-width="1.00"/>
+<text x="452.00" y="285.00" text-anchor="middle" font-size="14" font-weight="normal" fill="#243546">Gene 4</text>
+<line x1="53.00" y1="326.00" x2="86.00" y2="326.00" stroke="#5065A3" stroke-width="2.00" />
+<polygon points="86.00,326.00 77.00,330.20 77.00,321.80" fill="#5065A3" stroke="none"/>
+<text x="96.00" y="331.00" text-anchor="start" font-size="14" font-weight="normal" fill="#243546">Activation</text>
+<line x1="240.00" y1="326.00" x2="273.00" y2="326.00" stroke="#AA5724" stroke-width="2.00" />
+<line x1="273.00" y1="332.00" x2="273.00" y2="320.00" stroke="#AA5724" stroke-width="2.70" />
+<text x="283.00" y="331.00" text-anchor="start" font-size="14" font-weight="normal" fill="#243546">Repression</text>
+<line x1="426.00" y1="326.00" x2="459.00" y2="326.00" stroke="#667785" stroke-width="2.00" stroke-dasharray="5 5"/>
+<text x="469.00" y="331.00" text-anchor="start" font-size="14" font-weight="normal" fill="#243546">Sign unknown</text>
+<line x1="28.00" y1="350.00" x2="632.00" y2="350.00" stroke="#D7DFE5" stroke-width="1.00" />
+<text x="28.00" y="373.00" text-anchor="start" font-size="13" font-weight="normal" fill="#516374">Simulated network  |  Line width: inferred strength, not binding evidence.</text>
+</g>
+</svg>

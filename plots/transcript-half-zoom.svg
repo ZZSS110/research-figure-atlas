@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" role="img">
+<rect x="0.00" y="0.00" width="680.00" height="370.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+<text x="25.00" y="30.00" text-anchor="start" font-family="Arial" font-size="20" fill="#243241" font-weight="bold" transform="rotate(0.0 25.00 30.00)">Mirrored exon tracks</text>
+<text x="25.00" y="51.00" text-anchor="start" font-family="Arial" font-size="13" fill="#506070" font-weight="normal" transform="rotate(0.0 25.00 51.00)">Half tracks share a genomic axis; the boxed interval is expanded below.</text>
+<rect x="95.00" y="68.00" width="12.00" height="9.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<text x="113.00" y="78.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 113.00 78.00)">Upper: isoform A</text>
+<rect x="295.00" y="68.00" width="12.00" height="9.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="313.00" y="78.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 313.00 78.00)">Lower: isoform B</text>
+<line x1="90.00" y1="126.00" x2="640.00" y2="126.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<rect x="90.00" y="111.00" width="71.74" height="14.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="290.87" y="111.00" width="81.30" height="14.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="525.22" y="111.00" width="95.65" height="14.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="90.00" y="127.00" width="71.74" height="14.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<rect x="307.61" y="127.00" width="64.57" height="14.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<rect x="525.22" y="127.00" width="95.65" height="14.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="25.00" y="130.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 25.00 130.00)">Locus</text>
+<line x1="90.00" y1="151.00" x2="640.00" y2="151.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<line x1="90.00" y1="151.00" x2="90.00" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="90.00" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 90.00 170.00)">100</text>
+<line x1="185.65" y1="151.00" x2="185.65" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="185.65" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 185.65 170.00)">300</text>
+<line x1="281.30" y1="151.00" x2="281.30" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="281.30" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 281.30 170.00)">500</text>
+<line x1="376.96" y1="151.00" x2="376.96" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="376.96" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 376.96 170.00)">700</text>
+<line x1="472.61" y1="151.00" x2="472.61" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="472.61" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 472.61 170.00)">900</text>
+<line x1="568.26" y1="151.00" x2="568.26" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="568.26" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 568.26 170.00)">1100</text>
+<line x1="640.00" y1="151.00" x2="640.00" y2="155.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="640.00" y="170.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 640.00 170.00)">1250</text>
+<text x="365.00" y="190.00" text-anchor="middle" font-family="Arial" font-size="13" fill="#243241" font-weight="normal" transform="rotate(0.0 365.00 190.00)">Locus position (bp)</text>
+<rect x="281.30" y="105.00" width="95.65" height="42.00" fill="none" stroke="#75609A" stroke-width="1.50"/>
+<line x1="90.00" y1="255.00" x2="640.00" y2="255.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<rect x="145.00" y="240.00" width="467.50" height="14.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="241.25" y="256.00" width="371.25" height="14.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="25.00" y="259.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 25.00 259.00)">Detail</text>
+<line x1="90.00" y1="280.00" x2="640.00" y2="280.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<line x1="90.00" y1="280.00" x2="90.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="90.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 90.00 299.00)">500</text>
+<line x1="145.00" y1="280.00" x2="145.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="145.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 145.00 299.00)">520</text>
+<line x1="200.00" y1="280.00" x2="200.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="200.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 200.00 299.00)">540</text>
+<line x1="255.00" y1="280.00" x2="255.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="255.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 255.00 299.00)">560</text>
+<line x1="310.00" y1="280.00" x2="310.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="310.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 310.00 299.00)">580</text>
+<line x1="365.00" y1="280.00" x2="365.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="365.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 365.00 299.00)">600</text>
+<line x1="420.00" y1="280.00" x2="420.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="420.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 420.00 299.00)">620</text>
+<line x1="475.00" y1="280.00" x2="475.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="475.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 475.00 299.00)">640</text>
+<line x1="530.00" y1="280.00" x2="530.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="530.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 530.00 299.00)">660</text>
+<line x1="585.00" y1="280.00" x2="585.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="585.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 585.00 299.00)">680</text>
+<line x1="640.00" y1="280.00" x2="640.00" y2="284.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="640.00" y="299.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 640.00 299.00)">700</text>
+<text x="365.00" y="319.00" text-anchor="middle" font-family="Arial" font-size="13" fill="#243241" font-weight="normal" transform="rotate(0.0 365.00 319.00)">Zoomed locus position (bp)</text>
+<line x1="145.00" y1="227.00" x2="241.25" y2="227.00" stroke="#75609A" stroke-width="1.80" stroke-dasharray="none"/>
+<text x="193.12" y="221.00" text-anchor="middle" font-family="Arial" font-size="12" fill="#75609A" font-weight="normal" transform="rotate(0.0 193.12 221.00)">35 bp</text>
+<text x="25.00" y="356.00" text-anchor="start" font-family="Arial" font-size="11" fill="#667380" font-weight="normal" transform="rotate(0.0 25.00 356.00)">Simulated data  |  Design example</text>
+</svg>

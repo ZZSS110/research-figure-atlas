@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440"><rect width="720" height="440" fill="white"/>
+<text x="62.00" y="43.00" font-family="Arial, Helvetica, sans-serif" font-size="21.00" text-anchor="start" fill="#182230" font-weight="bold">Two-component ablation interaction</text>
+<text x="62.00" y="66.00" font-family="Arial, Helvetica, sans-serif" font-size="12.00" text-anchor="start" fill="#526174" font-weight="normal">Simulated | Four configurations evaluated on shared rows</text>
+<line x1="180.00" y1="332.00" x2="470.00" y2="332.00" stroke="#e1e6ee" stroke-width="1.00" stroke-dasharray=""/>
+<text x="164.00" y="336.00" font-family="Arial, Helvetica, sans-serif" font-size="12.00" text-anchor="end" fill="#182230" font-weight="normal">0.69</text>
+<line x1="180.00" y1="271.00" x2="470.00" y2="271.00" stroke="#e1e6ee" stroke-width="1.00" stroke-dasharray=""/>
+<text x="164.00" y="275.00" font-family="Arial, Helvetica, sans-serif" font-size="12.00" text-anchor="end" fill="#182230" font-weight="normal">0.71</text>
+<line x1="180.00" y1="210.00" x2="470.00" y2="210.00" stroke="#e1e6ee" stroke-width="1.00" stroke-dasharray=""/>
+<text x="164.00" y="214.00" font-family="Arial, Helvetica, sans-serif" font-size="12.00" text-anchor="end" fill="#182230" font-weight="normal">0.73</text>
+<line x1="180.00" y1="149.00" x2="470.00" y2="149.00" stroke="#e1e6ee" stroke-width="1.00" stroke-dasharray=""/>
+<text x="164.00" y="153.00" font-family="Arial, Helvetica, sans-serif" font-size="12.00" text-anchor="end" fill="#182230" font-weight="normal">0.75</text>
+<line x1="180.00" y1="140.00" x2="180.00" y2="332.00" stroke="#596574" stroke-width="1.00" stroke-dasharray=""/>
+<line x1="180.00" y1="332.00" x2="470.00" y2="332.00" stroke="#596574" stroke-width="1.00" stroke-dasharray=""/>
+<line x1="180.00" y1="301.50" x2="470.00" y2="179.50" stroke="#246189" stroke-width="3.00" stroke-dasharray=""/>
+<circle cx="180.00" cy="301.50" r="5.00" fill="#246189" opacity="1.00"/>
+<circle cx="470.00" cy="179.50" r="5.00" fill="#246189" opacity="1.00"/>
+<text x="486.00" y="183.50" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="start" fill="#246189" font-weight="normal">Without B: +0.040</text>
+<line x1="180.00" y1="210.00" x2="470.00" y2="240.50" stroke="#8E4F79" stroke-width="3.00" stroke-dasharray=""/>
+<circle cx="180.00" cy="210.00" r="5.00" fill="#8E4F79" opacity="1.00"/>
+<circle cx="470.00" cy="240.50" r="5.00" fill="#8E4F79" opacity="1.00"/>
+<text x="486.00" y="244.50" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="start" fill="#8E4F79" font-weight="normal">With B: -0.010</text>
+<text x="130.00" y="125.00" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="start" fill="#182230" font-weight="normal">AP</text>
+<text x="180.00" y="359.00" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="middle" fill="#182230" font-weight="normal">Without A</text>
+<text x="470.00" y="359.00" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="middle" fill="#182230" font-weight="normal">With A</text>
+<text x="325.00" y="395.00" font-family="Arial, Helvetica, sans-serif" font-size="13.00" text-anchor="middle" fill="#182230" font-weight="normal">Interaction on the AP scale: -0.050</text>
+</svg>

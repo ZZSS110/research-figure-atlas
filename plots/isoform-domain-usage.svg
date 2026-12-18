@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" role="img">
+<rect x="0.00" y="0.00" width="680.00" height="370.00" fill="#FFFFFF" stroke="none" stroke-width="1.00"/>
+<text x="25.00" y="30.00" text-anchor="start" font-family="Arial" font-size="20" fill="#243241" font-weight="bold" transform="rotate(0.0 25.00 30.00)">Isoform structure and usage</text>
+<text x="25.00" y="51.00" text-anchor="start" font-family="Arial" font-size="13" fill="#506070" font-weight="normal" transform="rotate(0.0 25.00 51.00)">Aligned exon models and annotated domain segments beside condition-specific usage.</text>
+<rect x="96.00" y="70.00" width="12.00" height="9.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<text x="114.00" y="80.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 114.00 80.00)">Annotated domain</text>
+<rect x="350.00" y="70.00" width="12.00" height="9.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="368.00" y="80.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 368.00 80.00)">Condition 1</text>
+<rect x="501.00" y="70.00" width="12.00" height="9.00" fill="#75609A" stroke="none" stroke-width="1.00"/>
+<text x="519.00" y="80.00" text-anchor="start" font-family="Arial" font-size="12" fill="#243241" font-weight="normal" transform="rotate(0.0 519.00 80.00)">Condition 2</text>
+<text x="96.00" y="117.00" text-anchor="start" font-family="Arial" font-size="15" fill="#243241" font-weight="bold" transform="rotate(0.0 96.00 117.00)">Transcript model</text>
+<text x="455.00" y="117.00" text-anchor="start" font-family="Arial" font-size="15" fill="#243241" font-weight="bold" transform="rotate(0.0 455.00 117.00)">Within-gene usage</text>
+<text x="25.00" y="169.00" text-anchor="start" font-family="Arial" font-size="13" fill="#243241" font-weight="normal" transform="rotate(0.0 25.00 169.00)">Isoform A</text>
+<line x1="96.00" y1="165.00" x2="397.00" y2="165.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<rect x="96.00" y="157.00" width="65.84" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="231.01" y="157.00" width="60.86" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="344.44" y="157.00" width="52.56" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="231.01" y="157.00" width="47.03" height="16.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="152.00" width="145.00" height="8.00" fill="#E9EDF1" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="152.00" width="104.40" height="8.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="608.00" y="159.00" text-anchor="start" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 608.00 159.00)">72%</text>
+<rect x="455.00" y="168.00" width="145.00" height="8.00" fill="#E9EDF1" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="168.00" width="36.25" height="8.00" fill="#75609A" stroke="none" stroke-width="1.00"/>
+<text x="608.00" y="175.00" text-anchor="start" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 608.00 175.00)">25%</text>
+<text x="25.00" y="248.00" text-anchor="start" font-family="Arial" font-size="13" fill="#243241" font-weight="normal" transform="rotate(0.0 25.00 248.00)">Isoform B</text>
+<line x1="96.00" y1="244.00" x2="397.00" y2="244.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<rect x="96.00" y="236.00" width="65.84" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="253.14" y="236.00" width="38.73" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="344.44" y="236.00" width="52.56" height="16.00" fill="#8895A2" stroke="none" stroke-width="1.00"/>
+<rect x="253.14" y="236.00" width="24.90" height="16.00" fill="#305D81" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="231.00" width="145.00" height="8.00" fill="#E9EDF1" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="231.00" width="40.60" height="8.00" fill="#AE5845" stroke="none" stroke-width="1.00"/>
+<text x="608.00" y="238.00" text-anchor="start" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 608.00 238.00)">28%</text>
+<rect x="455.00" y="247.00" width="145.00" height="8.00" fill="#E9EDF1" stroke="none" stroke-width="1.00"/>
+<rect x="455.00" y="247.00" width="108.75" height="8.00" fill="#75609A" stroke="none" stroke-width="1.00"/>
+<text x="608.00" y="254.00" text-anchor="start" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 608.00 254.00)">75%</text>
+<line x1="96.00" y1="274.00" x2="397.00" y2="274.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<line x1="96.00" y1="274.00" x2="96.00" y2="278.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="96.00" y="293.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 96.00 293.00)">1</text>
+<line x1="178.44" y1="274.00" x2="178.44" y2="278.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="178.44" y="293.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 178.44 293.00)">150</text>
+<line x1="261.44" y1="274.00" x2="261.44" y2="278.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="261.44" y="293.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 261.44 293.00)">300</text>
+<line x1="344.44" y1="274.00" x2="344.44" y2="278.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="344.44" y="293.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 344.44 293.00)">450</text>
+<line x1="397.00" y1="274.00" x2="397.00" y2="278.00" stroke="#677583" stroke-width="1.00" stroke-dasharray="none"/>
+<text x="397.00" y="293.00" text-anchor="middle" font-family="Arial" font-size="11" fill="#243241" font-weight="normal" transform="rotate(0.0 397.00 293.00)">545</text>
+<text x="246.50" y="313.00" text-anchor="middle" font-family="Arial" font-size="13" fill="#243241" font-weight="normal" transform="rotate(0.0 246.50 313.00)">Locus position (bp)</text>
+<text x="25.00" y="356.00" text-anchor="start" font-family="Arial" font-size="11" fill="#667380" font-weight="normal" transform="rotate(0.0 25.00 356.00)">Simulated data  |  Design example</text>
+</svg>
