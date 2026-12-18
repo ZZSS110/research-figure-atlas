@@ -5450,14 +5450,14 @@ window.ATLAS = {
       "summary": "用同一个基因组位点对齐不同异构体，展示已获得的修饰比例与可调用 reads。",
       "recipe": "用 ggtranscript 底图叠加 ggplot2 点和标签；涉及 RNA-seq 覆盖、BAM 或多个基因组区间时，也可用 Gviz 的 GeneRegionTrack 与 plotTracks。示例用 ggplot2 + svglite。",
       "design": "所有 isoform 共用坐标；只突出目标位点，标修饰比例和可调用 n。未测量标 Not quantified，不画成 0%。",
-      "caution": "同一基因组位置在不同成熟转录本的序列上下文可不同。先核对参考版本、链和剪接后序列，再比较同口径可调用 reads；这张图使用模拟数值。",
+      "caution": "同一基因组位置在不同成熟转录本的序列上下文可不同。先核对参考版本、链和剪接后序列，再比较同口径可调用 reads；这张图使用模拟数值。 论文中的 ANKRD10 为独立实测示例，这里的数字与结构均为模拟，不是论文数据。",
       "source": {
-        "journal": "Bioconductor",
-        "year": 2026,
-        "panel": "GeneRegionTrack and plotTracks",
-        "title": "Gviz: Plotting data and annotation information along genomic coordinates",
-        "url": "https://www.bioconductor.org/packages/Gviz",
-        "kind": "method"
+        "journal": "Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 1F",
+        "title": "R2Dtool: integration and visualization of isoform-resolved RNA features",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338438/figure/btae495-F1/",
+        "kind": "analogous"
       },
       "category": "基因组",
       "domains": [
@@ -5473,7 +5473,9 @@ window.ATLAS = {
         "转录本",
         "异构体",
         "外显子",
-        "基因结构"
+        "基因结构",
+        "ANKRD10",
+        "R2Dtool"
       ],
       "paletteType": "categorical",
       "paletteIds": [
@@ -5482,6 +5484,645 @@ window.ATLAS = {
       ],
       "family": "transcript-genomic",
       "familyTitle": "转录本结构与位点标注"
+    },
+    {
+      "id": "network-tf-signed",
+      "title": "有符号的转录因子调控网络",
+      "en": "Signed transcriptional regulation",
+      "summary": "预测哪一个转录因子调控哪些基因，以及激活、抑制或方向未定。",
+      "recipe": "从 regulator、target、sign 和 weight 的边表生成分层图。生产数据可用 igraph + ggraph；模板用 base R 生成可编辑 SVG。",
+      "design": "菱形表示 TF，圆角框表示靶基因；箭头、T 端和虚线分别表示激活、抑制、符号未定。",
+      "caution": "转录组模型推断的符号不是实验验证，表达相关不能直接赋予方向；没有推断机制时不要写成直接结合。",
+      "source": {
+        "journal": "BMC Systems Biology",
+        "year": 2013,
+        "panel": "Fig. 2",
+        "title": "Network component analysis provides quantitative insights on an Arabidopsis transcription factor-gene regulatory network",
+        "url": "https://link.springer.com/article/10.1186/1752-0509-7-126/figures/2",
+        "kind": "analogous"
+      },
+      "category": "关系",
+      "domains": [
+        "遗传与基因表达",
+        "互作与基因调控"
+      ],
+      "aliases": [
+        "GRN",
+        "gene regulatory network",
+        "TF",
+        "target",
+        "转录因子",
+        "调控网络",
+        "靶基因",
+        "互作",
+        "互作与调控网络",
+        "interaction network",
+        "互作与调控"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "network-tf-signed-default",
+        "network-tf-signed-alt"
+      ],
+      "family": "network-tf-signed",
+      "familyTitle": "有符号的转录因子调控网络",
+      "familyPrimary": true
+    },
+    {
+      "id": "network-cell-communication",
+      "title": "细胞间通信网络：同尺度双条件",
+      "en": "Ligand-receptor communication across conditions",
+      "summary": "固定发送与接收细胞的位置，对照两种条件下同一条信号通路的推断通信强度。",
+      "recipe": "整理 condition、sender、receiver、weight；固定两面板坐标与边宽换算。CellChat 可用于实际数据推断，模板用 base R 绘制模拟通路。",
+      "design": "发送者与接收者分列，箭头显示方向；两面板用同一映射及图例，便于横向比较。",
+      "caution": "配体和受体表达结合先验得到的分数不是实际接触或分子流量；比较时需统一细胞类型、通路和处理方式。",
+      "source": {
+        "journal": "Nature Communications",
+        "year": 2021,
+        "panel": "Fig. 5e,h",
+        "title": "Inference and analysis of cell-cell communication using CellChat",
+        "url": "https://www.nature.com/articles/s41467-021-21246-9/figures/5",
+        "kind": "analogous"
+      },
+      "category": "关系",
+      "domains": [
+        "单细胞与空间组学",
+        "互作与基因调控"
+      ],
+      "aliases": [
+        "CellChat",
+        "通讯",
+        "通信",
+        "配体",
+        "受体",
+        "互作",
+        "ligand",
+        "receptor",
+        "细胞互作",
+        "互作与调控网络",
+        "interaction network",
+        "互作与调控"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "network-cell-communication-default",
+        "network-cell-communication-alt"
+      ],
+      "family": "network-cell-communication",
+      "familyTitle": "细胞间通信网络：同尺度双条件",
+      "familyPrimary": true
+    },
+    {
+      "id": "network-complex-overlap",
+      "title": "蛋白复合体共享亚基网络",
+      "en": "Shared-subunit network of protein complexes",
+      "summary": "把蛋白复合体作为节点，从成员清单计算共享亚基，识别复合体之间的联系。",
+      "recipe": "输入 complex、subunit 的成员表；用交集计数或二分图投影建无向边。模板用 base R，节点面积正比于复合体成员数。",
+      "design": "小网络旁边列成员清单；线宽区分共享数量，所有边无向。",
+      "caution": "这是复合体间的成员重叠，不是蛋白–蛋白直接结合。绝对重叠数受复合体大小影响；换成 Jaccard 时必须换图例。",
+      "source": {
+        "journal": "Nature",
+        "year": 2002,
+        "panel": "Fig. 4",
+        "title": "Functional organization of the yeast proteome by systematic analysis of protein complexes",
+        "url": "https://www.nature.com/articles/415141a/figures/4",
+        "kind": "analogous"
+      },
+      "category": "关系",
+      "domains": [
+        "分子与生化实验",
+        "互作与基因调控"
+      ],
+      "aliases": [
+        "蛋白质",
+        "互作",
+        "复合体",
+        "shared subunit",
+        "PPI",
+        "complex",
+        "成员投影",
+        "互作与调控网络",
+        "interaction network",
+        "互作与调控"
+      ],
+      "paletteType": "categorical",
+      "paletteIds": [
+        "network-complex-overlap-default",
+        "network-complex-overlap-alt"
+      ],
+      "family": "network-complex-overlap",
+      "familyTitle": "蛋白复合体共享亚基网络",
+      "familyPrimary": true
+    },
+    {
+      "id": "network-coexpression-tom",
+      "title": "基因共表达网络：拓扑重叠矩阵",
+      "en": "Topological overlap and coexpression modules",
+      "summary": "将基因按共享表达邻居聚类，用热图、树和模块色条一起显示。",
+      "recipe": "按样本计算基因相关并构造有符号邻接矩阵，再算 TOM、用 1−TOM 平均联接聚类；可用 WGCNA，模板用 base R 实现。",
+      "design": "两轴严格用同一排列，顶部画对应树；矩阵颜色表示 TOM，离散色条独立标模块。",
+      "caution": "无向共表达不是调控因果或物理互作。模板固定软阈值 6 和 3 组作演示，不是普适参数。",
+      "source": {
+        "journal": "BMC Bioinformatics",
+        "year": 2008,
+        "panel": "Fig. 2C",
+        "title": "WGCNA: an R package for weighted correlation network analysis",
+        "url": "https://link.springer.com/article/10.1186/1471-2105-9-559/figures/2",
+        "kind": "analogous"
+      },
+      "category": "矩阵",
+      "domains": [
+        "遗传与基因表达",
+        "互作与基因调控"
+      ],
+      "aliases": [
+        "WGCNA",
+        "TOM",
+        "module",
+        "共表达",
+        "共表达网络",
+        "拓扑重叠",
+        "基因调控",
+        "互作",
+        "互作与调控网络",
+        "interaction network",
+        "互作与调控"
+      ],
+      "paletteType": "sequential",
+      "paletteIds": [
+        "network-coexpression-tom-default",
+        "network-coexpression-tom-alt"
+      ],
+      "family": "network-coexpression-tom",
+      "familyTitle": "基因共表达网络：拓扑重叠矩阵",
+      "familyPrimary": true
+    },
+    {
+      "id": "transcript-half-zoom",
+      "title": "镜像半外显子与局部放大图",
+      "en": "Mirrored exon tracks",
+      "summary": "两个相似转录本共享基线；用外显子上下半轨对照，局部放大剪接差异。",
+      "recipe": "真实注释可用 ggtranscript::geom_half_range() 加 ggforce::facet_zoom()；本例在 base R 绘制，缩放窗口不压缩坐标。",
+      "design": "全局用同一轴；框选 500–700 bp，放大后 35 bp 的差异可见。",
+      "caution": "上下两半是不同转录本，不表示方向或表达量；局部刻度与总览不同。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2022,
+        "panel": "Fig. 1B",
+        "title": "ggtranscript: an R package for the visualization and interpretation of transcript isoforms using ggplot2",
+        "url": "https://doi.org/10.1093/bioinformatics/btac409",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "half",
+        "range",
+        "isoform",
+        "zoom",
+        "exon",
+        "splice",
+        "供体",
+        "受体",
+        "剪接"
+      ],
+      "family": "transcript-genomic",
+      "familyTitle": "转录本结构与位点标注",
+      "paletteType": "categorical",
+      "paletteIds": [
+        "transcript-half-zoom-default",
+        "transcript-half-zoom-alt"
+      ],
+      "familyPrimary": false
+    },
+    {
+      "id": "isoform-domain-usage",
+      "title": "异构体结构域与使用率联合图",
+      "en": "Isoform structure and usage",
+      "summary": "将结构差异和异构体在两组中的使用比例放在同一行。",
+      "recipe": "真实切换分析可用 IsoformSwitchAnalyzeR::switchPlot()；模拟示例用 base R 绘制。",
+      "design": "用单一强调色突出结构域；使用率与长度分开标尺，两组直接标百分比。",
+      "caution": "使用率以同一基因的所有异构体为分母；结构域预测不证明活性变化。",
+      "source": {
+        "journal": "NAR Genomics and Bioinformatics",
+        "year": 2023,
+        "panel": "Fig. 1A",
+        "title": "Most protein domains exist as variants with distinct functions across cells, tissues and diseases",
+        "url": "https://academic.oup.com/nargab/article/5/3/lqad084/7279033",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "isoform",
+        "switch",
+        "protein",
+        "domains",
+        "STK4",
+        "expression",
+        "外显子",
+        "蛋白结构域",
+        "表达占比"
+      ],
+      "family": "isoform-domain-usage",
+      "familyTitle": "异构体结构与表达",
+      "paletteType": "categorical",
+      "paletteIds": [
+        "isoform-domain-usage-default",
+        "isoform-domain-usage-alt"
+      ],
+      "familyPrimary": true
+    },
+    {
+      "id": "cotranscriptional-shape",
+      "title": "共转录 SHAPE 反应性三角热图",
+      "en": "Cotranscriptional reactivity",
+      "summary": "对齐不同新生 RNA 长度下的逐核苷酸反应性。",
+      "recipe": "以 nascent_length、position、reactivity 长表作图；可用 ggplot2::geom_tile() 配合 geom_col()，本例用 base R。",
+      "design": "左侧长短行拼成三角图，右侧抽取 15、23、36 nt 的谱，用相同纵尺度。",
+      "caution": "纵轴是已转录的分子长度而不是时间；未转录部分不能补零。",
+      "source": {
+        "journal": "Nature Structural & Molecular Biology",
+        "year": 2016,
+        "panel": "Fig. 2b",
+        "title": "Cotranscriptional folding of a riboswitch at nucleotide resolution",
+        "url": "https://www.nature.com/articles/nsmb.3316/figures/2",
+        "kind": "analogous"
+      },
+      "category": "实验",
+      "domains": [
+        "分子与生化实验",
+        "测序与基因组"
+      ],
+      "aliases": [
+        "SHAPE",
+        "RNA",
+        "folding",
+        "reactivity",
+        "核苷酸",
+        "共转录",
+        "折叠"
+      ],
+      "family": "cotranscriptional-shape",
+      "familyTitle": "共转录结构探测",
+      "paletteType": "sequential",
+      "paletteIds": [
+        "cotranscriptional-shape-default",
+        "cotranscriptional-shape-alt"
+      ],
+      "familyPrimary": true
+    },
+    {
+      "id": "mutate-map-matrix",
+      "title": "突变–探测响应矩阵",
+      "en": "Mutate-and-map response matrix",
+      "summary": "按突变位置与探测位置展示不对称的逐位点响应。",
+      "recipe": "可用 ggplot2::geom_tile() 标 Z 分数，再以空框叠加独立配对注释；本例用 base R。",
+      "design": "用以零为中心的色阶；边框用于外部参考配对，不与反应性颜色混用。",
+      "caution": "矩阵不是相关性矩阵，轴的作用不同；响应不证明两个位点直接配对。",
+      "source": {
+        "journal": "Nature Chemistry",
+        "year": 2011,
+        "panel": "Fig. 3a",
+        "title": "A two-dimensional mutate-and-map strategy for non-coding RNA structure",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725140/#F3",
+        "kind": "analogous"
+      },
+      "category": "实验",
+      "domains": [
+        "分子与生化实验",
+        "测序与基因组"
+      ],
+      "aliases": [
+        "mutate",
+        "and",
+        "map",
+        "mutation",
+        "probing",
+        "matrix",
+        "RNA",
+        "SHAPE",
+        "Z-score"
+      ],
+      "family": "mutate-map-matrix",
+      "familyTitle": "突变与探测响应",
+      "paletteType": "diverging",
+      "paletteIds": [
+        "mutate-map-matrix-default",
+        "mutate-map-matrix-alt"
+      ],
+      "familyPrimary": true
+    },
+    {
+      "id": "rna-evidence-arcs",
+      "title": "RNA 配对预测与实验证据双弧图",
+      "en": "RNA pairing and experimental evidence",
+      "summary": "在同一 RNA 轴上下分别画预测配对与实验支持，以观察吻合或冲突。",
+      "recipe": "先生成各对核苷酸间的半椭圆路径，再用 ggplot2::geom_path()；本例用 base R。",
+      "design": "上弧宽度编码模型配对概率，下弧宽度编码独立实验支持；两者使用不同色及单独标注。",
+      "caution": "模拟实验支持是任意单位；这不是从 DANCE-MaP 数据估计 PAIR 分数，两类数值不能互换。",
+      "source": {
+        "journal": "Molecular Cell",
+        "year": 2022,
+        "panel": "Fig. 3C",
+        "title": "Discovery of a large-scale, cell-state-responsive allosteric switch in the 7SK RNA using DANCE-MaP",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081252/",
+        "kind": "analogous"
+      },
+      "category": "实验",
+      "domains": [
+        "分子与生化实验",
+        "测序与基因组"
+      ],
+      "aliases": [
+        "RNA",
+        "pairing",
+        "PAIR",
+        "DANCE",
+        "MaP",
+        "evidence",
+        "arc",
+        "secondary",
+        "structure",
+        "核苷酸",
+        "配对"
+      ],
+      "family": "rna-evidence-arcs",
+      "familyTitle": "RNA 配对证据",
+      "paletteType": "categorical",
+      "paletteIds": [
+        "rna-evidence-arcs-default",
+        "rna-evidence-arcs-alt"
+      ],
+      "familyPrimary": true
+    },
+    {
+      "id": "metatranscript-tested-sites",
+      "title": "转录本分区修饰位点比例图",
+      "en": "Modification sites along transcript regions",
+      "summary": "将 5′ UTR、CDS、3′ UTR 各压到等宽区段，对比分箱后阳性位点比例。",
+      "recipe": "R2Dtool 的 plotMetaTranscript 提供相近画法；R 可按成熟转录本区段分箱算 positive/tested。",
+      "design": "用三个等宽色带和分界线标出不同区域；未测箱在连线中断开。",
+      "caution": "不是每个位点修饰 reads 比例的均值；不同区段的真实长度并不相等。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 1G",
+        "title": "R2Dtool: integration and visualization of isoform-resolved RNA features",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338438/figure/btae495-F1/",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "m6A",
+        "metagene",
+        "metatranscript",
+        "R2Dtool",
+        "modification",
+        "stoichiometry",
+        "UTR"
+      ],
+      "family": "metatranscript-tested-sites",
+      "familyTitle": "转录本分区与剪接距离",
+      "paletteType": "categorical",
+      "paletteIds": [
+        "metatranscript-tested-sites-default",
+        "metatranscript-tested-sites-alt"
+      ],
+      "familyPrimary": true
+    },
+    {
+      "id": "metajunction-tested-sites",
+      "title": "剪接点两侧的修饰位点比例",
+      "en": "Modification sites near splice junctions",
+      "summary": "分别以最近上游和下游剪接点为参照，按距离汇总可测位置中的阳性比例。",
+      "recipe": "R2Dtool 的 plotMetaJunction 为参考；R 以匹配的转录本注释和链方向计算距离，再按箱汇总。",
+      "design": "两面板使用相同的距离和百分比尺度；零可测位点的距离不连线。",
+      "caution": "两组不是配对重复，未知不能当作阴性。横轴是沿转录本的 nt 而非基因组跨度。",
+      "source": {
+        "journal": "Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 1H",
+        "title": "R2Dtool: integration and visualization of isoform-resolved RNA features",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338438/figure/btae495-F1/",
+        "kind": "analogous"
+      },
+      "category": "基因组",
+      "domains": [
+        "测序与基因组",
+        "遗传与基因表达"
+      ],
+      "aliases": [
+        "m6A",
+        "exon",
+        "junction",
+        "R2Dtool",
+        "tested",
+        "site",
+        "metajunction",
+        "splicing",
+        "distance"
+      ],
+      "family": "metatranscript-tested-sites",
+      "familyTitle": "转录本分区与剪接距离",
+      "paletteType": "categorical",
+      "paletteIds": [
+        "metajunction-tested-sites-default",
+        "metajunction-tested-sites-alt"
+      ],
+      "familyPrimary": false
+    },
+    {
+      "id": "rank-probability",
+      "title": "自助重采样名次概率图",
+      "en": "Bootstrap rank probabilities",
+      "category": "多维",
+      "aliases": [
+        "排名分布",
+        "bootstrap",
+        "challengeR",
+        "算法比较"
+      ],
+      "summary": "同一批测试病例对各方法配对重采样；图例用模拟的排名频率。",
+      "recipe": "同一批测试病例对各方法配对重采样；图例用模拟的排名频率。",
+      "design": "圆面积按频率缩放，文字补充小概率。",
+      "caution": "名次概率不是预测准确率；同一次重采样必须保留方法间配对。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2021,
+        "panel": "Fig. 5",
+        "title": "Methods and open-source toolkit for analyzing and visualizing challenge results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841186/#Fig5",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "rank-probability-default",
+        "rank-probability-alt"
+      ],
+      "family": "rank-probability",
+      "familyTitle": "自助重采样名次概率图",
+      "familyPrimary": true,
+      "domains": [
+        "生信工具比较",
+        "神经网络比较"
+      ]
+    },
+    {
+      "id": "rank-sensitivity",
+      "title": "排名规则敏感性图",
+      "en": "Ranking rule sensitivity",
+      "category": "关系",
+      "aliases": [
+        "名次交叉",
+        "bump chart",
+        "challengeR",
+        "算法比较"
+      ],
+      "summary": "比较同一批方法按不同规则得到的名次。",
+      "recipe": "比较同一批方法按不同规则得到的名次。",
+      "design": "将第 1 名置于顶部，用线连接同一算法。",
+      "caution": "横轴是离散规则，不是时间或连续变量。",
+      "source": {
+        "journal": "Scientific Reports",
+        "year": 2021,
+        "panel": "Fig. 4",
+        "title": "Methods and open-source toolkit for analyzing and visualizing challenge results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841186/#Fig4",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "rank-sensitivity-default",
+        "rank-sensitivity-alt"
+      ],
+      "family": "rank-sensitivity",
+      "familyTitle": "排名规则敏感性图",
+      "familyPrimary": true,
+      "domains": [
+        "生信工具比较",
+        "神经网络比较"
+      ]
+    },
+    {
+      "id": "group-pooled-agreement",
+      "title": "分组与合并预测一致性散点图",
+      "en": "Grouped and pooled prediction agreement",
+      "category": "关系",
+      "aliases": [
+        "PCC",
+        "DRACH",
+        "motif",
+        "模型比较",
+        "预测实测"
+      ],
+      "summary": "分别画组内与合并的预测/实测散点，并各自计算 PCC。",
+      "recipe": "分别画组内与合并的预测/实测散点，并各自计算 PCC。",
+      "design": "用等比例方框和统一范围，叠加对角线。",
+      "caution": "总体 PCC 可能受组间差异驱动；相关性不能代替校准。",
+      "source": {
+        "journal": "Genome Biology",
+        "year": 2023,
+        "panel": "Fig. 4E",
+        "title": "Current sequence-based models capture gene expression determinants in promoters but mostly ignore distal enhancers",
+        "url": "https://link.springer.com/article/10.1186/s13059-023-02899-9/figures/4",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "group-pooled-agreement-default",
+        "group-pooled-agreement-alt"
+      ],
+      "family": "group-pooled-agreement",
+      "familyTitle": "分组与合并预测一致性散点图",
+      "familyPrimary": true,
+      "domains": [
+        "生信工具比较",
+        "神经网络比较"
+      ]
+    },
+    {
+      "id": "input-window-ablation",
+      "title": "输入窗口长度消融图",
+      "en": "Input context ablation",
+      "category": "关系",
+      "aliases": [
+        "消融",
+        "输入长度",
+        "神经网络",
+        "算法比较"
+      ],
+      "summary": "改变保留的输入窗口，用同一个训练完成的模型和测试集比较性能。",
+      "recipe": "改变保留的输入窗口，用同一个训练完成的模型和测试集比较性能。",
+      "design": "以折线强调临近窗长的增益，两类评估分别标注。",
+      "caution": "输入遮蔽不等于按不同窗口重新训练；两种实验应分别说明。",
+      "source": {
+        "journal": "Genome Biology",
+        "year": 2023,
+        "panel": "Fig. 3A",
+        "title": "Current sequence-based models capture gene expression determinants in promoters but mostly ignore distal enhancers",
+        "url": "https://link.springer.com/article/10.1186/s13059-023-02899-9/figures/3",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "input-window-ablation-default",
+        "input-window-ablation-alt"
+      ],
+      "family": "input-window-ablation",
+      "familyTitle": "输入窗口长度消融图",
+      "familyPrimary": true,
+      "domains": [
+        "生信工具比较",
+        "神经网络比较"
+      ]
+    },
+    {
+      "id": "ablation-interaction",
+      "title": "两组件消融交互图",
+      "en": "Two-component ablation interaction",
+      "category": "关系",
+      "aliases": [
+        "四格消融",
+        "AP",
+        "ablation",
+        "interaction",
+        "算法比较"
+      ],
+      "summary": "对照基础、A、B、A+B 四种设置；比较加 A 在有无 B 时的收益。",
+      "recipe": "对照基础、A、B、A+B 四种设置；比较加 A 在有无 B 时的收益。",
+      "design": "两条线斜率的差即 AP 尺度上的交互；这里用模拟值演示方向翻转。",
+      "caution": "四种预测须在相同位点评估；需要不确定性时做成对重采样。",
+      "source": {
+        "journal": "BMC Bioinformatics",
+        "year": 2024,
+        "panel": "Fig. 4C",
+        "title": "A deep learning framework for predicting disease-gene associations with functional modules and graph augmentation",
+        "url": "https://link.springer.com/article/10.1186/s12859-024-05841-3#Sec12",
+        "kind": "analogous"
+      },
+      "paletteType": "categorical",
+      "paletteIds": [
+        "ablation-interaction-default",
+        "ablation-interaction-alt"
+      ],
+      "family": "ablation-interaction",
+      "familyTitle": "两组件消融交互图",
+      "familyPrimary": true,
+      "domains": [
+        "生信工具比较",
+        "神经网络比较"
+      ]
     }
   ],
   "palettes": [
@@ -9232,6 +9873,396 @@ window.ATLAS = {
       ],
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
       "usage": "深色表 CDS，浅色细框表非 CDS 外显子；琥珀色仅用于额外位点。"
+    },
+    {
+      "id": "network-tf-signed-default",
+      "name": "有符号的转录因子调控网络 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#14796F",
+        "#B65633",
+        "#64778A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "三色分别表示正、负与未知符号，线端冗余编码。"
+    },
+    {
+      "id": "network-tf-signed-alt",
+      "name": "有符号的转录因子调控网络 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#5065A3",
+        "#AA5724",
+        "#667785"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "三色分别表示正、负与未知符号，线端冗余编码。"
+    },
+    {
+      "id": "network-cell-communication-default",
+      "name": "细胞间通信网络：同尺度双条件 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#307B99",
+        "#AB6040",
+        "#6D7B88"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "边采用发送侧色；另一色描接收者边框。"
+    },
+    {
+      "id": "network-cell-communication-alt",
+      "name": "细胞间通信网络：同尺度双条件 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#6E6099",
+        "#3C7B68",
+        "#6D7B88"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "边采用发送侧色；另一色描接收者边框。"
+    },
+    {
+      "id": "network-complex-overlap-default",
+      "name": "蛋白复合体共享亚基网络 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#497C99",
+        "#7E573F",
+        "#64778A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "第一色用于无向边，第二色用于复合体描边。"
+    },
+    {
+      "id": "network-complex-overlap-alt",
+      "name": "蛋白复合体共享亚基网络 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#7770A2",
+        "#337A6C",
+        "#64778A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "第一色用于无向边，第二色用于复合体描边。"
+    },
+    {
+      "id": "network-coexpression-tom-default",
+      "name": "基因共表达网络：拓扑重叠矩阵 · 默认",
+      "type": "sequential",
+      "colors": [
+        "#31698E",
+        "#AE6346",
+        "#4E8C74"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "矩阵由浅灰渐变至首色；模块另用三种离散色。"
+    },
+    {
+      "id": "network-coexpression-tom-alt",
+      "name": "基因共表达网络：拓扑重叠矩阵 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#625394",
+        "#AC782D",
+        "#30808A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "矩阵由浅灰渐变至首色；模块另用三种离散色。"
+    },
+    {
+      "id": "transcript-half-zoom-default",
+      "name": "镜像半外显子与局部放大图 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#305D81",
+        "#AE5845",
+        "#75609A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "全局用同一轴；框选 500–700 bp，放大后 35 bp 的差异可见。"
+    },
+    {
+      "id": "transcript-half-zoom-alt",
+      "name": "镜像半外显子与局部放大图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#287C73",
+        "#AD5B28"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "全局用同一轴；框选 500–700 bp，放大后 35 bp 的差异可见。"
+    },
+    {
+      "id": "isoform-domain-usage-default",
+      "name": "异构体结构域与使用率联合图 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#305D81",
+        "#AE5845",
+        "#75609A"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用单一强调色突出结构域；使用率与长度分开标尺，两组直接标百分比。"
+    },
+    {
+      "id": "isoform-domain-usage-alt",
+      "name": "异构体结构域与使用率联合图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#287C73",
+        "#AD5B28"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用单一强调色突出结构域；使用率与长度分开标尺，两组直接标百分比。"
+    },
+    {
+      "id": "cotranscriptional-shape-default",
+      "name": "共转录 SHAPE 反应性三角热图 · 默认",
+      "type": "sequential",
+      "colors": [
+        "#F2F3F2",
+        "#6E9BB2",
+        "#183B58"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "左侧长短行拼成三角图，右侧抽取 15、23、36 nt 的谱，用相同纵尺度。"
+    },
+    {
+      "id": "cotranscriptional-shape-alt",
+      "name": "共转录 SHAPE 反应性三角热图 · 备选",
+      "type": "sequential",
+      "colors": [
+        "#F2F3F2",
+        "#9C81AE",
+        "#482959"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "左侧长短行拼成三角图，右侧抽取 15、23、36 nt 的谱，用相同纵尺度。"
+    },
+    {
+      "id": "mutate-map-matrix-default",
+      "name": "突变–探测响应矩阵 · 默认",
+      "type": "diverging",
+      "colors": [
+        "#3D7290",
+        "#F7F7F7",
+        "#AF543F"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用以零为中心的色阶；边框用于外部参考配对，不与反应性颜色混用。"
+    },
+    {
+      "id": "mutate-map-matrix-alt",
+      "name": "突变–探测响应矩阵 · 备选",
+      "type": "diverging",
+      "colors": [
+        "#4A897E",
+        "#F7F7F7",
+        "#815B95"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用以零为中心的色阶；边框用于外部参考配对，不与反应性颜色混用。"
+    },
+    {
+      "id": "rna-evidence-arcs-default",
+      "name": "RNA 配对预测与实验证据双弧图 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#305D81",
+        "#AE5845"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "上弧宽度编码模型配对概率，下弧宽度编码独立实验支持；两者使用不同色及单独标注。"
+    },
+    {
+      "id": "rna-evidence-arcs-alt",
+      "name": "RNA 配对预测与实验证据双弧图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#287C73"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "上弧宽度编码模型配对概率，下弧宽度编码独立实验支持；两者使用不同色及单独标注。"
+    },
+    {
+      "id": "metatranscript-tested-sites-default",
+      "name": "转录本分区修饰位点比例图 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#305D81",
+        "#E5EAF0",
+        "#D9E5EC"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用三个等宽色带和分界线标出不同区域；未测箱在连线中断开。"
+    },
+    {
+      "id": "metatranscript-tested-sites-alt",
+      "name": "转录本分区修饰位点比例图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#E5EAF0",
+        "#D9E5EC"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "用三个等宽色带和分界线标出不同区域；未测箱在连线中断开。"
+    },
+    {
+      "id": "metajunction-tested-sites-default",
+      "name": "剪接点两侧的修饰位点比例 · 默认",
+      "type": "categorical",
+      "colors": [
+        "#305D81",
+        "#AE5845"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "两面板使用相同的距离和百分比尺度；零可测位点的距离不连线。"
+    },
+    {
+      "id": "metajunction-tested-sites-alt",
+      "name": "剪接点两侧的修饰位点比例 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#62538B",
+        "#287C73"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "两面板使用相同的距离和百分比尺度；零可测位点的距离不连线。"
+    },
+    {
+      "id": "rank-probability-default",
+      "name": "自助重采样名次概率图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246189",
+        "#8E4F79",
+        "#A2511F",
+        "#547136"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "rank-probability-alt",
+      "name": "自助重采样名次概率图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#635193",
+        "#B05532",
+        "#1A746E",
+        "#62646B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "rank-sensitivity-default",
+      "name": "排名规则敏感性图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246189",
+        "#8E4F79",
+        "#A2511F",
+        "#547136"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "rank-sensitivity-alt",
+      "name": "排名规则敏感性图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#635193",
+        "#B05532",
+        "#1A746E",
+        "#62646B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "group-pooled-agreement-default",
+      "name": "分组与合并预测一致性散点图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246189",
+        "#8E4F79",
+        "#A2511F",
+        "#547136"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "group-pooled-agreement-alt",
+      "name": "分组与合并预测一致性散点图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#635193",
+        "#B05532",
+        "#1A746E",
+        "#62646B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "input-window-ablation-default",
+      "name": "输入窗口长度消融图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246189",
+        "#8E4F79",
+        "#A2511F",
+        "#547136"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "input-window-ablation-alt",
+      "name": "输入窗口长度消融图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#635193",
+        "#B05532",
+        "#1A746E",
+        "#62646B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "ablation-interaction-default",
+      "name": "两组件消融交互图 · 默认配色",
+      "type": "categorical",
+      "colors": [
+        "#246189",
+        "#8E4F79",
+        "#A2511F",
+        "#547136"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
+    },
+    {
+      "id": "ablation-interaction-alt",
+      "name": "两组件消融交互图 · 备选",
+      "type": "categorical",
+      "colors": [
+        "#635193",
+        "#B05532",
+        "#1A746E",
+        "#62646B"
+      ],
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "usage": "在白底使用，方法或条件按一致顺序着色。"
     }
   ],
   "domainGroups": [
@@ -9240,7 +10271,8 @@ window.ATLAS = {
       [
         "测序与基因组",
         "单细胞与空间组学",
-        "遗传与基因表达"
+        "遗传与基因表达",
+        "互作与基因调控"
       ]
     ],
     [

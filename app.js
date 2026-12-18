@@ -302,6 +302,7 @@
     $("nav-favorites").setAttribute("aria-pressed",String(state.favoritesOnly));
     $("clear-search").hidden = search.value.length === 0;
     $("quick-cumulative").setAttribute("aria-pressed",String(["累积曲线","累计曲线"].includes(normalize(search.value))));
+    $("quick-network").setAttribute("aria-pressed",String(normalize(search.value) === "互作与调控"));
     $("quick-benchmark").setAttribute("aria-pressed",String(normalize(search.value) === "算法比较"));
     $("view-grouped").setAttribute("aria-pressed",String(grouped));
     $("view-expanded").setAttribute("aria-pressed",String(!grouped));
@@ -657,6 +658,7 @@
     updateFamilyLabel(); persistView(); paintFilters(); paintGallery();
   }
   $("quick-cumulative").addEventListener("click",() => quickFilter(["累积曲线","累计曲线"]));
+  $("quick-network").addEventListener("click",() => quickFilter(["互作与调控"]));
   $("quick-benchmark").addEventListener("click",() => quickFilter(["算法比较"]));
   familySelect.addEventListener("change",() => {state.family = familySelect.value; updateFamilyLabel(); persistView(); paintGallery();});
   $("clear-search").addEventListener("click",() => {search.value = ""; persistView(); paintGallery(); search.focus();});
